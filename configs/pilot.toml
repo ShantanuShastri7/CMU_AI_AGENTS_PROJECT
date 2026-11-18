@@ -1,0 +1,8 @@
+extends = "base.toml"
+
+[experiment]
+conditions = ["C0", "C1", "C2", "C3", "raw_rag"]
+
+[budget]
+max_api_attempts = 100
+max_reserved_tokens = 250000

@@ -1,0 +1,4 @@
+extends = "demo.toml"
+
+[experiment]
+integration = "tool"

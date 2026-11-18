@@ -1,0 +1,46 @@
+# OpenAI-compatible inference, including an existing course/SAIL endpoint.
+# Supply env explicitly with --env-file. Nothing is loaded/deployed implicitly.
+[experiment]
+conditions = ["C0", "C1", "C2", "C3", "raw_rag"]
+integration = "inject"
+extraction = "llm"
+planner = "rules"
+memory_tokens = 2048
+top_k = 8
+extraction_chunk_chars = 6000
+raw_chunk_chars = 4000
+replicates = 1
+max_tool_calls = 2
+save_context = true
+# Optional exact text-token budget (requires tokenizer extra + locally cached tokenizer):
+# tokenizer = "Qwen/Qwen2.5-Coder-3B-Instruct"
+# tokenizer_local_only = true
+
+[models.reader]
+kind = "openai"
+base_url_env = "OPENAI_BASE_URL"
+api_key_env = "OPENAI_API_KEY"
+model_env = "OPENAI_MODEL"
+temperature = 0
+max_tokens = 256
+context_window = 32768
+timeout = 120
+retries = 2
+cache_namespace = "pilot-v1"
+
+[models.extractor]
+copy_from = "reader"
+max_tokens = 2048
+
+[models.planner]
+copy_from = "reader"
+max_tokens = 192
+
+[models.judge]
+copy_from = "reader"
+max_tokens = 16
+
+[budget]
+# Per process invocation, including retries. Reservation is estimated, not dollar billing.
+max_api_attempts = 1000
+max_reserved_tokens = 2000000

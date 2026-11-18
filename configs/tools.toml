@@ -1,0 +1,6 @@
+extends = "base.toml"
+
+[experiment]
+integration = "tool"
+max_tool_calls = 2
+# Requires native OpenAI function-calling support in the selected endpoint/model.

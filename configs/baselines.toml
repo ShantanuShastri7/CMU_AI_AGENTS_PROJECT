@@ -1,0 +1,6 @@
+extends = "base.toml"
+
+[experiment]
+conditions = ["no_memory", "recent", "raw_rag", "full_history"]
+# full_history ignores the memory cap but must fit context_window + output.
+# It fails explicitly when too long; it is not silently truncated.
