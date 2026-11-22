@@ -11,7 +11,7 @@ from .api import Cache, Client
 from .config import endpoint, resolve_model
 from .data import load_histories, select
 from .extract import extract, plan
-from .memory import CONDITIONS, FactCanvas
+from .memory import CONDITIONS, RETENTION_CONDITIONS, FactCanvas, validate_store_budget
 from .metrics import latest_results, lexical, normalize, summarize
 from .reader import answer
 from .tokens import TokenCounter
@@ -64,6 +64,10 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     conditions = exp.get('conditions', ['C0', 'C1', 'C2', 'C3'])
     if not conditions or len(set(conditions)) != len(conditions) or set(conditions) - CONDITIONS:
         raise ValueError('Invalid/duplicate conditions')
+    storage_bytes = exp.get('storage_bytes')
+    validate_store_budget(storage_bytes)
+    if storage_bytes is None and RETENTION_CONDITIONS.intersection(conditions):
+        raise ValueError('Retention conditions require [experiment].storage_bytes')
     replicates = int(exp.get('replicates', 1))
     if replicates < 1:
         raise ValueError('replicates must be positive')
@@ -113,7 +117,8 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                 except Exception as exc:
                     ingest_error = type(exc).__name__ + ': ' + str(exc)
             store = FactCanvas(history, facts, counter, int(exp.get('memory_tokens', 2048)),
-                               int(exp.get('top_k', 8)), int(exp.get('raw_chunk_chars', 4000)))
+                               int(exp.get('top_k', 8)), int(exp.get('raw_chunk_chars', 4000)),
+                               storage_bytes=storage_bytes)
             plans = {}
             for question, condition, rep in pending:
                 key = (question.id, condition, rep)

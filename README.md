@@ -26,6 +26,35 @@ uv run python -m memory_canvas --help
 
 Use `uv run python` instead of `python3` in subsequent commands when using that environment. Optional `uv sync --extra data --extra tokenizer` enables locally cached Hugging Face tokenizers. No GPU dependency is needed on your laptop. Runtime dependencies should be locked with your generated `uv.lock` before final experiments; the supplied extras are compatible ranges, not a fully pinned environment.
 
+## Persistent retention ablations
+
+Run the offline trip example:
+
+```sh
+python3 -m memory_canvas run --config configs/retention_demo.toml --data data/fixtures/retention_demo.jsonl --run-dir runs/retention-demo
+```
+
+The experiment compares C2 with three bounded variants that share C2 retrieval:
+
+| Condition | Persistent retention under pressure |
+| --- | --- |
+| `C2_recency` | Newest observed version chains first |
+| `C2_active` | Active, explicitly dated chains first, then recency |
+| `C2_pending_active` | Active chains, then explicitly dated upcoming chains, then recency |
+
+Set `[experiment].storage_bytes` independently of `memory_tokens`. The storage
+cap counts the UTF-8 JSON size of retained facts, including source quotes. The
+replay applies it after each observed write batch. Expiry still runs at read
+time through C2. The run log distinguishes `evicted_records` in persistent
+memory from `dropped_records` during prompt packing.
+
+The policies evict complete fact keys so a surviving older version cannot be
+reactivated by dropping its replacement or retraction. A chain larger than the
+cap is evicted as a unit. Keep independent plans in distinct scopes. The replay
+reads a pre-extracted source stream in observation order. Benchmark artifacts
+can record that full stream, but bounded retrieval only sees retained facts.
+The fixture uses a mock reader to verify the policy mechanics.
+
 ## How memory integrates
 
 ```mermaid

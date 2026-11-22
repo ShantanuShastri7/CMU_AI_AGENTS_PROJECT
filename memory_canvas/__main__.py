@@ -157,7 +157,13 @@ def main(argv=None):
     elif args.command == 'summarize':
         from .metrics import paired_bootstrap, summarize
         result = summarize(args.run_dir, args.judge_file)
-        result['paired_contrasts'] = [paired_bootstrap(args.run_dir, 'C2', c, judge_file=args.judge_file) for c in ('C0', 'C1', 'C3')]
+        contrasts = [('C2', c) for c in ('C0', 'C1', 'C3')]
+        conditions = {group['condition'] for group in result['groups']}
+        retention_pairs = [('C2_active', 'C2_recency'), ('C2_pending_active', 'C2_active'),
+                           ('C2_pending_active', 'C2_recency'), ('C2_pending_active', 'C2')]
+        contrasts.extend((left, right) for left, right in retention_pairs if {left, right} <= conditions)
+        result['paired_contrasts'] = [paired_bootstrap(args.run_dir, left, right, judge_file=args.judge_file)
+                                      for left, right in contrasts]
         output = json.dumps(result, indent=2)
         if args.output:
             Path(args.output).write_text(output)

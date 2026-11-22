@@ -10,7 +10,8 @@ from typing import Protocol
 from .tokens import TokenCounter, pack_blocks
 from .types import Fact, History, QueryPlan, canonical, timestamp
 
-CONDITIONS = {'C0', 'C1', 'C2', 'C3', 'raw_rag', 'recent', 'full_history', 'no_memory'}
+RETENTION_CONDITIONS = {'C2_recency', 'C2_active', 'C2_pending_active'}
+CONDITIONS = {'C0', 'C1', 'C2', 'C3', 'raw_rag', 'recent', 'full_history', 'no_memory'} | RETENTION_CONDITIONS
 
 
 def words(text: str) -> list[str]:
@@ -70,6 +71,83 @@ def applicable(chain: list[Fact], target: str | None) -> list[Fact]:
     return [f for f in values if not target or not f.valid_to or target < f.valid_to]
 
 
+def validate_store_budget(value: int | None) -> None:
+    if value is not None and (type(value) is not int or value < 2):
+        raise ValueError('storage_bytes must be an integer >= 2')
+
+
+def _retention_priority(chain: list[Fact], clock: str | None, policy: str) -> int:
+    if clock is None or policy == 'C2_recency':
+        return 0
+    dated = [f for f in chain if f.operation != 'retract' and f.valid_from and f.valid_to]
+    if not dated:
+        return 0
+    if any(f.valid_from and f.valid_to for f in applicable(chain, clock)):
+        return 2
+    if policy == 'C2_active':
+        return 0
+    # Resolve known revisions at both the write clock and any future start dates.
+    future_starts = {f.valid_from for f in dated if f.valid_from > clock}
+    return int(any(f.valid_from and f.valid_to for target in future_starts for f in applicable(chain, target)))
+
+
+class RetentionReplay:
+    """Replay observed writes and expose only the surviving records to C2.
+
+    Fact keys are evicted atomically: removing a newer version or retraction
+    alone could accidentally revive an older value. The source stream is used
+    only to replay writes and never to answer from evicted records.
+    """
+
+    def __init__(self, facts: tuple[Fact, ...], storage_bytes: int):
+        self.storage_bytes = storage_bytes
+        dated, undated = defaultdict(list), defaultdict(list)
+        for fact in sorted(facts, key=lambda f: f.ordinal):
+            if fact.observed_at:
+                dated[fact.observed_at].append(fact)
+            else:
+                undated[fact.source_id].append(fact)
+        # Match C2's observation rule: undated facts are available at any cutoff.
+        self.batches = [(None, batch) for batch in undated.values()]
+        self.batches.extend(sorted(dated.items()))
+        # A record plus its JSON separator. For a nonempty list the two extra
+        # separator bytes cancel the two enclosing bracket bytes.
+        self.weights = {f.id: len(json.dumps(asdict(f), ensure_ascii=False).encode()) + 2 for f in facts}
+        self.positions: dict[str, tuple[int, list[Fact], int, int]] = {}
+
+    def _compact(self, facts: list[Fact], clock: str | None, policy: str) -> tuple[list[Fact], int]:
+        groups = defaultdict(list)
+        for fact in facts:
+            groups[fact.key].append(fact)
+        ranked = sorted(groups, key=lambda key: (_retention_priority(groups[key], clock, policy),
+                        max((f.observed_at or '', f.ordinal) for f in groups[key]), key), reverse=True)
+        remaining = self.storage_bytes
+        kept = set()
+        for key in ranked:
+            size = sum(self.weights[f.id] for f in groups[key])
+            if size <= remaining:
+                remaining -= size
+                kept.add(key)
+        return [f for f in facts if f.key in kept], self.storage_bytes - remaining
+
+    def at(self, cutoff: str | None, policy: str) -> tuple[list[Fact], int, int]:
+        index, facts, size, seen = self.positions.get(policy, (0, [], 0, 0))
+        if index and cutoff and (self.batches[index - 1][0] or '') > cutoff:
+            index, facts, size, seen = 0, [], 0, 0
+        while index < len(self.batches):
+            clock, batch = self.batches[index]
+            if clock and cutoff and clock > cutoff:
+                break
+            facts = facts + batch
+            seen += len(batch)
+            size += sum(self.weights[f.id] for f in batch)
+            if size > self.storage_bytes:
+                facts, size = self._compact(facts, clock, policy)
+            index += 1
+        self.positions[policy] = index, facts, size, seen
+        return facts, max(2, size), seen - len(facts)
+
+
 @dataclass
 class MemoryView:
     text: str
@@ -80,10 +158,13 @@ class MemoryView:
     stored_records: int
     stored_bytes: int
     budgeted: bool = True
+    evicted_records: int | None = None
 
     def audit(self):
         data = asdict(self)
         data.pop('text')
+        if self.evicted_records is None:
+            data.pop('evicted_records')
         return data
 
 
@@ -94,9 +175,12 @@ class MemoryBackend(Protocol):
 
 class FactCanvas:
     def __init__(self, history: History, facts: list[Fact], counter: TokenCounter,
-                 memory_tokens=2048, top_k=8, raw_chunk_chars=4000):
+                 memory_tokens=2048, top_k=8, raw_chunk_chars=4000, *, storage_bytes=None):
         self.history, self.facts, self.counter = history, tuple(facts), counter
         self.budget, self.top_k, self.raw_chunk_chars = memory_tokens, top_k, raw_chunk_chars
+        validate_store_budget(storage_bytes)
+        self.storage_bytes = storage_bytes
+        self.replay: RetentionReplay | None = None
         if top_k < 1:
             raise ValueError('top_k must be positive')
 
@@ -104,7 +188,17 @@ class FactCanvas:
         if condition not in CONDITIONS:
             raise ValueError(f'Unknown memory condition: {condition}')
         cutoff = timestamp(cutoff)
-        facts = known_facts(list(self.facts), cutoff)
+        stored_bytes = None
+        evicted_records = None
+        if condition in RETENTION_CONDITIONS:
+            if self.storage_bytes is None:
+                raise ValueError('Retention conditions require storage_bytes')
+            if self.replay is None:
+                self.replay = RetentionReplay(self.facts, self.storage_bytes)
+            facts, stored_bytes, evicted_records = self.replay.at(cutoff, condition)
+            condition = 'C2'
+        else:
+            facts = known_facts(list(self.facts), cutoff)
         groups = defaultdict(list)
         for fact in facts:
             groups[fact.key].append(fact)
@@ -161,10 +255,12 @@ class FactCanvas:
                 blocks = raw
         else:
             stored = []
-        serial = json.dumps([asdict(f) if isinstance(f, Fact) else f for f in stored], ensure_ascii=False)
+        if stored_bytes is None:
+            serial = json.dumps([asdict(f) if isinstance(f, Fact) else f for f in stored], ensure_ascii=False)
+            stored_bytes = len(serial.encode())
         if condition == 'full_history':
             text, ids, dropped = '\n\n'.join(v for _, v in blocks), [k for k, _ in blocks], 0
         else:
             text, ids, dropped = pack_blocks(blocks, self.budget, self.counter)
         return MemoryView(text, ids, dropped, [list(k) for k in candidate_keys], self.counter.count(text),
-                          len(stored), len(serial.encode()), condition != 'full_history')
+                          len(stored), stored_bytes, condition != 'full_history', evicted_records)
