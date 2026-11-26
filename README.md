@@ -62,8 +62,8 @@ language histories and probes for pending and active trips, stale location use,
 historical recall, and durable recall. The action probes score the model's
 first native `search_restaurants(city)` or `clarify_location()` decision without
 executing a search. Compare `C2_pending_active` with `C2_active` as the primary
-contrast. The team’s hidden-update experiment addresses inferred lifetimes.
-This pilot uses explicit dates and shares C2's versioning across all variants.
+contrast. This independent pilot uses explicit dates and shares C2's versioning
+and one set of extracted facts across all variants.
 
 ```sh
 python3 -m memory_canvas preview --config configs/retention_fireworks_pilot.toml --data data/fixtures/retention_pilot.jsonl
@@ -71,12 +71,12 @@ python3 -m memory_canvas run --config configs/retention_fireworks_pilot.toml --e
 python3 -m memory_canvas summarize --run-dir runs/retention-fireworks-pilot
 ```
 
-Set `FIREWORKS_MODEL` to the exact reader ID used by the team. For a separate
-Modal smoke test, substitute `configs/retention_modal_pilot.toml`, use the
-existing assignment-2 dotenv, and choose a new run directory. The served model
-must support native tool calls. Use the pilot to check extraction quality and
-whether eviction occurs at the configured storage cap before freezing held-out
-histories and storage budgets.
+Set `FIREWORKS_MODEL` to an available model that supports native tool calls.
+On Modal, use `configs/retention_modal_pilot.toml` with the assignment-2 dotenv
+and a fresh run directory. Check tool calling, extraction quality, and eviction
+at the configured storage cap in the pilot. Fix the reader and extractor across
+conditions before evaluating held-out histories. If you evaluate on both
+providers, report each model's ablation results as a separate run.
 
 Extraction retries invalid structured output with an explicit repair request
 and splits oversized chunks up to two levels. Every recovered fact still needs
