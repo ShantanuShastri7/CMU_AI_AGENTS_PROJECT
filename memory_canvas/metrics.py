@@ -61,9 +61,12 @@ def summarize(run_dir: str | Path, judge_file=None) -> dict:
     for (condition, category), group in sorted(groups.items()):
         ok = [r for r in group if r['status'] == 'ok']
         scores = [r['score'] for r in ok if r.get('score') is not None]
+        stale_actions = [r['stale_action'] for r in ok if r.get('stale_action') is not None]
         item = {'condition': condition, 'category': category, 'attempted_records': len(group),
                 'successful': len(ok), 'scored': len(scores),
                 'accuracy_scored_only': statistics.mean(scores) if scores else None,
+                'stale_action_trials': len(stale_actions),
+                'stale_action_rate': statistics.mean(stale_actions) if stale_actions else None,
                 'mean_reader_input_tokens': statistics.mean(r['reader_usage']['input_tokens'] for r in ok) if ok else None,
                 'mean_reader_output_tokens': statistics.mean(r['reader_usage']['output_tokens'] for r in ok) if ok else None,
                 'mean_amortized_system_input_tokens': statistics.mean(r['amortized_system_usage']['input_tokens'] for r in ok) if ok else None,
@@ -86,13 +89,13 @@ def summarize(run_dir: str | Path, judge_file=None) -> dict:
             'groups': summaries}
 
 
-def paired_bootstrap(run_dir, left='C2', right='C0', repetitions=2000, seed=42, judge_file=None):
+def paired_bootstrap(run_dir, left='C2', right='C0', repetitions=2000, seed=42, judge_file=None, *, metric=None):
     rows = latest_results(Path(run_dir) / 'results.jsonl')
     judged = {(r['question_id'], r['condition'], r.get('replicate', 0)): r['score']
               for r in read_results(judge_file) if r.get('status') == 'ok'} if judge_file else {}
     by = defaultdict(dict)
     for r in rows:
-        if r['status'] != 'ok':
+        if r['status'] != 'ok' or (metric is not None and r.get('metric') != metric):
             continue
         score = judged.get((r['question_id'], r['condition'], r.get('replicate', 0)), r.get('score'))
         if score is not None:

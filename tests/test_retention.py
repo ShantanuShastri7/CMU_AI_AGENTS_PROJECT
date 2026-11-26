@@ -6,11 +6,55 @@ from dataclasses import asdict, replace
 from memory_canvas.data import load_histories
 from memory_canvas.extract import extract
 from memory_canvas.memory import FactCanvas
+from memory_canvas.reader import ACTION_METRIC, answer
 from memory_canvas.tokens import TokenCounter
-from memory_canvas.types import Fact, History, QueryPlan, timestamp
+from memory_canvas.types import Completion, Fact, History, QueryPlan, Question, Session, Usage, timestamp
 
 
 class RetentionTests(unittest.TestCase):
+    def test_extraction_recovers_truncation_and_invalid_quote(self):
+        sentences = ['Alice owns Atlas. ' + 'a' * 90, 'Bob owns Vega. ' + 'b' * 94]
+        observed = timestamp('2026-12-01')
+        history = History('test', 'synthetic', [Session('s', '\n'.join(sentences), observed)], [])
+        requests = []
+
+        class Extractor:
+            def complete(self, settings, messages, *, role):
+                request = json.loads(messages[-1]['content'])
+                requests.append(request)
+                source = request['source']
+                if '\n' in source:
+                    return Completion({'content': '{'}, Usage(calls=1), 'length')
+                quote = source.split('.')[0] + '.'
+                if quote.startswith('Bob') and 'recovery' not in request:
+                    quote = 'Paraphrase absent from the source.'
+                record = {'quote': quote, 'entity': source.split()[2].rstrip('.'),
+                          'value': source.split()[0], 'attribute': 'owner'}
+                return Completion({'content': json.dumps({'facts': [record]})}, Usage(calls=1), 'stop')
+
+        facts, usage = extract(history, {'models': {'reader': {}}}, Extractor())
+        self.assertEqual([(fact.value, fact.ordinal, fact.observed_at) for fact in facts],
+                         [('Alice', 0, observed), ('Bob', 1, observed)])
+        self.assertEqual(usage.calls, 4)
+        self.assertNotIn('recovery', requests[-2])
+        self.assertIn('recovery', requests[-1])
+
+    def test_action_probe_scores_a_native_decision_and_never_prompts_gold(self):
+        question = Question('q', 'Any good ramen nearby?', ['GOLD_ONLY'], metric=ACTION_METRIC)
+        canvas = FactCanvas(History('test', 'synthetic', [], []), [], TokenCounter())
+        calls = [{'function': {'name': 'search_restaurants', 'arguments': '{"city":"New York"}'}}]
+
+        class Reader:
+            def complete(self, settings, messages, *, role, tools, nonce):
+                assert 'GOLD_ONLY' not in json.dumps(messages)
+                assert {tool['function']['name'] for tool in tools} == {'search_restaurants', 'clarify_location'}
+                return Completion({'tool_calls': calls, 'content': 'Ignore this text.'}, Usage(calls=1), 'tool_calls')
+
+        arguments = (question, QueryPlan(), canvas, 'C2', {'models': {'reader': {}}}, Reader())
+        self.assertEqual(answer(*arguments)[0], 'search_restaurants: New York')
+        calls.append(calls[0])
+        self.assertEqual(answer(*arguments)[0], '')
+
     def test_pending_trip_survives_pressure_and_stops_applying_at_expiry(self):
         path = Path(__file__).resolve().parents[1] / 'data/fixtures/retention_demo.jsonl'
         history, = load_histories(path)

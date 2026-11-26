@@ -13,9 +13,9 @@ from .data import load_histories, select
 from .extract import extract, plan
 from .memory import CONDITIONS, RETENTION_CONDITIONS, FactCanvas, validate_store_budget
 from .metrics import latest_results, lexical, normalize, summarize
-from .reader import answer
+from .reader import ACTION_METRIC, answer
 from .tokens import TokenCounter
-from .types import BudgetExceeded, Usage, digest
+from .types import BudgetExceeded, Usage, canonical, digest
 
 
 def difference(after: Usage, before: Usage) -> Usage:
@@ -136,16 +136,26 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                     prediction, _, views, tool_calls, finish = answer(question, query_plan, store, condition, config, client, rep)
                     reader_usage = difference(client.logical_usage, reader_before)
                     scores = lexical(prediction, question.answers)
+                    score = scores['substring_exact_match']
+                    if question.metric == ACTION_METRIC:
+                        score = float(any(canonical(prediction) == canonical(expected)
+                                          for expected in question.answers))
+                    elif question.metric == 'exact_match':
+                        score = scores['exact_match']
                     upkeep = ingest_usage.scaled(1 / len(history.questions)) if condition.startswith('C') else Usage().scaled(1)
                     total = {k: reader_usage.scaled(1)[k] + planner_usage.scaled(1)[k] + upkeep[k] for k in upkeep}
                     row.update(status='ok', prediction=prediction, finish_reason=finish,
                         truncated=finish in {'length', 'max_tokens'}, lexical=scores,
-                        score=None if question.metric == 'longmemeval_judge_required' else scores['substring_exact_match'],
+                        score=None if question.metric == 'longmemeval_judge_required' else score,
                         plan=asdict(query_plan), reader_usage=asdict(reader_usage), planner_usage=asdict(planner_usage),
                         amortized_ingest_usage=upkeep, amortized_system_usage=total,
                         memory=[v.audit() for v in views], tool_calls=tool_calls,
                         stale_mention_proxy=any(normalize(x) in normalize(prediction) for x in question.stale_answers) if question.stale_answers else None,
                         stale_proxy_note='Mention match requires manual assertion/current-vs-history audit; not stale-answer rate')
+                    if question.metric == ACTION_METRIC:
+                        row['stale_action'] = (any(canonical(prediction) == canonical(stale)
+                                                   for stale in question.stale_answers)
+                                               if question.stale_answers else None)
                     if exp.get('save_context', False):
                         row['retrieved_contexts'] = [v.text for v in views]
                 except BudgetExceeded:

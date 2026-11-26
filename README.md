@@ -55,6 +55,35 @@ reads a pre-extracted source stream in observation order. Benchmark artifacts
 can record that full stream, but bounded retrieval only sees retained facts.
 The fixture uses a mock reader to verify the policy mechanics.
 
+### Live retention pilot
+
+Use `data/fixtures/retention_pilot.jsonl` for development. It contains natural
+language histories and probes for pending and active trips, stale location use,
+historical recall, and durable recall. The action probes score the model's
+first native `search_restaurants(city)` or `clarify_location()` decision without
+executing a search. Compare `C2_pending_active` with `C2_active` as the primary
+contrast. The team’s hidden-update experiment addresses inferred lifetimes.
+This pilot uses explicit dates and shares C2's versioning across all variants.
+
+```sh
+python3 -m memory_canvas preview --config configs/retention_fireworks_pilot.toml --data data/fixtures/retention_pilot.jsonl
+python3 -m memory_canvas run --config configs/retention_fireworks_pilot.toml --env-file .env --data data/fixtures/retention_pilot.jsonl --run-dir runs/retention-fireworks-pilot
+python3 -m memory_canvas summarize --run-dir runs/retention-fireworks-pilot
+```
+
+Set `FIREWORKS_MODEL` to the exact reader ID used by the team. For a separate
+Modal smoke test, substitute `configs/retention_modal_pilot.toml`, use the
+existing assignment-2 dotenv, and choose a new run directory. The served model
+must support native tool calls. Use the pilot to check extraction quality and
+whether eviction occurs at the configured storage cap before freezing held-out
+histories and storage budgets.
+
+Extraction retries invalid structured output with an explicit repair request
+and splits oversized chunks up to two levels. Every recovered fact still needs
+a verbatim quote. If a chunk cannot be recovered, the history is marked failed.
+Completed requests are cached for resumption. Preview counts initial requests,
+and the invocation budget also counts recovery requests and transport retries.
+
 ## How memory integrates
 
 ```mermaid

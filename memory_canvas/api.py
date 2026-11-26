@@ -123,7 +123,10 @@ def json_response(completion: Completion) -> dict:
         raise ValueError('Structured response incomplete; reduce extraction chunk size or increase output cap')
     text = content(completion).strip()
     if text.startswith('```'):
-        text = text.split('\n', 1)[1].rsplit('```', 1)[0].strip()
+        _, newline, body = text.partition('\n')
+        if not newline or not body.rstrip().endswith('```'):
+            raise ValueError('Incomplete fenced JSON response')
+        text = body.rstrip()[:-3].strip()
     value = json.loads(text)
     if not isinstance(value, dict):
         raise ValueError('Expected a JSON object')
