@@ -103,11 +103,16 @@ def paired_bootstrap(run_dir, left='C2', right='C0', repetitions=2000, seed=42, 
             clusters[hid].append(values[left] - values[right])
     if not clusters:
         return {'left': left, 'right': right, 'paired_questions': 0, 'histories': 0}
+    return {'left': left, 'right': right, 'paired_questions': sum(map(len, clusters.values())),
+            'histories': len(clusters), **cluster_bootstrap(clusters, repetitions, seed),
+            'caution': 'Few independent histories yield weak uncertainty estimates; inspect per-history scores.'}
+
+
+def cluster_bootstrap(clusters: dict, repetitions=2000, seed=42) -> dict:
+    """Mean paired difference and a percentile CI from resampling whole clusters (histories)."""
     ids = sorted(clusters)
     rng = random.Random(seed)
     estimates = sorted(statistics.mean(d for hid in rng.choices(ids, k=len(ids)) for d in clusters[hid])
                        for _ in range(repetitions))
-    return {'left': left, 'right': right, 'paired_questions': sum(map(len, clusters.values())),
-            'histories': len(ids), 'mean_difference': statistics.mean(d for values in clusters.values() for d in values),
-            'cluster_bootstrap_95_ci': [estimates[int(.025 * repetitions)], estimates[min(repetitions-1, int(.975 * repetitions))]],
-            'caution': 'Few independent histories yield weak uncertainty estimates; inspect per-history scores.'}
+    return {'mean_difference': statistics.mean(d for values in clusters.values() for d in values),
+            'cluster_bootstrap_95_ci': [estimates[int(.025 * repetitions)], estimates[min(repetitions-1, int(.975 * repetitions))]]}
