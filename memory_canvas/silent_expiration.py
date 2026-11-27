@@ -36,7 +36,7 @@ import statistics
 import sys
 
 from .api import Cache, Client, json_response
-from .config import load_config, load_env, resolve_model
+from .config import endpoint, load_config, load_env, resolve_model
 from .data import load_histories, longmemeval, opaque_session_id, read_json, write_histories
 from .expiration import any_alias, contains
 from .tokens import TokenCounter
@@ -360,6 +360,7 @@ def main(argv=None):
         if args.env_file:
             load_env(args.env_file)
         config = load_config(args.config)
+        endpoint(resolve_model(config, 'annotator'))  # fail fast on missing credentials, before any item
         rows = read_json(args.input)
         if args.limit:
             keep = {str(r['question_id']) for r in ku_rows(rows)[:args.limit]}
