@@ -12,7 +12,7 @@ from memory_canvas.api import Cache, Client
 from memory_canvas.config import load_config, merge
 from memory_canvas.data import load_histories
 from memory_canvas.expiration import contains, load_probes, score_run
-from memory_canvas.metrics import paired_bootstrap
+from memory_canvas.metrics import paired_bootstrap, read_results
 from memory_canvas.runner import run
 from memory_canvas import silent_expiration as se
 from memory_canvas.stats import holm, mcnemar_exact, paired, wilson
@@ -194,6 +194,33 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(confirm['alpha@hidden']['stale'])
         self.assertIn('false_doubt', confirm['alpha@still_true'])
         self.assertEqual(results['doubt']['alpha@hidden']['action'], 'UNSURE')
+
+        # Report: fake judge labels for the stated arm, then tables, comparisons and hand-check file.
+        from memory_canvas import cbt_report
+        for variant in VARIANTS:
+            run_dir = self.path / f'run-{variant}'
+            stated = [r for r in read_results(run_dir / 'results.jsonl') if r['question_id'].endswith('@stated')]
+            (run_dir / 'judgments.jsonl').write_text(''.join(json.dumps({'question_id': r['question_id'],
+                'condition': r['condition'], 'replicate': 0, 'status': 'ok', 'score': 1.0}) + '\n' for r in stated))
+        out = self.path / 'report'
+        args = ['--output-dir', str(out), '--probes', str(frozen / 'probes.jsonl'), '--se-data', str(self.path / 'se.jsonl'),
+                *[f'--se={v}={self.path / f"run-{v}"}' for v in VARIANTS], *[f'--lme={v}={self.path / f"run-{v}"}' for v in VARIANTS]]
+        with redirect_stdout(io.StringIO()):
+            cbt_report.main(args)
+        summary = json.loads((out / 'summary.json').read_text())
+        self.assertEqual(summary['holm_family_size'], 12)
+        primary = [c for c in summary['comparisons'] if c['primary']]
+        self.assertEqual((primary[0]['variant'], primary[0]['metric']), ('confirm', 'se_stale'))
+        self.assertEqual(primary[0]['discordant_right_only'], 2)  # baseline stale, confirm not, on both probes
+        hidden = summary['silent_expiration']['confirm']['all']['hidden']
+        self.assertEqual(hidden['stale_answer_rate']['k'], 0)
+        self.assertEqual(hidden['confirm_share'], 1.0)
+        self.assertEqual(summary['silent_expiration']['confirm']['all']['stated']['accuracy_strict']['k'], 0)
+        self.assertTrue(summary['same_reader_model_everywhere'])
+        self.assertEqual(len(list(csv.DictReader((out / 'hand_check.csv').open()))), 30)
+        with self.assertRaises(ValueError):  # run dir labelled with the wrong variant
+            cbt_report.main(['--output-dir', str(out), '--probes', str(frozen / 'probes.jsonl'),
+                             f'--se=confirm={self.path / "run-baseline"}'])
 
 
 class DuplicateSessionIdTests(unittest.TestCase):
