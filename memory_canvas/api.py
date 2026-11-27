@@ -49,13 +49,17 @@ class Client:
     def complete(self, settings: dict, messages: list, *, role: str, tools=None, nonce=0) -> Completion:
         url, model, headers = endpoint(settings)
         max_output = int(settings.get('max_tokens', 256))
-        payload = dict(model=model, messages=messages, temperature=settings.get('temperature', 0),
-                       max_tokens=max_output)
+        # Some providers (e.g. Sail Research) reject max_tokens and require max_completion_tokens.
+        cap_field = settings.get('max_tokens_field', 'max_tokens')
+        if cap_field not in {'max_tokens', 'max_completion_tokens'}:
+            raise ValueError('max_tokens_field must be max_tokens or max_completion_tokens')
+        payload = {'model': model, 'messages': messages, 'temperature': settings.get('temperature', 0),
+                   cap_field: max_output}
         if tools:
             payload['tools'] = tools
         # Extra provider arguments cannot replace the common prompt/model contract.
         extra = settings.get('extra_body', {})
-        if set(extra) & set(payload):
+        if set(extra) & (set(payload) | {'max_tokens', 'max_completion_tokens'}):
             raise ValueError('extra_body cannot override model/messages/generation settings')
         payload.update(extra)
         input_estimate = self.counter.messages(messages, tools)

@@ -244,6 +244,36 @@ class DuplicateSessionIdTests(unittest.TestCase):
             longmemeval([row])
 
 
+class ProviderPayloadTests(unittest.TestCase):
+    def test_output_cap_field_and_extra_body(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        cache = Cache(Path(tmp.name) / 'c.sqlite')
+        self.addCleanup(cache.db.close)
+        seen = []
+        def transport(url, headers, payload, timeout):
+            seen.append(payload)
+            return {'choices': [{'message': {'role': 'assistant', 'content': 'ok'}, 'finish_reason': 'stop'}]}
+        client = Client(cache, TokenCounter(), transport=transport)
+        base = {'base_url': 'https://example.invalid/v1', 'model': 'm', 'max_tokens': 16}
+        client.complete(base, [{'role': 'user', 'content': 'a'}], role='reader')
+        self.assertEqual(seen[-1]['max_tokens'], 16)  # default unchanged
+        client.complete({**base, 'max_tokens_field': 'max_completion_tokens',
+                         'extra_body': {'reasoning_effort': 'none', 'service_tier': 'asap'}},
+                        [{'role': 'user', 'content': 'b'}], role='reader')
+        self.assertEqual(seen[-1]['max_completion_tokens'], 16)
+        self.assertNotIn('max_tokens', seen[-1])
+        self.assertEqual(seen[-1]['reasoning_effort'], 'none')
+        with self.assertRaises(ValueError):
+            client.complete({**base, 'extra_body': {'max_completion_tokens': 999}}, [], role='reader')
+        cfg = load_config(ROOT / 'configs/cbt/confirm.toml')
+        from memory_canvas.config import resolve_model
+        for role in ('reader', 'judge', 'annotator'):
+            settings = resolve_model(cfg, role)
+            self.assertEqual(settings['max_tokens_field'], 'max_completion_tokens', role)
+            self.assertEqual(settings['extra_body']['reasoning_effort'], 'none', role)
+
+
 class JsonlTests(unittest.TestCase):
     def test_unicode_line_separator_inside_strings(self):
         from memory_canvas.data import write_histories

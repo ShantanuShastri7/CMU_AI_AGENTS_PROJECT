@@ -14,6 +14,11 @@ base_url_env = "CBT_BASE_URL"
 api_key_env = "CBT_API_KEY"
 model_env = "CBT_READER_MODEL"
 cache_namespace = "cbt-reader-v1"
+retries = 4
+# Sail Research rejects max_tokens on Chat Completions. Reasoning is switched off so the
+# reply cap holds only the answer; asap is Sail's default tier, pinned here for the record.
+max_tokens_field = "max_completion_tokens"
+extra_body = { service_tier = "asap", reasoning_effort = "none" }
 
 # A different model family from the reader. Uses the official LongMemEval rubric (judge command).
 [models.judge]
