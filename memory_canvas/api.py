@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import sqlite3
@@ -11,6 +11,12 @@ from urllib.request import Request, urlopen
 from .config import endpoint
 from .tokens import TokenCounter
 from .types import BudgetExceeded, Completion, ContextTooLong, Usage, digest
+
+
+class ChatHTTPError(RuntimeError):
+    def __init__(self, status: int):
+        self.status = status
+        super().__init__(f'Chat API HTTP {status}; check endpoint, model, credentials and provider logs')
 
 
 class Cache:
@@ -47,6 +53,17 @@ class Client:
             return json.load(response)
 
     def complete(self, settings: dict, messages: list, *, role: str, tools=None, nonce=0) -> Completion:
+        args = {'role': role, 'tools': tools, 'nonce': nonce}
+        first = self._complete(settings, messages, **args)
+        retry_cap = settings.get('retry_output_tokens')
+        if retry_cap is None or first.finish_reason not in {'length', 'max_tokens'}:
+            return first
+        if retry_cap <= int(settings.get('max_tokens', 256)):
+            raise ValueError('retry_output_tokens must exceed max_tokens')
+        retry = self._complete({**settings, 'max_tokens': retry_cap}, messages, **args)
+        return replace(retry, usage=first.usage + retry.usage, cache_hit=first.cache_hit and retry.cache_hit)
+
+    def _complete(self, settings: dict, messages: list, *, role: str, tools, nonce) -> Completion:
         url, model, headers = endpoint(settings)
         max_output = int(settings.get('max_tokens', 256))
         payload = dict(model=model, messages=messages, temperature=settings.get('temperature', 0),
@@ -100,7 +117,7 @@ class Client:
                 retryable = exc.code in {408, 429, 500, 502, 503, 504}
                 if not retryable or attempt == retries:
                     # Never print raw provider errors, request headers, or credential-bearing URLs.
-                    raise RuntimeError(f'Chat API HTTP {exc.code}; check endpoint, model, credentials and provider logs') from None
+                    raise ChatHTTPError(exc.code) from None
             except (URLError, TimeoutError, ConnectionError):
                 if attempt == retries:
                     raise RuntimeError('Chat API connection/timeout failure; attempts counted') from None

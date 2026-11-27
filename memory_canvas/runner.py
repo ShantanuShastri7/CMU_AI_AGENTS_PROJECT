@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import time
 
-from .api import Cache, Client
+from .api import Cache, ChatHTTPError, Client
 from .config import endpoint, resolve_model
 from .data import load_histories, select
 from .extract import extract, plan
@@ -61,6 +61,7 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     if not histories:
         raise ValueError('No selected histories')
     exp = config.get('experiment', {})
+    abort_http_status = {400, 401, 403, 404, 422} if exp.get('fail_fast_provider', False) else set()
     conditions = exp.get('conditions', ['C0', 'C1', 'C2', 'C3'])
     if not conditions or len(set(conditions)) != len(conditions) or set(conditions) - CONDITIONS:
         raise ValueError('Invalid/duplicate conditions')
@@ -114,6 +115,10 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                          'logical_ingest_usage': asdict(ingest_usage)}, indent=2, ensure_ascii=False))
                 except BudgetExceeded:
                     raise
+                except ChatHTTPError as exc:
+                    if exc.status in abort_http_status:
+                        raise
+                    ingest_error = type(exc).__name__ + ': ' + str(exc)
                 except Exception as exc:
                     ingest_error = type(exc).__name__ + ': ' + str(exc)
             store = FactCanvas(history, facts, counter, int(exp.get('memory_tokens', 2048)),
@@ -163,6 +168,8 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                 except BudgetExceeded:
                     raise
                 except Exception as exc:
+                    if isinstance(exc, ChatHTTPError) and exc.status in abort_http_status:
+                        raise
                     row.update(status='error', error=type(exc).__name__ + ': ' + str(exc), score=None,
                                completed_request_usage_before_error=asdict(difference(client.logical_usage, before)))
                 row.update(latency_seconds=time.monotonic() - qstarted, cache_hits_in_execution=client.cache_hits - begin_hits)
@@ -172,6 +179,9 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     except BudgetExceeded as exc:
         state = 'budget_exhausted'
         print(str(exc), flush=True)
+    except ChatHTTPError as exc:
+        state = 'provider_rejected'
+        print(f'Stopping stage on {exc}', flush=True)
     finally:
         append(run_dir / 'invocations.jsonl', {'time_utc': datetime.now(timezone.utc).isoformat(), 'state': state,
             'seconds': time.monotonic() - started, 'physical_api_attempts': client.attempts,

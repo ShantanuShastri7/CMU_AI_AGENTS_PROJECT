@@ -3,15 +3,13 @@ extends = "fireworks.toml"
 [experiment]
 conditions = ["C2"]
 require_complete_reader = true
+fail_fast_provider = true
 
 [models.reader]
-max_tokens = 768
-
-[models.reader.extra_body]
-reasoning_effort = "none"
+retry_output_tokens = 4096
 
 [models.extractor]
-max_tokens = 4096
+retry_output_tokens = 8192
 
 [budget]
 max_api_attempts = 3000

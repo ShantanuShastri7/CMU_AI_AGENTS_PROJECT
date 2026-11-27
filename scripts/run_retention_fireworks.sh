@@ -10,8 +10,8 @@ fi
 
 cd "$(dirname "$0")/.."
 data="data/prepared/retention-${split}.jsonl"
-run_root="runs/retention-fireworks-${split}-v2"
-cache="$run_root/requests.sqlite"
+run_root="runs/retention-fireworks-${split}-v3"
+cache="runs/retention-fireworks-${split}/requests.sqlite"
 
 python3 -m memory_canvas.retention_suite prepare --split "$split" --output "$data"
 if [[ "$mode" == run ]]; then
