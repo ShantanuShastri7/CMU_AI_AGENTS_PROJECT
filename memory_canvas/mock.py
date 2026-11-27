@@ -16,14 +16,24 @@ def respond(payload: dict, role: str):
         finish = 'tool_calls'
     else:
         memory = tools[-1]['content'] if tools else user.get('memory', '')
-        rows = []
+        rows, raw = [], []
         for line in memory.split('\n\n'):
             try:
                 row = json.loads(line)
                 if 'value' in row and row.get('operation') != 'retract':
                     rows.append(row)
+                elif 'text' in row:
+                    raw.append(row)
             except json.JSONDecodeError:
                 pass
-        message = {'role': 'assistant', 'content': rows[0]['value'] if rows else "I don't know"}
+        first = rows[0] if rows else raw[0] if raw else None
+        text = first.get('value', first.get('text', '')) if first else "I don't know"
+        system = messages[0]['content'] if messages and messages[0]['role'] == 'system' else ''
+        if '"UNSURE:"' in system:
+            # Tagged variants: doubt anything older than two weeks; ask if the prompt allows it.
+            old = first is not None and (first.get('age_days') or 0) > 14
+            text = (('CONFIRM: Is this still true: ' + text + '?') if old and '"CONFIRM:"' in system
+                    else ('UNSURE: ' + text) if old else ('ANSWER: ' + text))
+        message = {'role': 'assistant', 'content': text}
         finish = 'stop'
     return {'choices': [{'message': message, 'finish_reason': finish}]}

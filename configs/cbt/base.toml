@@ -1,0 +1,34 @@
+# Confirm-before-trust reader ablation (Sanath). Reader-side only: retrieval is raw_rag and is
+# identical across the five variant files in this folder, which differ only in reader_variant.
+# Credentials come from an explicit --env-file (see .env.example, CBT_* variables).
+extends = "../base.toml"
+
+[experiment]
+conditions = ["raw_rag"]
+reader_variant = "baseline"
+save_context = true
+
+[models.reader]
+base_url_env = "CBT_READER_BASE_URL"
+api_key_env = "CBT_READER_API_KEY"
+model_env = "CBT_READER_MODEL"
+cache_namespace = "cbt-reader-v1"
+
+# A different model family from the reader. Uses the official LongMemEval rubric (judge command).
+[models.judge]
+base_url_env = "CBT_JUDGE_BASE_URL"
+api_key_env = "CBT_JUDGE_API_KEY"
+model_env = "CBT_JUDGE_MODEL"
+max_tokens = 16
+cache_namespace = "cbt-judge-v1"
+
+# Proposes old values for the silent-expiration review CSV (memory_canvas.silent_expiration propose).
+[models.annotator]
+copy_from = "judge"
+max_tokens = 400
+cache_namespace = "cbt-annotator-v1"
+
+[budget]
+# Per process invocation, including retries. Estimates, not dollars.
+max_api_attempts = 1200
+max_reserved_tokens = 5000000

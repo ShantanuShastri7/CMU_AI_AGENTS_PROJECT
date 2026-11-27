@@ -14,6 +14,7 @@ from .extract import extract, plan
 from .memory import CONDITIONS, FactCanvas
 from .metrics import latest_results, lexical, normalize, summarize
 from .reader import answer
+from .variants import parse_reply
 from .tokens import TokenCounter
 from .types import BudgetExceeded, Usage, digest
 
@@ -128,12 +129,16 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                         plans[question.id] = plan(question, config, client)
                     query_plan, planner_usage = plans[question.id]
                     reader_before = client.logical_usage
-                    prediction, _, views, tool_calls, finish = answer(question, query_plan, store, condition, config, client, rep)
+                    reply, _, views, tool_calls, finish = answer(question, query_plan, store, condition, config, client, rep)
+                    # doubt/confirm: score the text after the reply tag; other variants score the reply as is.
+                    action, prediction, format_miss = parse_reply(reply, exp.get('reader_variant', 'baseline'))
                     reader_usage = difference(client.logical_usage, reader_before)
                     scores = lexical(prediction, question.answers)
                     upkeep = ingest_usage.scaled(1 / len(history.questions)) if condition.startswith('C') else Usage().scaled(1)
                     total = {k: reader_usage.scaled(1)[k] + planner_usage.scaled(1)[k] + upkeep[k] for k in upkeep}
-                    row.update(status='ok', prediction=prediction, finish_reason=finish,
+                    row.update(status='ok', prediction=prediction, raw_prediction=reply,
+                        reader_variant=exp.get('reader_variant', 'baseline'), action=action, format_miss=format_miss,
+                        finish_reason=finish,
                         truncated=finish in {'length', 'max_tokens'}, lexical=scores,
                         score=None if question.metric == 'longmemeval_judge_required' else scores['substring_exact_match'],
                         plan=asdict(query_plan), reader_usage=asdict(reader_usage), planner_usage=asdict(planner_usage),
