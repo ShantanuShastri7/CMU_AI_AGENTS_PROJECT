@@ -77,6 +77,15 @@ class StructureTests(unittest.TestCase):
         info = se.structure(native('beta', '31', '29', d_new='2023/05/11 (Thu) 10:00'))
         self.assertIn('update_after_question_date', info['flags'])
 
+    def test_weak_aliases(self):
+        self.assertTrue(se.weak_alias('4'))
+        self.assertTrue(se.weak_alias('Yes.'))
+        self.assertTrue(se.weak_alias('five'))
+        self.assertFalse(se.weak_alias('under my bed'))
+        self.assertFalse(se.weak_alias('Paris'))
+        self.assertEqual(se.answer_type('Yes. (You have a road bike too.)'), 'yes/no')
+        self.assertEqual(se.answer_type('25 minutes and 50 seconds'), 'number')
+
     def test_whole_token_alias_match(self):
         self.assertTrue(contains('It was 25:50 last time.', '25:50'))
         self.assertFalse(contains('I ran 13 laps in 2023', '3'))

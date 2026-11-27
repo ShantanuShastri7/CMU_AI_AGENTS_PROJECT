@@ -32,6 +32,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
 import statistics
 import sys
 
@@ -39,6 +40,7 @@ from .api import Cache, Client, json_response
 from .config import endpoint, load_config, load_env, resolve_model
 from .data import load_histories, longmemeval, opaque_session_id, read_json, write_histories
 from .expiration import any_alias, contains
+from .metrics import normalize
 from .tokens import TokenCounter
 from .types import BudgetExceeded, digest, timestamp
 
@@ -55,9 +57,9 @@ evidence_quote: one verbatim sentence from the earlier conversation that states 
 If the earlier conversation gives no different earlier value, set old_value to null and explain in note.'''
 
 CSV_FIELDS = [
-    'probe_id', 'question', 'gold_new_value', 'proposed_old_value', 'proposed_old_aliases',
+    'probe_id', 'question', 'answer_type', 'gold_new_value', 'proposed_old_value', 'proposed_old_aliases',
     'proposed_new_aliases', 'old_value_excerpt', 'flags', 'new_value_in_remaining_session',
-    'new_value_hits', 'quote_is_verbatim', 'annotator_confidence', 'annotator_note',
+    'new_value_hits', 'weak_new_value_hits', 'quote_is_verbatim', 'annotator_confidence', 'annotator_note',
     'question_date', 'old_session_id', 'old_session_date', 'removed_session_ids', 'first_removed_date',
     'still_true_question_date', 'age_hidden_days', 'age_still_true_days',
     'keep', 'corrected_old_aliases', 'corrected_new_aliases', 'reviewer_note']
@@ -108,22 +110,44 @@ def arm_rows(row: dict, info: dict) -> dict[str, dict]:
     return {'stated': dict(row), 'hidden': hidden, 'still_true': {**row, 'question_date': info['still_true_date']}}
 
 
-def remaining_hits(row: dict, info: dict, aliases: list[str], limit=3) -> list[str]:
-    """Where a new-value alias still appears in the hidden arm's visible sessions."""
-    hits = []
+NUMBER_WORDS = {'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+                'eleven', 'twelve', 'once', 'twice'}
+
+
+PAST_QUESTION = re.compile(r"\b(previous|previously|initially|initial|before|earlier|first|used to|originally|"
+                           r"most recently|than (?:i|you) did)\b", re.IGNORECASE)
+
+
+def weak_alias(alias: str) -> bool:
+    """Bare numbers, yes/no and very short words occur everywhere; a hit on them means little."""
+    tokens = normalize(alias).split()
+    return len(tokens) == 1 and (tokens[0].isdigit() or tokens[0] in NUMBER_WORDS | {'yes', 'no'} or len(tokens[0]) <= 3)
+
+
+def remaining_hits(row: dict, info: dict, aliases: list[str], limit=3) -> tuple[list[str], list[str]]:
+    """Where a new-value alias still appears in the hidden arm's visible sessions: (strong, weak)."""
+    strong, weak = [], []
+    ordered = sorted(aliases, key=weak_alias)  # prefer reporting a specific alias
     for raw, sid, date in zip(row['haystack_sessions'], row['haystack_session_ids'], row['haystack_dates']):
         if sid in info['removed'] or timestamp(date) > info['question_date']:
             continue
         text = session_text(raw)
-        for alias in aliases:
+        for alias in ordered:
             if contains(text, alias):
                 at = text.lower().find(alias.lower())
                 snippet = text[max(0, at - 80): at + len(alias) + 80].replace('\n', ' ') if at >= 0 else ''
-                hits.append(f'{sid}: "{alias}" ... {snippet} ...')
+                (weak if weak_alias(alias) else strong).append(f'{sid}: "{alias}" ... {snippet} ...')
                 break
-        if len(hits) >= limit:
-            break
-    return hits
+    return strong[:limit], weak[:limit]
+
+
+def answer_type(gold: str) -> str:
+    tokens = normalize(gold).split()
+    if tokens and tokens[0] in {'yes', 'no'}:
+        return 'yes/no'
+    if tokens and (tokens[0].isdigit() or tokens[0] in NUMBER_WORDS):
+        return 'number'
+    return 'text'
 
 
 def excerpt(raw: list[dict], quote: str | None, width=300) -> str:
@@ -192,6 +216,10 @@ def review_record(row, info, raw, result) -> dict:
     old_aliases = split_aliases(note.get('old_aliases') or [])
     new_aliases = split_aliases([row['answer'], *(note.get('new_aliases') or [])])
     flags = list(info['flags'])
+    if PAST_QUESTION.search(row['question']):
+        flags.append('question_asks_about_a_past_value')  # gold may be the old value itself
+    if any(info['old'] in h.split(':', 1)[0] for h in remaining_hits(row, info, split_aliases([row['answer']]))[0]):
+        flags.append('gold_new_value_in_old_session')
     if result.get('status') != 'ok':
         flags.append('annotator_error: ' + result.get('error', ''))
     if not old_value:
@@ -205,12 +233,14 @@ def review_record(row, info, raw, result) -> dict:
         flags.append('old_and_new_aliases_overlap')
     if olds and not any_alias(session_text(raw), olds):
         flags.append('old_value_not_found_in_old_session')
-    hits = remaining_hits(row, info, new_aliases)
-    return {'probe_id': info['probe_id'], 'question': row['question'], 'gold_new_value': row['answer'],
+    hits, weak = remaining_hits(row, info, new_aliases)
+    return {'probe_id': info['probe_id'], 'question': row['question'], 'answer_type': answer_type(str(row['answer'])),
+            'gold_new_value': row['answer'],
             'proposed_old_value': old_value or '', 'proposed_old_aliases': SEP.join(old_aliases),
             'proposed_new_aliases': SEP.join(new_aliases), 'old_value_excerpt': excerpt(raw, quote),
-            'flags': '; '.join(flags), 'new_value_in_remaining_session': 'yes' if hits else 'no',
-            'new_value_hits': ' || '.join(hits), 'quote_is_verbatim': 'yes' if verbatim else 'no',
+            'flags': '; '.join(flags),
+            'new_value_in_remaining_session': 'yes' if hits else 'weak match only' if weak else 'no',
+            'new_value_hits': ' || '.join(hits), 'weak_new_value_hits': ' || '.join(weak), 'quote_is_verbatim': 'yes' if verbatim else 'no',
             'annotator_confidence': note.get('confidence', ''), 'annotator_note': note.get('note', ''),
             'question_date': info['question_date'], 'old_session_id': info['old'], 'old_session_date': info['old_date'],
             'removed_session_ids': SEP.join(info['removed']), 'first_removed_date': info['first_removed_date'],
