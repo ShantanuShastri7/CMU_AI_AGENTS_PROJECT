@@ -14,11 +14,11 @@ Two steps, with a human review between them:
 
     python3 -m memory_canvas.silent_expiration propose --config configs/cbt/base.toml \
         --env-file .env --input data/downloads/longmemeval/longmemeval_s_cleaned.json \
-        --output data/silent_expiration/review_proposed.csv
+        --output data/cbt/silent_expiration/review_proposed.csv
     (review the CSV: fill keep = yes/no and any corrections; save as review.csv)
     python3 -m memory_canvas.silent_expiration build \
         --input data/downloads/longmemeval/longmemeval_s_cleaned.json \
-        --reviewed data/silent_expiration/review.csv ...
+        --reviewed data/cbt/silent_expiration/review.csv --lme-dev data/cbt/lme_dev.json --lme-test data/cbt/lme_test.json
 
 propose makes one annotator call per question (old value + aliases from the earliest
 evidence session). build makes no model calls.
@@ -111,9 +111,8 @@ def arm_rows(row: dict, info: dict) -> dict[str, dict]:
 def remaining_hits(row: dict, info: dict, aliases: list[str], limit=3) -> list[str]:
     """Where a new-value alias still appears in the hidden arm's visible sessions."""
     hits = []
-    dates = dict(zip(row['haystack_session_ids'], row['haystack_dates']))
-    for raw, sid in zip(row['haystack_sessions'], row['haystack_session_ids']):
-        if sid in info['removed'] or timestamp(dates[sid]) > info['question_date']:
+    for raw, sid, date in zip(row['haystack_sessions'], row['haystack_session_ids'], row['haystack_dates']):
+        if sid in info['removed'] or timestamp(date) > info['question_date']:
             continue
         text = session_text(raw)
         for alias in aliases:
@@ -351,7 +350,7 @@ def main(argv=None):
     p.add_argument('--input', required=True)
     p.add_argument('--reviewed', required=True)
     p.add_argument('--output', default='data/prepared/se-lme.jsonl')
-    p.add_argument('--frozen-dir', default='data/silent_expiration')
+    p.add_argument('--frozen-dir', default='data/cbt/silent_expiration')
     p.add_argument('--lme-dev', help='LongMemEval dev selection; its KU questions go to the dev split')
     p.add_argument('--lme-test', help='LongMemEval test selection; its KU questions never go to the dev split')
     p.add_argument('--dev-count', type=int, default=12)

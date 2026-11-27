@@ -196,6 +196,27 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(results['doubt']['alpha@hidden']['action'], 'UNSURE')
 
 
+class DuplicateSessionIdTests(unittest.TestCase):
+    def test_repeated_non_evidence_ids_are_kept_and_disambiguated(self):
+        from memory_canvas.data import longmemeval
+        row = native('echo', '31', '29')
+        row['haystack_session_ids'].append('filler_echo')
+        row['haystack_dates'].append('2023/02/02 (Thu) 09:00')
+        row['haystack_sessions'].append([turn('user', 'A different session with a reused id.')])
+        for opaque in (False, True):
+            history = longmemeval([row], opaque_session_ids=opaque)[0]
+            self.assertEqual(len(history.sessions), 4)
+            self.assertEqual(len({s.id for s in history.sessions}), 4)
+        self.assertIn('filler_echo#dup1', {s.id for s in longmemeval([row])[0].sessions})
+
+    def test_repeated_evidence_id_fails(self):
+        from memory_canvas.data import longmemeval
+        row = native('foxtrot', '31', '29')
+        row['haystack_session_ids'][0] = 'answer_foxtrot_1'
+        with self.assertRaises(ValueError):
+            longmemeval([row])
+
+
 class JsonlTests(unittest.TestCase):
     def test_unicode_line_separator_inside_strings(self):
         from memory_canvas.data import write_histories

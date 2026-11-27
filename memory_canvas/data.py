@@ -60,10 +60,18 @@ def longmemeval(rows: list[dict], opaque_session_ids: bool = False) -> list[Hist
         if not (len(raw_sessions) == len(ids) == len(dates)):
             raise ValueError("LongMemEval history/date/id lengths differ")
         sessions = []
+        # LongMemEval-S cleaned repeats a few non-evidence session ids with different content;
+        # keep every session and give repeats a deterministic suffix in haystack order.
+        seen: Counter = Counter()
+        repeated = {str(x) for x, n in Counter(map(str, ids)).items() if n > 1}
+        if repeated & set(map(str, row.get("answer_session_ids", []))):
+            raise ValueError("Evidence session id is repeated in the haystack; cannot map evidence")
         for raw, sid, date in zip(raw_sessions, ids, dates):
             # Explicit allowlist strips has_answer and all other gold metadata.
             text = "\n".join(f"{m['role']}: {m['content']}" for m in raw)
-            sessions.append(Session(rename(sid), text, timestamp(date)))
+            seen[str(sid)] += 1
+            unique = str(sid) if seen[str(sid)] == 1 else f"{sid}#dup{seen[str(sid)] - 1}"
+            sessions.append(Session(rename(unique), text, timestamp(date)))
         sessions.sort(key=lambda s: (s.observed_at or "", s.id))
         hid = "lme-" + digest([asdict(s) for s in sessions])[:20]
         history = grouped.setdefault(hid, History(hid, "longmemeval", sessions, [], "cleaned-S"))
