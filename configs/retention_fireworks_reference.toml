@@ -2,7 +2,17 @@ extends = "fireworks.toml"
 
 [experiment]
 conditions = ["C2"]
+require_complete_reader = true
+
+[models.reader]
+max_tokens = 768
+
+[models.reader.extra_body]
+reasoning_effort = "none"
+
+[models.extractor]
+max_tokens = 4096
 
 [budget]
 max_api_attempts = 3000
-max_reserved_tokens = 4000000
+max_reserved_tokens = 5000000

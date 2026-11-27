@@ -100,6 +100,9 @@ run at 900 and 2,400 bytes. C2 runs once with its full archive. The request
 cache is shared across the three stages within a split, including extraction.
 Before cache hits or retries, plan for 650 initial extractor calls and 3,500
 reader evaluations on test. Preview counts each stage independently.
+The Fireworks profiles request reasoning disabled and use larger output
+allowances for extraction and answers. A truncated reader response is
+recorded as an execution error, so the report does not silently score it.
 
 Use development to check extraction and confirm eviction occurs at both
 budgets. If you tune either budget, finish tuning before starting test. A
@@ -108,7 +111,7 @@ Rerun the same command to resume the saved run. Keep the model, settings,
 and code fixed during a split.
 
 Each run saves its own logs. The combined report at
-`runs/retention-fireworks-test/report.json` requires complete scoring. Its
+`runs/retention-fireworks-test-v2/report.json` requires complete scoring. Its
 primary comparison is the paired difference in before/during/after success
 between upcoming + active and active-only, with intervals resampled by
 timeline. It also reports stale actions, historical and durable recall,

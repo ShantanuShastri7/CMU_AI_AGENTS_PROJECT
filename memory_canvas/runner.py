@@ -135,6 +135,8 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                     reader_before = client.logical_usage
                     prediction, _, views, tool_calls, finish = answer(question, query_plan, store, condition, config, client, rep)
                     reader_usage = difference(client.logical_usage, reader_before)
+                    if exp.get('require_complete_reader', False) and finish in {'length', 'max_tokens'}:
+                        raise ValueError('Reader reached its output limit before completing the response')
                     scores = lexical(prediction, question.answers)
                     score = scores['substring_exact_match']
                     if question.metric == ACTION_METRIC:
