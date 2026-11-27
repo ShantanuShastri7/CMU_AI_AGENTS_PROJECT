@@ -46,8 +46,14 @@ def load_histories(path: str | Path) -> list[History]:
     return histories
 
 
-def longmemeval(rows: list[dict]) -> list[History]:
+def opaque_session_id(sid: str) -> str:
+    """LongMemEval names every evidence session answer_*, so raw ids reveal answer_session_ids."""
+    return "s" + digest(["lme-session", str(sid)])[:12]
+
+
+def longmemeval(rows: list[dict], opaque_session_ids: bool = False) -> list[History]:
     grouped: dict[str, History] = {}
+    rename = opaque_session_id if opaque_session_ids else str
     for row in rows:
         raw_sessions, ids, dates = row["haystack_sessions"], row["haystack_session_ids"], row["haystack_dates"]
         if not (len(raw_sessions) == len(ids) == len(dates)):
@@ -56,7 +62,7 @@ def longmemeval(rows: list[dict]) -> list[History]:
         for raw, sid, date in zip(raw_sessions, ids, dates):
             # Explicit allowlist strips has_answer and all other gold metadata.
             text = "\n".join(f"{m['role']}: {m['content']}" for m in raw)
-            sessions.append(Session(str(sid), text, timestamp(date)))
+            sessions.append(Session(rename(sid), text, timestamp(date)))
         sessions.sort(key=lambda s: (s.observed_at or "", s.id))
         hid = "lme-" + digest([asdict(s) for s in sessions])[:20]
         history = grouped.setdefault(hid, History(hid, "longmemeval", sessions, [], "cleaned-S"))
@@ -64,7 +70,7 @@ def longmemeval(rows: list[dict]) -> list[History]:
         history.questions.append(Question(str(row["question_id"]), row["question"],
             answer if isinstance(answer, list) else [str(answer)], row["question_type"],
             timestamp(row.get("question_date")), "longmemeval_judge_required",
-            list(map(str, row.get("answer_session_ids", []))), [], str(row["question_id"]).endswith("_abs")))
+            [rename(x) for x in row.get("answer_session_ids", [])], [], str(row["question_id"]).endswith("_abs")))
     return list(grouped.values())
 
 

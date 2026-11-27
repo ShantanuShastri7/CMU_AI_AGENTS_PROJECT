@@ -47,6 +47,8 @@ def main(argv=None):
             p.add_argument('--source-regex', default='fact(?:consolidation)?_(sh|mh)')
             p.add_argument('--context-regex', help='Additional metadata.source filter (e.g. 64k)')
             p.add_argument('--chunk-chars', type=int, default=4000)
+            p.add_argument('--opaque-session-ids', action='store_true',
+                           help='LongMemEval only: hash session ids (raw ids mark evidence sessions as answer_*)')
             p.add_argument('--output', required=True)
     p = commands.add_parser('sample')
     p.add_argument('--data', required=True)
@@ -89,9 +91,11 @@ def main(argv=None):
         if args.command == 'sources':
             print(json.dumps({'provenance': provenance, 'sources': source_counts(rows)}, indent=2))
         else:
-            histories = longmemeval(rows) if args.benchmark == 'lme' else mab(rows, args.source_regex, args.context_regex, args.chunk_chars)
+            histories = (longmemeval(rows, args.opaque_session_ids) if args.benchmark == 'lme'
+                         else mab(rows, args.source_regex, args.context_regex, args.chunk_chars))
+            extra = {'opaque_session_ids': True} if args.opaque_session_ids else {}
             write_histories(histories, args.output, {**provenance, 'adapter': args.benchmark,
-                'source_regex': args.source_regex, 'context_regex': args.context_regex, 'chunk_chars': args.chunk_chars})
+                'source_regex': args.source_regex, 'context_regex': args.context_regex, 'chunk_chars': args.chunk_chars, **extra})
             # Validate saved IDs and timestamps before declaring preparation successful.
             load_histories(args.output)
             print(f'Prepared {len(histories)} histories, {sum(len(h.questions) for h in histories)} questions: {args.output}')
