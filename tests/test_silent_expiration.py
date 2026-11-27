@@ -196,6 +196,22 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(results['doubt']['alpha@hidden']['action'], 'UNSURE')
 
 
+class JsonlTests(unittest.TestCase):
+    def test_unicode_line_separator_inside_strings(self):
+        from memory_canvas.data import write_histories
+        from memory_canvas.metrics import read_results
+        from memory_canvas.types import History, Question, Session
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        text = 'first\u2028second\x85third'
+        path = Path(tmp.name) / 'h.jsonl'
+        write_histories([History('h', 'demo', [Session('s', text, None)], [Question('q', 'Q?', ['a'])])], path, {})
+        self.assertEqual(load_histories(path)[0].sessions[0].text, text)
+        results = Path(tmp.name) / 'r.jsonl'
+        results.write_text(json.dumps({'prediction': text}, ensure_ascii=False) + '\n')
+        self.assertEqual(read_results(results)[0]['prediction'], text)
+
+
 class StatsTests(unittest.TestCase):
     def test_mcnemar_exact(self):
         self.assertEqual(mcnemar_exact(0, 0), 1.0)

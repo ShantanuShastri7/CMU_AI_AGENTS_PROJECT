@@ -35,7 +35,8 @@ def lexical(prediction: str, answers: list[str]) -> dict:
 
 def read_results(path):
     path = Path(path)
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    # Split on \n only: str.splitlines() also breaks on U+2028 etc. inside JSON strings.
+    return [json.loads(x) for x in path.read_text().split('\n') if x.strip()] if path.exists() else []
 
 
 def latest_results(path):

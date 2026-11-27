@@ -13,7 +13,8 @@ from .types import History, Question, Session, digest, timestamp
 def read_json(path: str | Path) -> list:
     path = Path(path)
     if path.suffix == ".jsonl":
-        return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        # Split on \n only: str.splitlines() also breaks on U+2028 etc. inside JSON strings.
+        return [json.loads(line) for line in path.read_text().split('\n') if line.strip()]
     data = json.loads(path.read_text())
     return data if isinstance(data, list) else [data]
 
