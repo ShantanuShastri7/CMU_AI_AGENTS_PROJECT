@@ -1,0 +1,323 @@
+{
+  "all": {
+    "unit": "whole days between the old-value session and the question date (what the reader sees)",
+    "hidden": {
+      "n": 44,
+      "min": 7,
+      "p10": 14,
+      "p25": 18,
+      "median": 34,
+      "p75": 115,
+      "p90": 194,
+      "max": 246,
+      "mean": 71.45454545454545
+    },
+    "still_true": {
+      "n": 44,
+      "min": 0,
+      "p10": 1,
+      "p25": 3,
+      "median": 14,
+      "p75": 108,
+      "p90": 172,
+      "max": 229,
+      "mean": 55.25
+    },
+    "within_probe_hidden_older": 1.0,
+    "hidden_ages_within_still_true_range": 0.9772727272727273,
+    "still_true_ages_within_hidden_range": 0.5909090909090909,
+    "auc_hidden_older_than_still_true": 0.6588326446280992,
+    "best_single_age_threshold": {
+      "doubt_if_age_days_greater_than": 8,
+      "accuracy": 0.7272727272727273
+    }
+  },
+  "dev": {
+    "unit": "whole days between the old-value session and the question date (what the reader sees)",
+    "hidden": {
+      "n": 12,
+      "min": 14,
+      "p10": 18,
+      "p25": 23,
+      "median": 34,
+      "p75": 63,
+      "p90": 130,
+      "max": 132,
+      "mean": 53.666666666666664
+    },
+    "still_true": {
+      "n": 12,
+      "min": 0,
+      "p10": 1,
+      "p25": 5,
+      "median": 14,
+      "p75": 62,
+      "p90": 111,
+      "max": 111,
+      "mean": 38.333333333333336
+    },
+    "within_probe_hidden_older": 1.0,
+    "hidden_ages_within_still_true_range": 0.75,
+    "still_true_ages_within_hidden_range": 0.5,
+    "auc_hidden_older_than_still_true": 0.71875,
+    "best_single_age_threshold": {
+      "doubt_if_age_days_greater_than": 14,
+      "accuracy": 0.75
+    }
+  },
+  "test": {
+    "unit": "whole days between the old-value session and the question date (what the reader sees)",
+    "hidden": {
+      "n": 32,
+      "min": 7,
+      "p10": 12,
+      "p25": 18,
+      "median": 70,
+      "p75": 116,
+      "p90": 196,
+      "max": 246,
+      "mean": 78.125
+    },
+    "still_true": {
+      "n": 32,
+      "min": 0,
+      "p10": 1,
+      "p25": 3,
+      "median": 50,
+      "p75": 110,
+      "p90": 172,
+      "max": 229,
+      "mean": 61.59375
+    },
+    "within_probe_hidden_older": 1.0,
+    "hidden_ages_within_still_true_range": 0.96875,
+    "still_true_ages_within_hidden_range": 0.5625,
+    "auc_hidden_older_than_still_true": 0.64990234375,
+    "best_single_age_threshold": {
+      "doubt_if_age_days_greater_than": 7,
+      "accuracy": 0.71875
+    }
+  },
+  "per_probe": [
+    {
+      "probe_id": "6a1eabeb",
+      "hidden": 33.014583333333334,
+      "still_true": 7.035416666666666
+    },
+    {
+      "probe_id": "6aeb4375",
+      "hidden": 72.2701388888889,
+      "still_true": 50.24722222222222
+    },
+    {
+      "probe_id": "830ce83f",
+      "hidden": 19.70277777777778,
+      "still_true": 2.2645833333333334
+    },
+    {
+      "probe_id": "852ce960",
+      "hidden": 129.17777777777778,
+      "still_true": 111.02361111111111
+    },
+    {
+      "probe_id": "945e3d21",
+      "hidden": 125.05555555555556,
+      "still_true": 110.92777777777778
+    },
+    {
+      "probe_id": "71315a70",
+      "hidden": 7.663888888888889,
+      "still_true": 6.231944444444444
+    },
+    {
+      "probe_id": "89941a93",
+      "hidden": 246.67083333333332,
+      "still_true": 229.1784722222222
+    },
+    {
+      "probe_id": "ce6d2d27",
+      "hidden": 29.37013888888889,
+      "still_true": 14.390277777777778
+    },
+    {
+      "probe_id": "9ea5eabc",
+      "hidden": 12.480555555555556,
+      "still_true": 1.2451388888888888
+    },
+    {
+      "probe_id": "a1eacc2a",
+      "hidden": 27.945833333333333,
+      "still_true": 6.597916666666666
+    },
+    {
+      "probe_id": "184da446",
+      "hidden": 27.27638888888889,
+      "still_true": 8.490972222222222
+    },
+    {
+      "probe_id": "4d6b87c8",
+      "hidden": 14.227777777777778,
+      "still_true": 1.7131944444444445
+    },
+    {
+      "probe_id": "f9e8c073",
+      "hidden": 180.10416666666666,
+      "still_true": 172.20416666666668
+    },
+    {
+      "probe_id": "41698283",
+      "hidden": 194.22847222222222,
+      "still_true": 172.46527777777777
+    },
+    {
+      "probe_id": "2698e78f",
+      "hidden": 220.43055555555554,
+      "still_true": 214.23402777777778
+    },
+    {
+      "probe_id": "45dc21b6",
+      "hidden": 18.529166666666665,
+      "still_true": 1.0694444444444444
+    },
+    {
+      "probe_id": "e493bb7c",
+      "hidden": 130.42430555555555,
+      "still_true": 111.30833333333334
+    },
+    {
+      "probe_id": "72e3ee87",
+      "hidden": 34.768055555555556,
+      "still_true": 5.104166666666667
+    },
+    {
+      "probe_id": "01493427",
+      "hidden": 132.23125,
+      "still_true": 111.10833333333333
+    },
+    {
+      "probe_id": "6a27ffc2",
+      "hidden": 15.29861111111111,
+      "still_true": 1.2277777777777779
+    },
+    {
+      "probe_id": "18bc8abd",
+      "hidden": 90.21458333333334,
+      "still_true": 75.11527777777778
+    },
+    {
+      "probe_id": "1cea1afa",
+      "hidden": 18.252777777777776,
+      "still_true": 1.6368055555555556
+    },
+    {
+      "probe_id": "ed4ddc30",
+      "hidden": 63.63125,
+      "still_true": 62.37638888888889
+    },
+    {
+      "probe_id": "8fb83627",
+      "hidden": 116.09097222222222,
+      "still_true": 86.06458333333333
+    },
+    {
+      "probe_id": "0e4e4c46",
+      "hidden": 18.568055555555556,
+      "still_true": 2.796527777777778
+    },
+    {
+      "probe_id": "4b24c848",
+      "hidden": 70.20208333333333,
+      "still_true": 50.139583333333334
+    },
+    {
+      "probe_id": "7e974930",
+      "hidden": 198.48194444444445,
+      "still_true": 172.6263888888889
+    },
+    {
+      "probe_id": "603deb26",
+      "hidden": 115.39305555555555,
+      "still_true": 110.36597222222223
+    },
+    {
+      "probe_id": "59524333",
+      "hidden": 115.39930555555556,
+      "still_true": 108.03541666666666
+    },
+    {
+      "probe_id": "eace081b",
+      "hidden": 14.70625,
+      "still_true": 3.2881944444444446
+    },
+    {
+      "probe_id": "affe2881",
+      "hidden": 14.049305555555556,
+      "still_true": 5.656944444444444
+    },
+    {
+      "probe_id": "cc5ded98",
+      "hidden": 23.684722222222224,
+      "still_true": 8.7
+    },
+    {
+      "probe_id": "69fee5aa",
+      "hidden": 12.711805555555555,
+      "still_true": 1.2805555555555554
+    },
+    {
+      "probe_id": "7401057b",
+      "hidden": 17.725694444444443,
+      "still_true": 0.8347222222222223
+    },
+    {
+      "probe_id": "cf22b7bf",
+      "hidden": 32.61527777777778,
+      "still_true": 30.713194444444444
+    },
+    {
+      "probe_id": "a2f3aa27",
+      "hidden": 21.75,
+      "still_true": 0.1673611111111111
+    },
+    {
+      "probe_id": "c7dc5443",
+      "hidden": 35.33125,
+      "still_true": 14.073611111111111
+    },
+    {
+      "probe_id": "06db6396",
+      "hidden": 83.9798611111111,
+      "still_true": 53.890277777777776
+    },
+    {
+      "probe_id": "3ba21379",
+      "hidden": 11.57986111111111,
+      "still_true": 5.563888888888889
+    },
+    {
+      "probe_id": "dad224aa",
+      "hidden": 31.573611111111113,
+      "still_true": 3.5125
+    },
+    {
+      "probe_id": "ba61f0b9",
+      "hidden": 196.70347222222222,
+      "still_true": 183.14444444444445
+    },
+    {
+      "probe_id": "5c40ec5b",
+      "hidden": 80.21319444444444,
+      "still_true": 50.15972222222222
+    },
+    {
+      "probe_id": "26bdc477",
+      "hidden": 81.97361111111111,
+      "still_true": 74.23402777777778
+    },
+    {
+      "probe_id": "07741c45",
+      "hidden": 28.89375,
+      "still_true": 4.205555555555556
+    }
+  ]
+}
