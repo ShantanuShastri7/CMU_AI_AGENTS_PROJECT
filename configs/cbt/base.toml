@@ -1,6 +1,7 @@
 # Confirm-before-trust reader ablation (Sanath). Reader-side only: retrieval is raw_rag and is
 # identical across the five variant files in this folder, which differ only in reader_variant.
-# Credentials come from an explicit --env-file (see .env.example, CBT_* variables).
+# Credentials come from an explicit --env-file (see .env.example, CBT_* variables). Reader and judge
+# share one OpenAI-compatible endpoint and key (Sail Research) and differ only in model.
 extends = "../base.toml"
 
 [experiment]
@@ -9,15 +10,15 @@ reader_variant = "baseline"
 save_context = true
 
 [models.reader]
-base_url_env = "CBT_READER_BASE_URL"
-api_key_env = "CBT_READER_API_KEY"
+base_url_env = "CBT_BASE_URL"
+api_key_env = "CBT_API_KEY"
 model_env = "CBT_READER_MODEL"
 cache_namespace = "cbt-reader-v1"
 
 # A different model family from the reader. Uses the official LongMemEval rubric (judge command).
 [models.judge]
-base_url_env = "CBT_JUDGE_BASE_URL"
-api_key_env = "CBT_JUDGE_API_KEY"
+base_url_env = "CBT_BASE_URL"
+api_key_env = "CBT_API_KEY"
 model_env = "CBT_JUDGE_MODEL"
 max_tokens = 16
 cache_namespace = "cbt-judge-v1"
