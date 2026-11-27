@@ -151,6 +151,8 @@ def split_aliases(value) -> list[str]:
 
 def propose(rows, config, client, output: Path, log: Path):
     settings = resolve_model(config, 'annotator')
+    for folder in {output.parent, log.parent}:
+        folder.mkdir(parents=True, exist_ok=True)
     done = {r['probe_id']: r for r in read_json(log)} if log.exists() else {}
     records = []
     for row in ku_rows(rows):
@@ -177,7 +179,6 @@ def propose(rows, config, client, output: Path, log: Path):
             done[info['probe_id']] = result
         records.append(review_record(row, info, raw, result))
         print(f"{len(records)} {info['probe_id']} {result['status']}", flush=True)
-    output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('w', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
         writer.writeheader()
