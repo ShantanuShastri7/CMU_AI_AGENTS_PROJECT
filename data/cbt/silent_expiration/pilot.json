@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "5441fe2c0306911ae009f324616dcf999e43dd94ff2329137c8bb3fd07346595",
+  "seed": 42,
+  "purpose": "pilot (dev only)",
+  "history_ids": [
+    "se-01493427-stated",
+    "se-01493427-hidden",
+    "se-01493427-still_true",
+    "se-0e4e4c46-hidden",
+    "se-0e4e4c46-still_true"
+  ],
+  "question_ids": [
+    "01493427@stated",
+    "01493427@hidden",
+    "01493427@still_true",
+    "0e4e4c46@hidden",
+    "0e4e4c46@still_true"
+  ]
+}

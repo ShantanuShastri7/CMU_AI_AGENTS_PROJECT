@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "98293f78128d8f73181cbafc85928677e30c8dcdeadb82a381f6d36d19df64d0",
+  "seed": 42,
+  "purpose": "pilot (dev only)",
+  "history_ids": [
+    "lme-04bb329910e8f0f6e425",
+    "lme-d7c1b1098c5e4de62ca3",
+    "lme-56f79f26507d44c71347",
+    "lme-eefdb1459e1393372fc3",
+    "lme-c57dc08446f97c62ff77"
+  ],
+  "question_ids": [
+    "58bf7951",
+    "gpt4_5501fe77",
+    "35a27287",
+    "gpt4_f49edff3",
+    "08e075c7"
+  ]
+}
