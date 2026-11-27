@@ -1,0 +1,8 @@
+extends = "fireworks.toml"
+
+[experiment]
+conditions = ["C2"]
+
+[budget]
+max_api_attempts = 3000
+max_reserved_tokens = 4000000

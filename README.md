@@ -84,6 +84,37 @@ a verbatim quote. If a chunk cannot be recovered, the history is marked failed.
 Completed requests are cached for resumption. Preview counts initial requests,
 and the invocation budget also counts recovery requests and transport retries.
 
+### Full Fireworks retention suite
+
+```sh
+bash scripts/run_retention_fireworks.sh test preview
+bash scripts/run_retention_fireworks.sh development
+bash scripts/run_retention_fireworks.sh test
+```
+
+Set `FIREWORKS_API_KEY` and `FIREWORKS_MODEL` in the calling shell. The suite
+generates 20 development timelines and 100 test timelines from ten synthetic
+scenario families. Development and test have distinct IDs, city pools and
+dates. The test set has five probes per timeline. The three bounded policies
+run at 900 and 2,400 bytes. C2 runs once with its full archive. The request
+cache is shared across the three stages within a split, including extraction.
+Before cache hits or retries, plan for 650 initial extractor calls and 3,500
+reader evaluations on test. Preview counts each stage independently.
+
+Use development to check extraction and confirm eviction occurs at both
+budgets. If you tune either budget, finish tuning before starting test. A
+stage that runs out of budget or encounters request errors stops the script.
+Rerun the same command to resume the saved run. Keep the model, settings,
+and code fixed during a split.
+
+Each run saves its own logs. The combined report at
+`runs/retention-fireworks-test/report.json` requires complete scoring. Its
+primary comparison is the paired difference in before/during/after success
+between upcoming + active and active-only, with intervals resampled by
+timeline. It also reports stale actions, historical and durable recall,
+evictions, storage size, and provider usage. Recall probes explicitly ask
+for the exact city or name to make automated grading more consistent.
+
 ## How memory integrates
 
 ```mermaid
