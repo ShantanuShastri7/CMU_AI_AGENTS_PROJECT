@@ -1,0 +1,578 @@
+{
+  "histories": 20,
+  "questions": 100,
+  "runs": {
+    "reference": {
+      "storage_bytes": null,
+      "physical_api_attempts": 25,
+      "reported_input_tokens": 21996,
+      "reported_output_tokens": 9815,
+      "conditions": {
+        "C2": {
+          "lifecycle_accuracy": 0.45,
+          "action_accuracy": 0.8,
+          "stale_action_rate": 0.25,
+          "stale_trials": 24,
+          "clarification_rate": 0.5833333333333334,
+          "probes_with_eviction": 0,
+          "mean_store_bytes": 4242.75,
+          "mean_reader_input_tokens": 1206.32,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 1.0,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.7,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.9,
+              "probes": 20
+            }
+          }
+        }
+      }
+    },
+    "tight": {
+      "storage_bytes": 900,
+      "physical_api_attempts": 176,
+      "reported_input_tokens": 82214,
+      "reported_output_tokens": 18866,
+      "conditions": {
+        "C2_recency": {
+          "lifecycle_accuracy": 0.35,
+          "action_accuracy": 0.7666666666666667,
+          "stale_action_rate": 0.125,
+          "stale_trials": 24,
+          "clarification_rate": 0.8666666666666667,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 672.48,
+          "mean_reader_input_tokens": 498.44,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 1.0,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.4,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.45,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.1,
+              "probes": 20
+            }
+          }
+        },
+        "C2_active": {
+          "lifecycle_accuracy": 0.45,
+          "action_accuracy": 0.8,
+          "stale_action_rate": 0.125,
+          "stale_trials": 24,
+          "clarification_rate": 0.8333333333333334,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 680.16,
+          "mean_reader_input_tokens": 497.46,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.8333333333333334,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 1.0,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.35,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.55,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.2,
+              "probes": 20
+            }
+          }
+        },
+        "C2_pending_active": {
+          "lifecycle_accuracy": 0.7,
+          "action_accuracy": 0.8833333333333333,
+          "stale_action_rate": 0.20833333333333334,
+          "stale_trials": 24,
+          "clarification_rate": 0.6166666666666667,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 729.24,
+          "mean_reader_input_tokens": 457.27,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 1.0,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.25,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.8,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.8,
+              "probes": 20
+            }
+          }
+        }
+      }
+    },
+    "roomy": {
+      "storage_bytes": 2400,
+      "physical_api_attempts": 193,
+      "reported_input_tokens": 187243,
+      "reported_output_tokens": 24836,
+      "conditions": {
+        "C2_recency": {
+          "lifecycle_accuracy": 0.35,
+          "action_accuracy": 0.7333333333333333,
+          "stale_action_rate": 0.20833333333333334,
+          "stale_trials": 24,
+          "clarification_rate": 0.8,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 2235.35,
+          "mean_reader_input_tokens": 1043.91,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.3333333333333333,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 0.95,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.9,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.4,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.1,
+              "probes": 20
+            }
+          }
+        },
+        "C2_active": {
+          "lifecycle_accuracy": 0.45,
+          "action_accuracy": 0.7666666666666667,
+          "stale_action_rate": 0.20833333333333334,
+          "stale_trials": 24,
+          "clarification_rate": 0.7666666666666667,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 2242.15,
+          "mean_reader_input_tokens": 1040.67,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.3333333333333333,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.85,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 0.95,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.9,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.5,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.2,
+              "probes": 20
+            }
+          }
+        },
+        "C2_pending_active": {
+          "lifecycle_accuracy": 0.7,
+          "action_accuracy": 0.8666666666666667,
+          "stale_action_rate": 0.16666666666666666,
+          "stale_trials": 24,
+          "clarification_rate": 0.6,
+          "probes_with_eviction": 98,
+          "mean_store_bytes": 2217.26,
+          "mean_reader_input_tokens": 1016.74,
+          "breakdown": {
+            "action/advance_notice": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/cancelled": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/changed_city": {
+              "accuracy": 0.5,
+              "probes": 6
+            },
+            "action/durable_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/extended": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/late_pressure": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/overlapping": {
+              "accuracy": 0.6666666666666666,
+              "probes": 6
+            },
+            "action/returned_home": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/short_trip": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "action/undated": {
+              "accuracy": 1.0,
+              "probes": 6
+            },
+            "after": {
+              "accuracy": 0.9,
+              "probes": 20
+            },
+            "before": {
+              "accuracy": 0.9,
+              "probes": 20
+            },
+            "durable": {
+              "accuracy": 0.9,
+              "probes": 20
+            },
+            "during": {
+              "accuracy": 0.8,
+              "probes": 20
+            },
+            "historical": {
+              "accuracy": 0.8,
+              "probes": 20
+            }
+          }
+        }
+      }
+    }
+  },
+  "primary_contrasts": {
+    "tight": {
+      "paired_timelines": 20,
+      "delta": 0.25,
+      "ci95": [
+        -0.05,
+        0.55
+      ]
+    },
+    "roomy": {
+      "paired_timelines": 20,
+      "delta": 0.25,
+      "ci95": [
+        -0.05,
+        0.55
+      ]
+    }
+  },
+  "models": {
+    "reader": {
+      "kind": "openai",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "endpoint": "https://api.fireworks.ai/inference/v1",
+      "cache_namespace": "fireworks-pilot-v1"
+    },
+    "extractor": {
+      "kind": "openai",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "endpoint": "https://api.fireworks.ai/inference/v1",
+      "cache_namespace": "fireworks-pilot-v1"
+    },
+    "planner": {
+      "kind": "openai",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "endpoint": "https://api.fireworks.ai/inference/v1",
+      "cache_namespace": "fireworks-pilot-v1"
+    },
+    "judge": {
+      "kind": "openai",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "endpoint": "https://api.fireworks.ai/inference/v1",
+      "cache_namespace": "fireworks-pilot-v1"
+    }
+  }
+}

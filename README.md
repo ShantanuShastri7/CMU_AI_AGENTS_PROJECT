@@ -119,6 +119,9 @@ timeline. It also reports stale actions, historical and durable recall,
 evictions, storage size, and provider usage. Recall probes explicitly ask
 for the exact city or name to make automated grading more consistent.
 
+The [completed Fireworks ablation findings](artifacts/retention-fireworks-v3/FINDINGS.md)
+include the held-out results, development comparisons, and links to both archived reports.
+
 ## How memory integrates
 
 ```mermaid
