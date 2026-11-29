@@ -43,3 +43,58 @@ is reworded after development scores are seen.
 - **Phase 2 check.** `scripts/replay_phase2.py` must reproduce phase 2's test results from its saved
   replies. It did with this code: 2,400 of 2,400 rows matched, no request was sent, and both summaries
   were the same (`phase2_replay.json`).
+
+## Development (official run `development-r1`, before the freeze)
+
+Development scores were not read. Only the checks below and the timing were used, and no version was
+reworded.
+
+- **Are stays extracted and shown?** Yes. On all 500 probes, a shown record names the stay's city
+  (0.0% missing, against the 5% limit). In all 100 stories, no extracted fact about the city has an
+  end date, including facts from "for the weekend", "for a month" and "this semester". Nothing needed
+  fixing. The token budget dropped no records.
+- **Does each version change only what it may?** Yes. All 3,500 answers were compared with
+  baseline. Record ids were the same, and no record changed beyond that version's permitted change.
+- **Every reply finished.**
+- **Problems found before any live call or while timing.**
+  - Unscored probes had no accepted answer, and the shared summary code cannot handle that. They now
+    accept either action. An offline run found this before any live call.
+  - I first timed the test's requests with 32, 48, 64 and 96 workers. After the 32- and 48-worker
+    steps ran at about 1.8 to 1.9 attempts a second, I wrongly concluded that Sail capped this
+    account's speed. I cancelled the 96-worker steps and ran the last four versions with 32 workers.
+    The 64-worker step, which I had let finish, then ran at 5.2 attempts a second.
+    The slow steps were slow for other reasons. Baseline's step also extracted the facts, and some
+    others hit slow periods on Sail's side. In the `status` step (48 workers) and the `status_hint` step
+    (32 workers), some replies took over 100 seconds, and 10 and 30 attempts failed. No final answer failed.
+  - A second 64-worker step, `baseline_x3` on development (1,377 attempts, two extra replicates per
+    probe), ran at 6.5 attempts a second. Its extra answers were used only for timing.
+  - This Mac is short on memory, with most of its swap space in use by other apps. The 96-worker steps
+    were not run, so the test uses 64 workers.
+
+## Sizing
+
+`scripts/trust_curve_size.py` pooled the two 64-worker development steps. Its output is in
+`sizing.json`. The measured rate was 6.04 attempts a second, and the planned rate, 10% lower, was 5.43. The
+attempts per probe and tokens per attempt come from development, separately for each version
+and for extraction.
+
+| N | Stories | Estimated calls | Estimated cost | Estimated hours | Fits |
+|---|---|---|---|---|---|
+| 100 | 1,600 | 118,547 | $31.36 | 6.07 | no: time and cost |
+| **80** | **1,280** | **94,837** | **$25.09** | **4.86** | **yes** |
+| 60 | 960 | 71,128 | $18.82 | 3.64 | yes |
+| 40 | 640 | 47,419 | $12.54 | 2.43 | yes |
+
+**N = 80, with all seven probe days.** The fallback of dropping days 3 and 14 was not needed. That
+gives 960 main stories (80 per kind) and 320 follow-up stories (40 of each type for each short kind).
+There are 7,360 probes per version. Phase 3 had already used 6,876 calls and an estimated $1.81
+when this was decided.
+
+**This may be optimistic.** The rule uses steps at the test's worker count, and both 64-worker steps
+ran while Sail was fast. Two steps with fewer workers hit slow periods. If the test hits similar
+periods, it could take longer than 5 hours. The rule was not changed to get a different N.
+`run_trust_curve.sh` checks both spending caps after every step.
+
+**Replicates.** A random quarter of the stories (320) was drawn with seed 20261129 and saved in
+`data/trust_curve/test_subset.json` before any test call. Baseline, status and status_hint run three
+times on it.

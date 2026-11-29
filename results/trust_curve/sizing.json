@@ -1,0 +1,342 @@
+{
+  "limits": {
+    "hours": 5.0,
+    "calls": 150000,
+    "dollars": 30.0
+  },
+  "already_used": {
+    "attempts": 6876,
+    "estimated_dollars": 1.8057
+  },
+  "throughput": {
+    "steps": [
+      "status_plain",
+      "baseline_x3_64workers"
+    ],
+    "workers": 64,
+    "measured_attempts_per_second": 6.039,
+    "safety_margin": 0.9,
+    "planned_attempts_per_second": 5.435
+  },
+  "attempts_per_second_by_step": {
+    "baseline": {
+      "workers": 32,
+      "attempts_per_second": 1.887,
+      "seconds_per_attempt": 17.0
+    },
+    "baseline_x3_64workers": {
+      "workers": 64,
+      "attempts_per_second": 6.53,
+      "seconds_per_attempt": 9.8
+    },
+    "hint_only": {
+      "workers": 32,
+      "attempts_per_second": 3.234,
+      "seconds_per_attempt": 9.9
+    },
+    "status": {
+      "workers": 48,
+      "attempts_per_second": 1.823,
+      "seconds_per_attempt": 26.3
+    },
+    "status_hint": {
+      "workers": 32,
+      "attempts_per_second": 2.014,
+      "seconds_per_attempt": 15.9
+    },
+    "status_hint_notool": {
+      "workers": 32,
+      "attempts_per_second": 2.91,
+      "seconds_per_attempt": 11.0
+    },
+    "status_no_applicable": {
+      "workers": 32,
+      "attempts_per_second": 2.693,
+      "seconds_per_attempt": 11.9
+    },
+    "status_plain": {
+      "workers": 64,
+      "attempts_per_second": 5.21,
+      "seconds_per_attempt": 12.3
+    }
+  },
+  "development_steps": {
+    "baseline": {
+      "shards": 100,
+      "workers": 32,
+      "rows": 500,
+      "attempts": 1329,
+      "input_tokens": 1195511,
+      "output_tokens": 501742,
+      "failed_rows": 0,
+      "cache_entries_added": 1327,
+      "wall_seconds": 916.8,
+      "attempts_per_second": 1.45,
+      "busy_seconds": 22541.4,
+      "worker_use": 0.768,
+      "failures": []
+    },
+    "baseline_x3_64workers": {
+      "shards": 100,
+      "workers": 64,
+      "rows": 1500,
+      "attempts": 1377,
+      "input_tokens": 2078016,
+      "output_tokens": 382076,
+      "failed_rows": 0,
+      "cache_entries_added": 1377,
+      "wall_seconds": 364.1,
+      "attempts_per_second": 3.782,
+      "busy_seconds": 13495.9,
+      "worker_use": 0.579,
+      "failures": []
+    },
+    "hint_only": {
+      "shards": 100,
+      "workers": 32,
+      "rows": 500,
+      "attempts": 695,
+      "input_tokens": 1063031,
+      "output_tokens": 187728,
+      "failed_rows": 0,
+      "cache_entries_added": 695,
+      "wall_seconds": 251.9,
+      "attempts_per_second": 2.759,
+      "busy_seconds": 6877.4,
+      "worker_use": 0.853,
+      "failures": []
+    },
+    "status": {
+      "shards": 100,
+      "workers": 48,
+      "rows": 500,
+      "attempts": 645,
+      "input_tokens": 1064911,
+      "output_tokens": 139235,
+      "failed_rows": 0,
+      "cache_entries_added": 635,
+      "wall_seconds": 564.8,
+      "attempts_per_second": 1.142,
+      "busy_seconds": 16985.0,
+      "worker_use": 0.627,
+      "failures": []
+    },
+    "status_hint": {
+      "shards": 100,
+      "workers": 32,
+      "rows": 500,
+      "attempts": 791,
+      "input_tokens": 1289009,
+      "output_tokens": 226375,
+      "failed_rows": 0,
+      "cache_entries_added": 761,
+      "wall_seconds": 476.8,
+      "attempts_per_second": 1.659,
+      "busy_seconds": 12569.1,
+      "worker_use": 0.824,
+      "failures": []
+    },
+    "status_hint_notool": {
+      "shards": 100,
+      "workers": 32,
+      "rows": 500,
+      "attempts": 704,
+      "input_tokens": 1203039,
+      "output_tokens": 197480,
+      "failed_rows": 0,
+      "cache_entries_added": 704,
+      "wall_seconds": 283.5,
+      "attempts_per_second": 2.483,
+      "busy_seconds": 7741.0,
+      "worker_use": 0.853,
+      "failures": []
+    },
+    "status_no_applicable": {
+      "shards": 100,
+      "workers": 32,
+      "rows": 500,
+      "attempts": 685,
+      "input_tokens": 1104299,
+      "output_tokens": 201464,
+      "failed_rows": 0,
+      "cache_entries_added": 683,
+      "wall_seconds": 346.3,
+      "attempts_per_second": 1.978,
+      "busy_seconds": 8139.3,
+      "worker_use": 0.735,
+      "failures": []
+    },
+    "status_plain": {
+      "shards": 100,
+      "workers": 64,
+      "rows": 500,
+      "attempts": 650,
+      "input_tokens": 1085595,
+      "output_tokens": 153940,
+      "failed_rows": 0,
+      "cache_entries_added": 648,
+      "wall_seconds": 342.7,
+      "attempts_per_second": 1.896,
+      "busy_seconds": 7985.1,
+      "worker_use": 0.364,
+      "failures": []
+    }
+  },
+  "attempts_per_returned_attempt": 1.0084,
+  "development_serial_seconds": 2.3,
+  "per_probe": {
+    "baseline": {
+      "attempts": 1.346,
+      "input_tokens": 2024.984,
+      "output_tokens": 362.536
+    },
+    "status": {
+      "attempts": 1.27,
+      "input_tokens": 2129.822,
+      "output_tokens": 278.47
+    },
+    "status_plain": {
+      "attempts": 1.296,
+      "input_tokens": 2171.19,
+      "output_tokens": 307.88
+    },
+    "status_no_applicable": {
+      "attempts": 1.366,
+      "input_tokens": 2208.598,
+      "output_tokens": 402.928
+    },
+    "hint_only": {
+      "attempts": 1.39,
+      "input_tokens": 2126.062,
+      "output_tokens": 375.456
+    },
+    "status_hint": {
+      "attempts": 1.522,
+      "input_tokens": 2578.018,
+      "output_tokens": 452.75
+    },
+    "status_hint_notool": {
+      "attempts": 1.408,
+      "input_tokens": 2406.078,
+      "output_tokens": 394.96
+    }
+  },
+  "per_extracted_message": {
+    "attempts": 1.0219,
+    "input_tokens": 285.9672,
+    "output_tokens": 500.7406
+  },
+  "estimates": [
+    {
+      "N": 100,
+      "main_probe_days": [
+        1,
+        3,
+        7,
+        14,
+        21,
+        45,
+        90
+      ],
+      "stories": 1600,
+      "probes_per_version": 9200,
+      "calls": 118547,
+      "cost_dollars": 31.36,
+      "hours": 6.07,
+      "fits": {
+        "time": false,
+        "calls": true,
+        "cost": false
+      },
+      "fits_all": false
+    },
+    {
+      "N": 80,
+      "main_probe_days": [
+        1,
+        3,
+        7,
+        14,
+        21,
+        45,
+        90
+      ],
+      "stories": 1280,
+      "probes_per_version": 7360,
+      "calls": 94837,
+      "cost_dollars": 25.09,
+      "hours": 4.86,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    },
+    {
+      "N": 60,
+      "main_probe_days": [
+        1,
+        3,
+        7,
+        14,
+        21,
+        45,
+        90
+      ],
+      "stories": 960,
+      "probes_per_version": 5520,
+      "calls": 71128,
+      "cost_dollars": 18.82,
+      "hours": 3.64,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    },
+    {
+      "N": 40,
+      "main_probe_days": [
+        1,
+        3,
+        7,
+        14,
+        21,
+        45,
+        90
+      ],
+      "stories": 640,
+      "probes_per_version": 3680,
+      "calls": 47419,
+      "cost_dollars": 12.54,
+      "hours": 2.43,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    }
+  ],
+  "fallback_without_days_3_and_14": null,
+  "chosen": {
+    "N": 80,
+    "main_probe_days": [
+      1,
+      3,
+      7,
+      14,
+      21,
+      45,
+      90
+    ],
+    "stories": 1280,
+    "probes_per_version": 7360,
+    "calls": 94837,
+    "cost_dollars": 25.09,
+    "hours": 4.86
+  },
+  "within_caps": true
+}
