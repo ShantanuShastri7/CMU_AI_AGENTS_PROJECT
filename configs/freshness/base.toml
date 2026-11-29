@@ -1,6 +1,7 @@
-# Reader-side freshness on tool-choice probes (Sanath, phase 2). Model, extraction, retrieval
-# and limits match Raj's retention_fireworks_reference.toml. The other files in this folder
-# differ only in reader_variant and replicates.
+# Reader-side freshness on tool-choice probes (Sanath, phase 2), run on Sail Research.
+# Extraction, retrieval, output limits and retries match Raj's retention_fireworks_reference.toml.
+# The model is the same (GLM 5.3 Flash) but the host is not, so these runs are not his exact setup.
+# The other files in this folder differ only in reader_variant and replicates, except replay.toml.
 extends = "../retention_fireworks_reference.toml"
 
 [experiment]
@@ -8,3 +9,19 @@ conditions = ["C2", "C2_pending_active"]
 # Used by C2_pending_active only. C2 always reads the full archive, as in Raj's reference run.
 storage_bytes = 2400
 reader_variant = "baseline"
+
+# Credentials come from an explicit --env-file. base_url is blank on purpose: without
+# CBT_BASE_URL the run stops instead of falling back to Fireworks.
+[models.reader]
+base_url = ""
+base_url_env = "CBT_BASE_URL"
+api_key_env = "CBT_API_KEY"
+model_env = "FRESHNESS_MODEL"
+model = "zai-org/GLM-5.3-Flash"
+cache_namespace = "freshness-sail-v1"
+retries = 4
+# Sail rejects max_tokens. asap is its default tier, pinned for the record. No reasoning option is
+# sent, as in Raj's runs: on his pilot stories this gave the closest reply length to his (see
+# results/freshness/reasoning_calibration.json), chosen without looking at scores.
+max_tokens_field = "max_completion_tokens"
+extra_body = { service_tier = "asap" }

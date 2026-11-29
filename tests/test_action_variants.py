@@ -43,13 +43,18 @@ class PromptTests(unittest.TestCase):
         for variant in ('status', 'status_hint'):
             self.assertIs(system_prompt(READER_PROMPT, variant), READER_PROMPT)
 
-    def test_configs_differ_only_in_the_variant(self):
+    def test_configs_differ_only_in_the_variant_and_from_raj_only_in_the_host(self):
+        host = {'base_url', 'base_url_env', 'api_key_env', 'model_env', 'model', 'cache_namespace', 'retries',
+                'max_tokens_field', 'extra_body'}
         configs = {v: load_config(ROOT / f'configs/freshness/{v}.toml') for v in ACTION_VARIANTS}
         raj = load_config(ROOT / 'configs/retention_fireworks_reference.toml')
         for variant, config in configs.items():
             self.assertEqual(config['experiment'].pop('reader_variant'), variant)
             self.assertEqual(config, configs['baseline'])
-            self.assertEqual(config['models'], raj['models'])
+            self.assertEqual(set(config['models']), set(raj['models']))
+            for role, settings in config['models'].items():
+                self.assertEqual({k: v for k, v in settings.items() if k not in host},
+                                 {k: v for k, v in raj['models'][role].items() if k not in host})
             self.assertEqual(config['budget'], raj['budget'])
             self.assertEqual({k: v for k, v in config['experiment'].items() if k not in ('conditions', 'storage_bytes')},
                              {k: v for k, v in raj['experiment'].items() if k != 'conditions'})

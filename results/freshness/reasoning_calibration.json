@@ -1,0 +1,50 @@
+{
+  "target": {
+    "source": "Raj's archived pilot, C2, same three timelines, Fireworks default",
+    "probes": 13,
+    "mean_reader_output_tokens": 121.6923076923077,
+    "probes_cut_off": 1
+  },
+  "settings": {
+    "default (no option sent)": {
+      "probes_ok": 13,
+      "probes_failed": 0,
+      "mean_reader_output_tokens": 117.23076923076923,
+      "probes_cut_off": 0,
+      "extraction_calls": 12,
+      "mean_extraction_output_tokens": 551.4166666666666,
+      "physical_attempts": 25,
+      "failures": []
+    },
+    "medium": {
+      "probes_ok": 13,
+      "probes_failed": 0,
+      "mean_reader_output_tokens": 31.153846153846153,
+      "probes_cut_off": 0,
+      "extraction_calls": 12,
+      "mean_extraction_output_tokens": 114.0,
+      "physical_attempts": 25,
+      "failures": []
+    },
+    "low": {
+      "probes_ok": 13,
+      "probes_failed": 0,
+      "mean_reader_output_tokens": 14.307692307692308,
+      "probes_cut_off": 0,
+      "extraction_calls": 12,
+      "mean_extraction_output_tokens": 84.91666666666667,
+      "physical_attempts": 25,
+      "failures": []
+    },
+    "minimal": {
+      "probes_ok": 13,
+      "probes_failed": 0,
+      "mean_reader_output_tokens": 15.307692307692308,
+      "probes_cut_off": 0,
+      "extraction_calls": 12,
+      "mean_extraction_output_tokens": 83.91666666666667,
+      "physical_attempts": 25,
+      "failures": []
+    }
+  }
+}

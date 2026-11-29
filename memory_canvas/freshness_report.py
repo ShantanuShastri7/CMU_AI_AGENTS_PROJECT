@@ -176,6 +176,18 @@ def describe_condition(suite: str, histories: list[History], rows: dict, outcome
     return out
 
 
+def changed_choices(rows: dict, reference: dict) -> dict:
+    """Action probes whose tool call differs from the reference run, by phase and by direction."""
+    def kind(row):
+        return {ASKED: 'ask', '': 'no valid call'}.get(row['prediction'], 'search')
+
+    changed = [q for q, r in rows.items()
+               if r['metric'] == ACTION_METRIC and r['prediction'] != reference[q]['prediction']]
+    return {'total': len(changed), 'of': sum(r['metric'] == ACTION_METRIC for r in rows.values()),
+            'by_phase': dict(Counter(rows[q]['category'] for q in changed)),
+            'by_direction': dict(Counter(f'{kind(reference[q])} -> {kind(rows[q])}' for q in changed))}
+
+
 def build(suite: str, histories: list[History], runs: dict[str, Path], primary: tuple[str, str, str] | None) -> dict:
     if 'baseline' not in runs or set(runs) - set(ACTION_VARIANTS):
         raise ValueError('Give a baseline run and only these variants: ' + ', '.join(ACTION_VARIANTS))
@@ -187,6 +199,7 @@ def build(suite: str, histories: list[History], runs: dict[str, Path], primary: 
         ignore = {'reader_variant', 'replicates'}
         if ({k: v for k, v in exp.items() if k not in ignore} != {k: v for k, v in base_exp.items() if k not in ignore}
                 or manifest['models'] != loaded['baseline'][1]['models']
+                or manifest['config']['models'] != loaded['baseline'][1]['config']['models']
                 or manifest['code_sha256'] != loaded['baseline'][1]['code_sha256']):
             raise ValueError(f'{variant} differs from baseline in more than the reader variant')
 
@@ -211,9 +224,7 @@ def build(suite: str, histories: list[History], runs: dict[str, Path], primary: 
             outcomes[variant] = OUTCOMES[suite](histories, rows)
             entry = describe_condition(suite, histories, rows, outcomes[variant])
             if variant != 'baseline':
-                changed = Counter(r['category'] for q, r in rows.items() if r['metric'] == ACTION_METRIC
-                                  and r['prediction'] != base_rows[q]['prediction'])
-                entry['choices_changed_from_baseline'] = {'total': sum(changed.values()), **changed}
+                entry['choices_changed_from_baseline'] = changed_choices(rows, base_rows)
             result['conditions'].setdefault(condition, {})[variant] = entry
         for variant in runs:
             if variant == 'baseline':
@@ -238,6 +249,12 @@ def build(suite: str, histories: list[History], runs: dict[str, Path], primary: 
             result['replicates'][variant] = {condition: {metric: [
                 rate(OUTCOMES[suite](histories, replicate(variant, condition, rep))[metric][0].values())['rate']
                 for rep in range(count)] for metric in METRICS[suite]} for condition in conditions}
+            if variant == 'baseline':
+                # How many choices change with no change at all: the noise floor for the variants.
+                result['baseline_replicate_noise'] = {condition: {
+                    f'replicate {rep} vs 0': changed_choices(replicate(variant, condition, rep),
+                                                             replicate(variant, condition, 0))
+                    for rep in range(1, count)} for condition in conditions}
     return result
 
 
@@ -296,6 +313,8 @@ def main(argv=None) -> None:
             print(condition, variant, ' '.join(f"{m}={r['k']}/{r['n']}" for m, r in entry['metrics'].items()),
                   f"asked={entry['clarification_rate']:.3f}", f"tokens={entry['mean_reader_input_tokens']:.0f}",
                   f"changed={entry.get('choices_changed_from_baseline', '')}")
+    for condition, noise in result.get('baseline_replicate_noise', {}).items():
+        print(condition, 'baseline noise', {name: n['total'] for name, n in noise.items()})
 
 
 if __name__ == '__main__':

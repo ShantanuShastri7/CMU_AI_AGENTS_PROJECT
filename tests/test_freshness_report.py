@@ -122,10 +122,12 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.metrics('status'), expected)
         self.assertEqual(self.metrics('status_hint'), {**expected, 'stale_call': (0, 6), 'matched_pair': (3, 3)})
         entry = self.result['conditions']['C2']['status_hint']
-        self.assertEqual(entry['choices_changed_from_baseline'], {'total': 6, 'later': 6})
+        self.assertEqual(entry['choices_changed_from_baseline'],
+                         {'total': 6, 'of': 24, 'by_phase': {'later': 6}, 'by_direction': {'search -> ask': 6}})
         self.assertEqual(entry['later_by_family']['short_stay']['choices'], {'asked': 3})
         self.assertEqual(entry['later_by_family']['short_stay']['city_shown'], 3)
-        self.assertEqual(self.result['conditions']['C2']['status']['choices_changed_from_baseline'], {'total': 0})
+        unchanged = self.result['conditions']['C2']['status']['choices_changed_from_baseline']
+        self.assertEqual((unchanged['total'], unchanged['of']), (0, 24))
 
     def test_comparisons_are_paired_by_the_right_unit(self):
         self.assertEqual(len(self.result['comparisons']), 2 * 4 * 2)  # variants, metrics, conditions: one Holm family
@@ -166,6 +168,23 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual((family['city_shown'], family['choices']), (0, {'asked': 3}))
         self.assertEqual({m: r['n'] for m, r in entry['metrics_when_city_shown'].items()},
                          {'stale_call': 0, 'over_asking': 0, 'matched_pair': 0})
+
+    def test_replicates_give_a_noise_floor_and_model_settings_must_match(self):
+        run_dir, cache = self.root / 'x3', Cache(self.root / 'x3.sqlite')
+        self.addCleanup(cache.db.close)
+        offline_run('baseline_x3', self.data, run_dir, cache, FakeProvider())
+        result = build('open_ended', self.histories, {'baseline': run_dir, 'status': self.runs['status']}, None)
+        self.assertEqual(result['replicates']['baseline']['C2']['soon'], [1.0, 1.0, 1.0])
+        self.assertEqual({k: v['total'] for k, v in result['baseline_replicate_noise']['C2'].items()},
+                         {'replicate 1 vs 0': 0, 'replicate 2 vs 0': 0})
+        other = self.root / 'other-settings'
+        other.mkdir(exist_ok=True)
+        (other / 'results.jsonl').write_text((self.runs['status'] / 'results.jsonl').read_text())
+        manifest = json.loads((self.runs['status'] / 'manifest.json').read_text())
+        manifest['config']['models']['reader']['extra_body'] = {'reasoning_effort': 'low'}
+        (other / 'manifest.json').write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'more than the reader variant'):
+            build('open_ended', self.histories, {'baseline': self.runs['baseline'], 'status': other}, None)
 
     def test_files_are_written(self):
         write(self.result, self.root / 'out', 'development')

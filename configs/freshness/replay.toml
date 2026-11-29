@@ -1,6 +1,12 @@
-# Baseline from a saved request cache only: with no attempts allowed, a cache miss stops the
-# run before any request is sent. Used to check that baseline reproduces Raj's runs.
-extends = "baseline.toml"
+# My baseline on Raj's test set, from his saved Fireworks replies only. With no attempts
+# allowed, a cache miss stops the run before any request is sent. It keeps his host and model
+# settings because his saved replies are matched on the whole request, including the host.
+extends = "../retention_fireworks_reference.toml"
+
+[experiment]
+conditions = ["C2", "C2_pending_active"]
+storage_bytes = 2400
+reader_variant = "baseline"
 
 [budget]
 max_api_attempts = 0
