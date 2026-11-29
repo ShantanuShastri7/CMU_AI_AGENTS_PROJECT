@@ -31,8 +31,8 @@ shaped by the results. `RESULTS.md` repeats it, and marks anything found later.
     including follow-up stories), because the brief asked for a random quarter.
 11. **Replies that never finish** count as wrong, but not as stale calls or over-asking. This
     slightly favours versions whose replies are cut off more often. The tables count these replies.
-12. **The word "asks" is the same in every probe.** Every question is about finding ramen nearby. A
-    question that depends less on the city could lead to different answers.
+12. **Every question is about the same thing,** finding ramen nearby. A question that depends less on the
+    city could lead to different answers.
 13. **The stay message always comes first.** In a real history, other facts can come before it, and it can be
     changed, repeated or contradicted in more ways than the two follow-up types cover.
 14. **Asking is counted as right whenever the stay is over,** whatever the reason. The agent may ask
