@@ -1,0 +1,4 @@
+extends = "retention_fireworks_tight.toml"
+
+[experiment]
+storage_bytes = 2400

@@ -26,6 +26,102 @@ uv run python -m memory_canvas --help
 
 Use `uv run python` instead of `python3` in subsequent commands when using that environment. Optional `uv sync --extra data --extra tokenizer` enables locally cached Hugging Face tokenizers. No GPU dependency is needed on your laptop. Runtime dependencies should be locked with your generated `uv.lock` before final experiments; the supplied extras are compatible ranges, not a fully pinned environment.
 
+## Persistent retention ablations
+
+Run the offline trip example:
+
+```sh
+python3 -m memory_canvas run --config configs/retention_demo.toml --data data/fixtures/retention_demo.jsonl --run-dir runs/retention-demo
+```
+
+The experiment compares C2 with three bounded variants that share C2 retrieval:
+
+| Condition | Persistent retention under pressure |
+| --- | --- |
+| `C2_recency` | Newest observed version chains first |
+| `C2_active` | Active, explicitly dated chains first, then recency |
+| `C2_pending_active` | Active chains, then explicitly dated upcoming chains, then recency |
+
+Set `[experiment].storage_bytes` independently of `memory_tokens`. The storage
+cap counts the UTF-8 JSON size of retained facts, including source quotes. The
+replay applies it after each observed write batch. Expiry still runs at read
+time through C2. The run log distinguishes `evicted_records` in persistent
+memory from `dropped_records` during prompt packing.
+
+The policies evict complete fact keys so a surviving older version cannot be
+reactivated by dropping its replacement or retraction. A chain larger than the
+cap is evicted as a unit. Keep independent plans in distinct scopes. The replay
+reads a pre-extracted source stream in observation order. Benchmark artifacts
+can record that full stream, but bounded retrieval only sees retained facts.
+The fixture uses a mock reader to verify the policy mechanics.
+
+### Live retention pilot
+
+Use `data/fixtures/retention_pilot.jsonl` for development. It contains natural
+language histories and probes for pending and active trips, stale location use,
+historical recall, and durable recall. The action probes score the model's
+first native `search_restaurants(city)` or `clarify_location()` decision without
+executing a search. Compare `C2_pending_active` with `C2_active` as the primary
+contrast. This independent pilot uses explicit dates and shares C2's versioning
+and one set of extracted facts across all variants.
+
+```sh
+python3 -m memory_canvas preview --config configs/retention_fireworks_pilot.toml --data data/fixtures/retention_pilot.jsonl
+python3 -m memory_canvas run --config configs/retention_fireworks_pilot.toml --env-file .env --data data/fixtures/retention_pilot.jsonl --run-dir runs/retention-fireworks-pilot
+python3 -m memory_canvas summarize --run-dir runs/retention-fireworks-pilot
+```
+
+Set `FIREWORKS_MODEL` to an available model that supports native tool calls.
+On Modal, use `configs/retention_modal_pilot.toml` with the assignment-2 dotenv
+and a fresh run directory. Check tool calling, extraction quality, and eviction
+at the configured storage cap in the pilot. Fix the reader and extractor across
+conditions before evaluating held-out histories. If you evaluate on both
+providers, report each model's ablation results as a separate run.
+
+Extraction retries invalid structured output with an explicit repair request
+and splits oversized chunks up to two levels. Every recovered fact still needs
+a verbatim quote. If a chunk cannot be recovered, the history is marked failed.
+Completed requests are cached for resumption. Preview counts initial requests,
+and the invocation budget also counts recovery requests and transport retries.
+
+### Full Fireworks retention suite
+
+```sh
+bash scripts/run_retention_fireworks.sh test preview
+bash scripts/run_retention_fireworks.sh development
+bash scripts/run_retention_fireworks.sh test
+```
+
+Set `FIREWORKS_API_KEY` and `FIREWORKS_MODEL` in the calling shell. The suite
+generates 20 development timelines and 100 test timelines from ten synthetic
+scenario families. Development and test have distinct IDs, city pools and
+dates. The test set has five probes per timeline. The three bounded policies
+run at 900 and 2,400 bytes. C2 runs once with its full archive. The request
+cache is shared across the three stages within a split, including extraction.
+Before cache hits or retries, plan for 650 initial extractor calls and 3,500
+reader evaluations on test. Preview counts each stage independently.
+The Fireworks profiles retry truncated generations once with larger output
+allowances. The cache can reuse identical requests from earlier runs. An
+incomplete reader response after recovery is recorded as an execution error.
+The stage stops immediately on provider request or authentication errors.
+
+Use development to check extraction and confirm eviction occurs at both
+budgets. If you tune either budget, finish tuning before starting test. A
+stage that runs out of budget or encounters request errors stops the script.
+Rerun the same command to resume the saved run. Keep the model, settings,
+and code fixed during a split.
+
+Each run saves its own logs. The combined report at
+`runs/retention-fireworks-test-v3/report.json` requires complete scoring. Its
+primary comparison is the paired difference in before/during/after success
+between upcoming + active and active-only, with intervals resampled by
+timeline. It also reports stale actions, historical and durable recall,
+evictions, storage size, and provider usage. Recall probes explicitly ask
+for the exact city or name to make automated grading more consistent.
+
+The [completed Fireworks ablation findings](artifacts/retention-fireworks-v3/FINDINGS.md)
+include the held-out results, development comparisons, and links to both archived reports.
+
 ## How memory integrates
 
 ```mermaid

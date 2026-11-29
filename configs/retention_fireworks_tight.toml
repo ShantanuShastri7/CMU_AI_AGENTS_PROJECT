@@ -1,0 +1,5 @@
+extends = "retention_fireworks_reference.toml"
+
+[experiment]
+conditions = ["C2_recency", "C2_active", "C2_pending_active"]
+storage_bytes = 900

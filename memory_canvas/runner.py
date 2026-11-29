@@ -7,16 +7,16 @@ import json
 from pathlib import Path
 import time
 
-from .api import Cache, Client
+from .api import Cache, ChatHTTPError, Client
 from .config import endpoint, resolve_model
 from .data import load_histories, select
 from .extract import extract, plan
-from .memory import CONDITIONS, FactCanvas
+from .memory import CONDITIONS, RETENTION_CONDITIONS, FactCanvas, validate_store_budget
 from .metrics import latest_results, lexical, normalize, summarize
-from .reader import answer
+from .reader import ACTION_METRIC, answer
 from .variants import parse_reply
 from .tokens import TokenCounter
-from .types import BudgetExceeded, Usage, digest
+from .types import BudgetExceeded, Usage, canonical, digest
 
 
 def difference(after: Usage, before: Usage) -> Usage:
@@ -62,9 +62,14 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     if not histories:
         raise ValueError('No selected histories')
     exp = config.get('experiment', {})
+    abort_http_status = {400, 401, 403, 404, 422} if exp.get('fail_fast_provider', False) else set()
     conditions = exp.get('conditions', ['C0', 'C1', 'C2', 'C3'])
     if not conditions or len(set(conditions)) != len(conditions) or set(conditions) - CONDITIONS:
         raise ValueError('Invalid/duplicate conditions')
+    storage_bytes = exp.get('storage_bytes')
+    validate_store_budget(storage_bytes)
+    if storage_bytes is None and RETENTION_CONDITIONS.intersection(conditions):
+        raise ValueError('Retention conditions require [experiment].storage_bytes')
     replicates = int(exp.get('replicates', 1))
     if replicates < 1:
         raise ValueError('replicates must be positive')
@@ -111,10 +116,15 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                          'logical_ingest_usage': asdict(ingest_usage)}, indent=2, ensure_ascii=False))
                 except BudgetExceeded:
                     raise
+                except ChatHTTPError as exc:
+                    if exc.status in abort_http_status:
+                        raise
+                    ingest_error = type(exc).__name__ + ': ' + str(exc)
                 except Exception as exc:
                     ingest_error = type(exc).__name__ + ': ' + str(exc)
             store = FactCanvas(history, facts, counter, int(exp.get('memory_tokens', 2048)),
-                               int(exp.get('top_k', 8)), int(exp.get('raw_chunk_chars', 4000)))
+                               int(exp.get('top_k', 8)), int(exp.get('raw_chunk_chars', 4000)),
+                               storage_bytes=storage_bytes)
             plans = {}
             for question, condition, rep in pending:
                 key = (question.id, condition, rep)
@@ -131,26 +141,43 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                     reader_before = client.logical_usage
                     reply, _, views, tool_calls, finish = answer(question, query_plan, store, condition, config, client, rep)
                     # doubt/confirm: score the text after the reply tag; other variants score the reply as is.
-                    action, prediction, format_miss = parse_reply(reply, exp.get('reader_variant', 'baseline'))
+                    # Action probes are tool calls, so reply tags never apply to them.
+                    action, prediction, format_miss = parse_reply(
+                        reply, 'baseline' if question.metric == ACTION_METRIC
+                        else exp.get('reader_variant', 'baseline'))
                     reader_usage = difference(client.logical_usage, reader_before)
+                    if exp.get('require_complete_reader', False) and finish in {'length', 'max_tokens'}:
+                        raise ValueError('Reader reached its output limit before completing the response')
                     scores = lexical(prediction, question.answers)
+                    score = scores['substring_exact_match']
+                    if question.metric == ACTION_METRIC:
+                        score = float(any(canonical(prediction) == canonical(expected)
+                                          for expected in question.answers))
+                    elif question.metric == 'exact_match':
+                        score = scores['exact_match']
                     upkeep = ingest_usage.scaled(1 / len(history.questions)) if condition.startswith('C') else Usage().scaled(1)
                     total = {k: reader_usage.scaled(1)[k] + planner_usage.scaled(1)[k] + upkeep[k] for k in upkeep}
                     row.update(status='ok', prediction=prediction, raw_prediction=reply,
                         reader_variant=exp.get('reader_variant', 'baseline'), action=action, format_miss=format_miss,
                         finish_reason=finish,
                         truncated=finish in {'length', 'max_tokens'}, lexical=scores,
-                        score=None if question.metric == 'longmemeval_judge_required' else scores['substring_exact_match'],
+                        score=None if question.metric == 'longmemeval_judge_required' else score,
                         plan=asdict(query_plan), reader_usage=asdict(reader_usage), planner_usage=asdict(planner_usage),
                         amortized_ingest_usage=upkeep, amortized_system_usage=total,
                         memory=[v.audit() for v in views], tool_calls=tool_calls,
                         stale_mention_proxy=any(normalize(x) in normalize(prediction) for x in question.stale_answers) if question.stale_answers else None,
                         stale_proxy_note='Mention match requires manual assertion/current-vs-history audit; not stale-answer rate')
+                    if question.metric == ACTION_METRIC:
+                        row['stale_action'] = (any(canonical(prediction) == canonical(stale)
+                                                   for stale in question.stale_answers)
+                                               if question.stale_answers else None)
                     if exp.get('save_context', False):
                         row['retrieved_contexts'] = [v.text for v in views]
                 except BudgetExceeded:
                     raise
                 except Exception as exc:
+                    if isinstance(exc, ChatHTTPError) and exc.status in abort_http_status:
+                        raise
                     row.update(status='error', error=type(exc).__name__ + ': ' + str(exc), score=None,
                                completed_request_usage_before_error=asdict(difference(client.logical_usage, before)))
                 row.update(latency_seconds=time.monotonic() - qstarted, cache_hits_in_execution=client.cache_hits - begin_hits)
@@ -160,6 +187,9 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     except BudgetExceeded as exc:
         state = 'budget_exhausted'
         print(str(exc), flush=True)
+    except ChatHTTPError as exc:
+        state = 'provider_rejected'
+        print(f'Stopping stage on {exc}', flush=True)
     finally:
         append(run_dir / 'invocations.jsonl', {'time_utc': datetime.now(timezone.utc).isoformat(), 'state': state,
             'seconds': time.monotonic() - started, 'physical_api_attempts': client.attempts,

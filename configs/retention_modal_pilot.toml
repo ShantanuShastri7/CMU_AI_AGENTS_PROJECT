@@ -1,0 +1,9 @@
+extends = "modal_a2.toml"
+
+[experiment]
+conditions = ["C2", "C2_recency", "C2_active", "C2_pending_active"]
+storage_bytes = 900
+
+[budget]
+max_api_attempts = 80
+max_reserved_tokens = 120000
