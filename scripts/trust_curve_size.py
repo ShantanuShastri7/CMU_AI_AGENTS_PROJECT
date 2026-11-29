@@ -4,8 +4,10 @@ N per kind gives 12N main stories (7 probes each) and 4N follow-up stories (2 pr
 probes per version and 100N messages to extract. Seven versions run once. Baseline, status and
 status_hint also get two more replicates on a random quarter of the stories. Attempts per request
 and tokens per attempt come from the development runs, separately for extraction and for each
-version. Throughput is the measured attempts per second of the development step given with
---throughput-step, run at the worker count the test will use. Serial time (the official replays and
+version. Throughput comes from the development step given with --throughput-step, run at the
+worker count the test will use. It is workers x attempts / busy seconds, less 10%. In a short step
+many workers end up waiting for the last stories, so attempts per second of wall time would
+understate a long run. Serial time (the official replays and
 reports) is scaled from development. The choice is the largest N in 100, 80, 60 and 40 whose estimated
 test time is at most 5 hours and whose calls and cost, added to what phase 3 has already used,
 stay under the caps. Nothing here reads a score.
@@ -28,7 +30,7 @@ from memory_canvas.trust_curve_report import REPLICATED  # noqa: E402
 from memory_canvas.variants import ACTION_VARIANTS  # noqa: E402
 from trust_curve_usage import CAP_CALLS, CAP_DOLLARS, INPUT_PRICE, OUTPUT_PRICE  # noqa: E402
 
-SIZES, MAX_HOURS = (100, 80, 60, 40), 5.0
+SIZES, MAX_HOURS, MARGIN = (100, 80, 60, 40), 5.0, 0.9
 DEV_PROBES, DEV_MESSAGES = 500, 640  # per version; and stay, filler, dog and follow-up messages
 
 
@@ -46,6 +48,7 @@ def main() -> int:
 
     steps = {p.parent.name: json.loads(p.read_text()) for p in sorted(scale.glob('*/warm_summary.json'))}
     measured = step(args.throughput_step)
+    rate = MARGIN * measured['workers'] * measured['attempts'] / measured['busy_seconds']
     # Extraction attempts and tokens are in baseline's shard stores and runs; reader ones in each version's rows.
     per_version, extraction = {}, {'attempts': 0, 'input_tokens': 0, 'output_tokens': 0}
     for version in ACTION_VARIANTS:
@@ -61,7 +64,7 @@ def main() -> int:
         extraction['output_tokens'] += usage['output_tokens']
     extraction = {k: v / DEV_MESSAGES for k, v in extraction.items()}
     # Attempts that returned nothing (errors and network retries) are in the shard totals only.
-    sent, answered = (sum(s[k] for s in steps.values()) for k in ('attempts', 'rows'))
+    sent = sum(steps[v]['attempts'] for v in ACTION_VARIANTS)
     returned = sum(p['attempts'] for p in per_version.values()) * DEV_PROBES + extraction['attempts'] * DEV_MESSAGES
     overhead = max(1.0, sent / returned)
     serial = sum(sum(r['seconds'] for r in read_results(args.root / v / 'invocations.jsonl')) for v in ACTION_VARIANTS)
@@ -77,7 +80,7 @@ def main() -> int:
             totals[key] += sum(probes * per_version[v][key] for v in ACTION_VARIANTS)
             totals[key] += sum(2 * probes / 4 * per_version[v][key] for v in REPLICATED)
             totals[key] *= overhead if key == 'attempts' else 1
-        hours = (totals['attempts'] / measured['attempts_per_second'] + serial * probes / DEV_PROBES
+        hours = (totals['attempts'] / rate + serial * probes / DEV_PROBES
                  * (1 + len(REPLICATED) * 3 / 4 / len(ACTION_VARIANTS))) / 3600
         cost = (totals['input_tokens'] * INPUT_PRICE + totals['output_tokens'] * OUTPUT_PRICE) / 1e6
         fits = {'time': hours <= MAX_HOURS, 'calls': used['attempts'] + totals['attempts'] < CAP_CALLS,
@@ -89,6 +92,7 @@ def main() -> int:
     out = {'limits': {'hours': MAX_HOURS, 'calls': CAP_CALLS, 'dollars': CAP_DOLLARS},
            'already_used': {k: used[k] for k in ('attempts', 'estimated_dollars')},
            'throughput_step': args.throughput_step, 'throughput': measured,
+           'planned_attempts_per_second': round(rate, 3), 'safety_margin': MARGIN,
            'development_steps': steps, 'attempts_per_returned_attempt': round(overhead, 4),
            'development_serial_seconds': round(serial, 1),
            'per_probe': {v: {k: round(x, 4) for k, x in p.items()} for v, p in per_version.items()},

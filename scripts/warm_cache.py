@@ -83,7 +83,8 @@ def run_shard(job):
     rows = latest_results(run_dir / 'results.jsonl')
     used = read_results(run_dir / 'invocations.jsonl')[-1]
     return {'rows': len(rows), 'errors': [r['error'] for r in rows if r['status'] != 'ok'],
-            'attempts': used['physical_api_attempts'], **used['physical_success_usage']}
+            'attempts': used['physical_api_attempts'], 'busy_seconds': used['seconds'],
+            **used['physical_success_usage']}
 
 
 def main(argv=None):
@@ -116,9 +117,13 @@ def main(argv=None):
     for job in jobs:
         shutil.move(job[3], job[3].with_suffix('.merged.sqlite'))
     total = {key: sum(r[key] for r in results) for key in ('rows', 'attempts', 'input_tokens', 'output_tokens')}
+    busy = sum(r['busy_seconds'] for r in results)
     summary = {'shards': len(jobs), 'workers': workers, **total, 'failed_rows': len(failures),
                'cache_entries_added': added, 'wall_seconds': round(seconds, 1),
-               'attempts_per_second': round(total['attempts'] / seconds, 3), 'failures': sorted(set(failures))[:5]}
+               'attempts_per_second': round(total['attempts'] / seconds, 3),
+               # Time workers spent inside runs. At the end of a short step, some wait for the last shard.
+               'busy_seconds': round(busy, 1), 'worker_use': round(busy / (workers * seconds), 3),
+               'failures': sorted(set(failures))[:5]}
     (args.work_dir / 'warm_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
     # Failed rows are not cached, so the official run sends those requests again.

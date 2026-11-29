@@ -36,7 +36,9 @@ is reworded after development scores are seen.
 - **Size.** N is the largest of 100, 80, 60 and 40 stories per kind whose estimated test time is at
   most 5 hours and whose calls and cost stay under the caps (150,000 calls and $30 for all of phase 3).
   `scripts/trust_curve_size.py` makes the choice from measured development throughput, without
-  reading any score. If even 40 does not fit, the day-3 and day-14 probes are dropped. After the
+  reading any score. Throughput is workers times calls per busy second, less 10%, at the worker
+  count the test will use. Calls per second of wall time would be too low, because in a short step
+  many workers wait for the last stories. If even 40 does not fit, the day-3 and day-14 probes are dropped. After the
   freeze, N does not change.
 - **Phase 2 check.** `scripts/replay_phase2.py` must reproduce phase 2's test results from its saved
   replies. It did with this code: 2,400 of 2,400 rows matched, no request was sent, and both summaries
