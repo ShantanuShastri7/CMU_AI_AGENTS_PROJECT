@@ -159,23 +159,17 @@ def check_same_setup(manifests: dict[str, dict]) -> None:
             raise ValueError(f'{name} differs from baseline in more than the version')
 
 
-def check_records(probes: list[Probe], dates: dict[str, str], rows: dict[str, dict]) -> dict:
+def check_records(probes: list[Probe], dates: dict[str, str], baseline: dict[str, dict], version: str,
+                  answers: dict[str, dict]) -> int:
     """Same record ids, in the same order, and no change to their text beyond the permitted one."""
-    compared = 0
-    for version, answers in rows.items():
-        for probe in probes:
-            if probe.id not in answers:
-                continue
-            ours, base = answers[probe.id], rows['baseline'][probe.id]
-            ids = base['memory'][0]['retained_ids']
-            if ours['memory'][0]['retained_ids'] != ids:
-                raise ValueError(f'{probe.id}: {version} was shown different records than baseline')
-            expected = action_records(base['retrieved_contexts'][0], dates[probe.id], ids, version)
-            if ours['retrieved_contexts'][0] != expected:
-                raise ValueError(f'{probe.id}: {version} changed the records by more than its permitted change')
-            compared += 1
-    return {'answers_compared_with_baseline': compared, 'different_record_ids': 0,
-            'changes_beyond_the_permitted_one': 0}
+    for probe in probes:
+        ours, base = answers[probe.id], baseline[probe.id]
+        ids = base['memory'][0]['retained_ids']
+        if ours['memory'][0]['retained_ids'] != ids:
+            raise ValueError(f'{probe.id}: {version} was shown different records than baseline')
+        if ours['retrieved_contexts'][0] != action_records(base['retrieved_contexts'][0], dates[probe.id], ids, version):
+            raise ValueError(f'{probe.id}: {version} changed the records by more than its permitted change')
+    return len(probes)
 
 
 # ------------------------------------------------------------------------------ results
@@ -325,22 +319,33 @@ def build(histories: list[History], runs: dict[str, Path], replicate_runs: dict[
         raise ValueError('Replicates are for: ' + ', '.join(REPLICATED))
     probes = probes_of(histories)
     dates = {q.id: q.date for h in histories for q in h.questions}
-    loaded = {v: load_run(runs[v], v, histories) for v in ACTION_VARIANTS}
-    for version, (rows, _) in loaded.items():
-        if {q for q, _ in rows} != set(dates):
+    rows, manifests, compared = {}, {}, 0
+    for version in ACTION_VARIANTS:  # baseline is first
+        answers, manifests[version] = load_run(runs[version], version, histories)
+        rows[version] = {q: row for (q, _), row in answers.items()}
+        if set(rows[version]) != set(dates):
             raise ValueError(f'{version} does not cover every probe')
-    repeated = {v: load_run(path, v, histories, 3) for v, path in (replicate_runs or {}).items()}
-    if len({frozenset(q for q, _ in rows) for rows, _ in repeated.values()}) > 1:
+        compared += check_records(probes, dates, rows['baseline'], version, rows[version])
+        if version != 'baseline':
+            # Checked above. Only baseline's records are used below, and keeping every version's
+            # would hold the text of tens of thousands of answers in memory at once.
+            for row in rows[version].values():
+                del row['retrieved_contexts']
+    checks = {'answers_compared_with_baseline': compared, 'different_record_ids': 0,
+              'changes_beyond_the_permitted_one': 0}
+    repeated = {}
+    for version, path in (replicate_runs or {}).items():
+        answers, manifests[f'{version} (replicates)'] = load_run(path, version, histories, 3)
+        repeated[version] = {key: {'prediction': row['prediction']} for key, row in answers.items()}
+    if len({frozenset(q for q, _ in answers) for answers in repeated.values()}) > 1:
         raise ValueError('The replicate runs cover different probes')
-    check_same_setup({v: m for v, (_, m) in loaded.items()} | {f'{v} (replicates)': m for v, (_, m) in repeated.items()})
-    rows = {v: {q: r for (q, _), r in answers.items()} for v, (answers, _) in loaded.items()}
-    checks = check_records(probes, dates, rows)
+    check_same_setup(manifests)
     choices = {v: {p.id: choice(rows[v][p.id]['prediction'], p.city) for p in probes} for v in rows}
     # The records shown are the same in every version, so this does not depend on any answer.
     shown = [p for p in probes if any(names_city(r, p.city) for r in shown_records(rows['baseline'][p.id]))]
     shown_ids = {p.id for p in shown}
     points = curve(probes, choices)
-    manifest = loaded['baseline'][1]
+    manifest = manifests['baseline']
     return {
         'dataset_sha256': digest([h.to_dict() for h in histories]), 'stories': len(histories), 'probes': len(probes),
         'scored_probes': dict(Counter(p.metric for p in probes if p.metric)),
@@ -361,7 +366,7 @@ def build(histories: list[History], runs: dict[str, Path], replicate_runs: dict[
                         'city_shown_only': family(shown, choices, PRIMARY + SECONDARY, correct=False)},
         'curve': points, 'implied_lifetimes': implied_lifetimes(points),
         'followups': followup_shares(probes, choices),
-        'noise': noise(probes, {v: r for v, (r, _) in repeated.items()}, choices) if repeated else None,
+        'noise': noise(probes, repeated, choices) if repeated else None,
     }
 
 

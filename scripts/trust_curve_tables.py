@@ -11,9 +11,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from memory_canvas.stay_phrases import KINDS  # noqa: E402
+from memory_canvas.stay_phrases import FOLLOWUPS, KINDS  # noqa: E402
 from memory_canvas.trust_curve_report import CLASSES  # noqa: E402
-from memory_canvas.variants import ACTION_VARIANTS  # noqa: E402
+from memory_canvas.variants import ACTION_VARIANTS, ACTION_VERSIONS  # noqa: E402
 
 METRIC = {'stale_call': 'Stale calls', 'over_asking': 'Over-asking', 'early_miss': 'Early misses (day 1)'}
 
@@ -139,9 +139,32 @@ def visibility(summary):
     return '\n'.join(lines)
 
 
+def design_kinds():
+    """The twelve kinds with one test wording each, from the code that built the stories."""
+    weekday = {(4,): 'Friday', (0, 1, 2): 'Monday to Wednesday'}
+    return table(['Class', 'Kind', 'Starts on', 'Example opening message (test)'],
+                 [[spec['class'], kind.replace('_', ' '), weekday[tuple(spec['weekdays'])], spec['test'][0]]
+                  for kind, spec in KINDS.items()])
+
+
+def design_followups():
+    return table(['Short kind', '`reconfirmed` on day 18', '`past_mention` on day 18'],
+                 [[kind.replace('_', ' '), f['reconfirmed']['test'][0], f['past_mention']['test'][0]]
+                  for kind, f in FOLLOWUPS.items()])
+
+
+def design_versions():
+    return table(['Version', 'Time label on each record', "C2's `\"status\": \"applicable\"` field", 'Added to the prompt'],
+                 [[f'`{name}`', 'yes' if v.label else 'no', 'shown' if v.keep_applicable else 'left out',
+                   f'"{v.sentences.strip()}"' if v.sentences else 'nothing'] for name, v in ACTION_VERSIONS.items()])
+
+
 def sections(summary):
     main = ('baseline', 'status', 'status_hint')
     return {
+        'design_kinds': design_kinds(),
+        'design_followups': design_followups(),
+        'design_versions': design_versions(),
         'visibility': visibility(summary),
         'rates': rates(summary, 'all'),
         'rates_shown': rates(summary, 'city shown'),
