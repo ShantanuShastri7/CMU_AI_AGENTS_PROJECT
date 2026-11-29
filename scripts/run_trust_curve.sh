@@ -22,12 +22,13 @@ if [[ ( "$split" != development && "$split" != test ) || -z "$label" ]]; then
     exit 2
 fi
 cd "$(dirname "$0")/.."
-workers="${WORKERS:-48}"
+workers="${WORKERS:-64}"
 shards="${SHARDS:-200}"
 data="data/trust_curve/${split}.jsonl"
 cache="runs/trust_curve/cache-${split}.sqlite"
 root="runs/trust_curve/${split}-${label}"
-versions=(baseline status status_plain status_no_applicable hint_only status_hint status_hint_notool)
+# Baseline first (its extraction is shared), then the other primary versions, then the ingredients.
+versions=(baseline status_hint status status_plain status_no_applicable hint_only status_hint_notool)
 
 step() {  # config name, extra arguments such as --selection FILE...
     local config="$1"
