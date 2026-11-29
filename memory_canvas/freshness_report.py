@@ -27,7 +27,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from .data import load_histories
+from .data import load_histories, select
 from .error_attribution import plain
 from .freshness_suite import STALE_FAMILIES, family_of
 from .metrics import latest_results
@@ -46,7 +46,9 @@ def load_run(run_dir: Path, variant: str, histories: list[History]) -> tuple[dic
     """Rows keyed by (question id, condition, replicate), after checking the run is complete."""
     manifest = json.loads((run_dir / 'manifest.json').read_text())
     exp = manifest['config']['experiment']
-    if manifest['dataset_sha256'] != digest([h.to_dict() for h in histories]):
+    # The runner hashes the probes it ran, after applying --selection.
+    covered = select(histories, ids=set(manifest['selected_question_ids']))
+    if manifest['dataset_sha256'] != digest([h.to_dict() for h in covered]):
         raise ValueError(f'{run_dir} was run on a different dataset')
     if exp.get('reader_variant', 'baseline') != variant:
         raise ValueError(f'{run_dir} is not a {variant} run')

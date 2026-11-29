@@ -11,8 +11,8 @@ import unittest
 from memory_canvas.api import Cache, Client
 from memory_canvas.config import load_config
 from memory_canvas.data import load_histories, write_histories
-from memory_canvas.freshness_report import build, retention_outcomes, write
-from memory_canvas.freshness_suite import FAMILIES, SPLITS, build_histories, family_of
+from memory_canvas.freshness_report import build, load_run, retention_outcomes, write
+from memory_canvas.freshness_suite import FAMILIES, SPLITS, action_selection, build_histories, family_of
 from memory_canvas.reader import ACTION_METRIC
 from memory_canvas.runner import run
 from memory_canvas.tokens import TokenCounter
@@ -81,12 +81,12 @@ class FakeProvider:
         return next((r['value'] for r in self.records(user) if r['attribute'].startswith(wanted)), "I don't know")
 
 
-def offline_run(variant, data, run_dir, cache, provider):
+def offline_run(variant, data, run_dir, cache, provider, selection=None):
     config = load_config(ROOT / f'configs/freshness/{variant}.toml')
     config['models']['reader'] = {'base_url': 'https://example.invalid/v1', 'model': 'fake', 'api_key_env': ''}
     client = Client(cache, TokenCounter(), config['budget'], transport=provider)
     with redirect_stdout(io.StringIO()):
-        return run(config, data, run_dir, client=client)
+        return run(config, data, run_dir, client=client, selection_path=selection)
 
 
 class PipelineTests(unittest.TestCase):
@@ -99,12 +99,16 @@ class PipelineTests(unittest.TestCase):
         cls.data = cls.root / 'development.jsonl'
         write_histories(build_histories('development'), cls.data, {})
         cls.histories = load_histories(cls.data)
+        # As in run_freshness.sh: only baseline answers the recall probes.
+        cls.selection = cls.root / 'actions.json'
+        cls.selection.write_text(json.dumps(action_selection(cls.histories)))
         cls.provider = FakeProvider()
         cls.cache = Cache(cls.root / 'cache.sqlite')
         cls.runs = {}
         for variant in ACTION_VARIANTS:
             cls.runs[variant] = cls.root / variant
-            summary = offline_run(variant, cls.data, cls.runs[variant], cls.cache, cls.provider)
+            summary = offline_run(variant, cls.data, cls.runs[variant], cls.cache, cls.provider,
+                                  None if variant == 'baseline' else cls.selection)
             assert summary['all_planned_successful']
         cls.result = build('open_ended', cls.histories, cls.runs, ('C2', 'status_hint', 'matched_pair'))
 
@@ -126,6 +130,8 @@ class PipelineTests(unittest.TestCase):
                          {'total': 6, 'of': 24, 'by_phase': {'later': 6}, 'by_direction': {'search -> ask': 6}})
         self.assertEqual(entry['later_by_family']['short_stay']['choices'], {'asked': 3})
         self.assertEqual(entry['later_by_family']['short_stay']['city_shown'], 3)
+        self.assertEqual(set(entry['recall']), set())
+        self.assertEqual(set(self.result['conditions']['C2']['baseline']['recall']), {'historical', 'durable'})
         unchanged = self.result['conditions']['C2']['status']['choices_changed_from_baseline']
         self.assertEqual((unchanged['total'], unchanged['of']), (0, 24))
 
@@ -186,6 +192,14 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'more than the reader variant'):
             build('open_ended', self.histories, {'baseline': self.runs['baseline'], 'status': other}, None)
 
+    def test_a_run_on_other_data_is_refused_with_or_without_a_selection(self):
+        changed = load_histories(self.data)
+        changed[0].questions[0].text += ' now?'
+        for variant in ('baseline', 'status'):
+            with self.assertRaisesRegex(ValueError, 'different dataset'):
+                load_run(self.runs[variant], variant, changed)
+        self.assertEqual(len(load_run(self.runs['status'], 'status', self.histories)[0]), 48)
+
     def test_files_are_written(self):
         write(self.result, self.root / 'out', 'development')
         names = {p.name for p in (self.root / 'out').iterdir()}
@@ -202,7 +216,7 @@ class PipelineTests(unittest.TestCase):
         lines = (self.runs['status'] / 'results.jsonl').read_text().splitlines()
         runs = {'baseline': self.runs['baseline'], 'status': copy}
         (copy / 'results.jsonl').write_text('\n'.join(lines[:-1]) + '\n')
-        with self.assertRaisesRegex(ValueError, '1 of 96 planned probes missing or failed'):
+        with self.assertRaisesRegex(ValueError, '1 of 48 planned probes missing or failed'):
             build('open_ended', self.histories, runs, None)
         row = json.loads(lines[0])
         row['memory'][0]['retained_ids'] = row['memory'][0]['retained_ids'][::-1] + ['other']
