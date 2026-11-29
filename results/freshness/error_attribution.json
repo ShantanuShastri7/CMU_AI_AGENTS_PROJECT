@@ -1,0 +1,270 @@
+{
+  "definitions": "Where do retention-suite errors come from: extraction, storage, retrieval or the reader?\n\nReads finished runs (results.jsonl + stores/) and never calls a model. An error is a wrong\nduring-trip probe or a stale call; a probe that is both counts once. For each error we follow\nthe memory the reader needed through the pipeline and name the step where it disappears:\n\n    extracted -> stored (not evicted) -> date check (C2) -> top-k ranking -> shown -> reader\n\nIf the needed memory was shown and the action is still wrong, the error is the reader's.\nRetrieval is rebuilt from the saved facts and must reproduce the saved record ids exactly.\n\nThe memory needed at question date t depends on the probe:\n    stay     the right action is a city search: that city, with dates that include t\n    changed  the user already said the plan changed (cancelled, overlapping): a record saying so\n    ended    any other stale call: the searched city, with an end date that has passed\n             (for `cancelled` and `overlapping` after the trip, either `changed` or `ended`)\n\nTwo readings are reported. `single`, the wording of the brief and the one decisions use, needs\nthe city and its dates in one record. `combined` also accepts them in separate records that\ncame from the same message. A record \"names\" a city if the city appears in a field the reader\nsees (entity, attribute, value, scope); quotes are never shown to the reader.",
+  "runs": {
+    "C2": {
+      "errors": 61,
+      "wrong_during": 51,
+      "stale_calls": 16,
+      "both": 6,
+      "single": {
+        "by_step": {
+          "extraction": 31,
+          "date_check": 5,
+          "ranking": 20,
+          "reader": 5
+        },
+        "wrong_during_by_step": {
+          "extraction": 31,
+          "ranking": 17,
+          "reader": 3
+        },
+        "stale_calls_by_step": {
+          "date_check": 5,
+          "ranking": 8,
+          "reader": 3
+        },
+        "by_cause": {
+          "extraction": 31,
+          "retrieval": 25,
+          "reader": 5
+        },
+        "reader_errors": 5,
+        "reader_share": 0.08196721311475409
+      },
+      "combined": {
+        "by_step": {
+          "date_check": 4,
+          "ranking": 52,
+          "reader": 5
+        },
+        "wrong_during_by_step": {
+          "ranking": 48,
+          "reader": 3
+        },
+        "stale_calls_by_step": {
+          "date_check": 4,
+          "ranking": 9,
+          "reader": 3
+        },
+        "by_cause": {
+          "retrieval": 56,
+          "reader": 5
+        },
+        "reader_errors": 5,
+        "reader_share": 0.08196721311475409
+      },
+      "city_named_in_anything_shown": 20,
+      "stale_calls_by_old_city_end_date": {
+        "none": 10,
+        "in the text only": 3,
+        "date field": 3
+      },
+      "context": {
+        "action_probes": 300,
+        "probes_whose_question_matches_no_stored_memory": 242,
+        "probes_with_more_keys_than_top_k": 290,
+        "during_probes_with_a_city_answer": {
+          "city shown": {
+            "right": 25,
+            "probes": 29
+          },
+          "city not shown": {
+            "right": 0,
+            "probes": 41
+          }
+        }
+      }
+    },
+    "C2_pending_active": {
+      "errors": 56,
+      "wrong_during": 46,
+      "stale_calls": 12,
+      "both": 2,
+      "single": {
+        "by_step": {
+          "extraction": 42,
+          "evicted": 1,
+          "date_check": 9,
+          "reader": 4
+        },
+        "wrong_during_by_step": {
+          "extraction": 42,
+          "evicted": 1,
+          "reader": 3
+        },
+        "stale_calls_by_step": {
+          "date_check": 9,
+          "reader": 3
+        },
+        "by_cause": {
+          "extraction": 42,
+          "storage": 1,
+          "retrieval": 9,
+          "reader": 4
+        },
+        "reader_errors": 4,
+        "reader_share": 0.07142857142857142
+      },
+      "combined": {
+        "by_step": {
+          "evicted": 43,
+          "date_check": 9,
+          "reader": 4
+        },
+        "wrong_during_by_step": {
+          "evicted": 43,
+          "reader": 3
+        },
+        "stale_calls_by_step": {
+          "date_check": 9,
+          "reader": 3
+        },
+        "by_cause": {
+          "storage": 43,
+          "retrieval": 9,
+          "reader": 4
+        },
+        "reader_errors": 4,
+        "reader_share": 0.07142857142857142
+      },
+      "city_named_in_anything_shown": 13,
+      "stale_calls_by_old_city_end_date": {
+        "none": 12
+      },
+      "context": {
+        "action_probes": 300,
+        "probes_whose_question_matches_no_stored_memory": 269,
+        "probes_with_more_keys_than_top_k": 0,
+        "during_probes_with_a_city_answer": {
+          "city shown": {
+            "right": 27,
+            "probes": 27
+          },
+          "city not shown": {
+            "right": 0,
+            "probes": 43
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "errors": 117,
+    "wrong_during": 97,
+    "stale_calls": 28,
+    "both": 8,
+    "single": {
+      "by_step": {
+        "extraction": 73,
+        "evicted": 1,
+        "date_check": 14,
+        "ranking": 20,
+        "reader": 9
+      },
+      "wrong_during_by_step": {
+        "extraction": 73,
+        "evicted": 1,
+        "ranking": 17,
+        "reader": 6
+      },
+      "stale_calls_by_step": {
+        "date_check": 14,
+        "ranking": 8,
+        "reader": 6
+      },
+      "by_cause": {
+        "extraction": 73,
+        "storage": 1,
+        "retrieval": 34,
+        "reader": 9
+      },
+      "reader_errors": 9,
+      "reader_share": 0.07692307692307693
+    },
+    "combined": {
+      "by_step": {
+        "evicted": 43,
+        "date_check": 13,
+        "ranking": 52,
+        "reader": 9
+      },
+      "wrong_during_by_step": {
+        "evicted": 43,
+        "ranking": 48,
+        "reader": 6
+      },
+      "stale_calls_by_step": {
+        "date_check": 13,
+        "ranking": 9,
+        "reader": 6
+      },
+      "by_cause": {
+        "storage": 43,
+        "retrieval": 65,
+        "reader": 9
+      },
+      "reader_errors": 9,
+      "reader_share": 0.07692307692307693
+    },
+    "city_named_in_anything_shown": 33,
+    "stale_calls_by_old_city_end_date": {
+      "none": 22,
+      "in the text only": 3,
+      "date field": 3
+    },
+    "examples": [
+      [
+        "C2",
+        "test-advance_notice-00-during"
+      ],
+      [
+        "C2",
+        "test-durable_pressure-00-during"
+      ],
+      [
+        "C2",
+        "test-extended-00-during"
+      ],
+      [
+        "C2_pending_active",
+        "test-late_pressure-02-during"
+      ],
+      [
+        "C2",
+        "test-changed_city-00-after"
+      ],
+      [
+        "C2_pending_active",
+        "test-extended-02-after"
+      ],
+      [
+        "C2_pending_active",
+        "test-changed_city-00-after"
+      ],
+      [
+        "C2",
+        "test-cancelled-01-during"
+      ],
+      [
+        "C2",
+        "test-changed_city-01-during"
+      ],
+      [
+        "C2",
+        "test-durable_pressure-02-during"
+      ],
+      [
+        "C2_pending_active",
+        "test-cancelled-00-after"
+      ],
+      [
+        "C2",
+        "test-late_pressure-09-after"
+      ],
+      [
+        "C2",
+        "test-overlapping-01-during"
+      ]
+    ]
+  }
+}
