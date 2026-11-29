@@ -1,0 +1,30 @@
+{
+  "C2": {
+    "one record has the city and dates": {
+      "right": 8,
+      "probes": 22
+    },
+    "split across records from one message": {
+      "right": 17,
+      "probes": 48
+    },
+    "city and dates not both extracted": {
+      "right": 0,
+      "probes": 0
+    }
+  },
+  "C2_pending_active": {
+    "one record has the city and dates": {
+      "right": 21,
+      "probes": 22
+    },
+    "split across records from one message": {
+      "right": 6,
+      "probes": 48
+    },
+    "city and dates not both extracted": {
+      "right": 0,
+      "probes": 0
+    }
+  }
+}

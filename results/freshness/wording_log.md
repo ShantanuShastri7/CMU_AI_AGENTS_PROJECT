@@ -19,6 +19,24 @@ The test stories are not run until the wording below is frozen.
   (Sanath chose Sail). Reasoning is left at the provider default. That setting was chosen
   by reply length only (`reasoning_calibration.json`).
 
+## Added after two unfinished attempts at round 1, before the official one
+
+- **Replies that never finish.** Raj's limits are kept: 256 output tokens, then one retry at
+  4,096. If the retry is also cut off, no tool call was made. The probe is scored as wrong, not
+  as a stale call or as asking. It stays in the data, and each report counts these replies per variant
+  (`replies_never_completed`). Raj's runs stopped on such a reply, but none of his needed this
+  rule. Any other failure still stops the report.
+- **Why this came up.** Attempt 1 finished the open-ended model runs, but its report stopped on
+  a bug that is now fixed: the dataset check did not allow for `--selection`. Attempt 2 stopped
+  because one `status` reply on Raj's `overlapping-01` story (`after` probe, full archive) was
+  still cut off at 4,096 tokens. It was still reasoning, not repeating itself.
+- **What had been seen.** When the rule was added, I had read attempt 1's open-ended results and
+  one cut-off reply. I had not read any scores on Raj's development stories. The two rules
+  above were already fixed. The official round 1 replays saved replies, so
+  identical requests are not sent again.
+- **Host difference.** About 10% of the development replies saved at that point stopped at a
+  token limit, against 4.4% (105 of 2,364) of Raj's saved test replies.
+
 ## Round 1
 
 Both sentences are added after Raj's unchanged `ACTION_PROMPT`.

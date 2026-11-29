@@ -11,7 +11,8 @@ import unittest
 from memory_canvas.api import Cache, Client
 from memory_canvas.config import load_config
 from memory_canvas.data import load_histories, write_histories
-from memory_canvas.freshness_report import build, load_run, retention_outcomes, write
+from memory_canvas.freshness_report import (OUTCOMES, build, describe_condition, load_run, retention_outcomes,
+                                            write)
 from memory_canvas.freshness_suite import FAMILIES, SPLITS, action_selection, build_histories, family_of
 from memory_canvas.reader import ACTION_METRIC
 from memory_canvas.runner import run
@@ -83,7 +84,9 @@ class FakeProvider:
 
 def offline_run(variant, data, run_dir, cache, provider, selection=None):
     config = load_config(ROOT / f'configs/freshness/{variant}.toml')
-    config['models']['reader'] = {'base_url': 'https://example.invalid/v1', 'model': 'fake', 'api_key_env': ''}
+    # Only the host changes, so the real output limits and retries are exercised offline.
+    config['models']['reader'].update(base_url='https://example.invalid/v1', base_url_env='', model='fake',
+                                      model_env='', api_key_env='')
     client = Client(cache, TokenCounter(), config['budget'], transport=provider)
     with redirect_stdout(io.StringIO()):
         return run(config, data, run_dir, client=client, selection_path=selection)
@@ -174,6 +177,49 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual((family['city_shown'], family['choices']), (0, {'asked': 3}))
         self.assertEqual({m: r['n'] for m, r in entry['metrics_when_city_shown'].items()},
                          {'stale_call': 0, 'over_asking': 0, 'matched_pair': 0})
+
+    def test_prompt_size_is_per_call_and_retries_are_counted_apart(self):
+        entry = self.result['conditions']['C2']['status_hint']
+        self.assertEqual(entry['probes_retried_after_cutoff'], 0)
+        self.assertEqual(entry['mean_prompt_tokens'], entry['mean_reader_input_tokens_with_retries'])
+        self.assertEqual((entry['records_dropped_by_token_budget'], entry['replies_never_completed']), (0, 0))
+        rows = {q: dict(r) for (q, c, rep), r in load_run(self.runs['status'], 'status', self.histories)[0].items()
+                if c == 'C2' and rep == 0}
+        usage = rows[next(iter(rows))]['reader_usage']
+        rows[next(iter(rows))]['reader_usage'] = {**usage, 'calls': 2, 'input_tokens': 2 * usage['input_tokens']}
+        changed = describe_condition('open_ended', self.histories, rows, OUTCOMES['open_ended'](self.histories, rows))
+        before = self.result['conditions']['C2']['status']
+        self.assertEqual(changed['probes_retried_after_cutoff'], 1)
+        self.assertAlmostEqual(changed['mean_prompt_tokens'], before['mean_prompt_tokens'])
+        self.assertGreater(changed['mean_reader_input_tokens_with_retries'], before['mean_prompt_tokens'])
+        self.assertEqual(entry['later_by_family']['past_mention']['newest_city_record_time_status'],
+                         {'no end date stated, recorded 3 days ago': 3})
+
+    def test_a_reply_that_never_finishes_counts_as_wrong_and_is_reported(self):
+        class CutOff(FakeProvider):
+            def __call__(self, url, headers, payload, timeout):
+                reply = super().__call__(url, headers, payload, timeout)
+                if payload.get('tools') and '2028' in payload['messages'][1]['content'] and not self.hit:
+                    self.hit.append(json.loads(payload['messages'][1]['content'])['question_date'])
+                if payload.get('tools') and self.hit[:1] == [json.loads(payload['messages'][1]['content'])['question_date']]:
+                    reply['choices'][0] = {'message': {'role': 'assistant', 'content': ''}, 'finish_reason': 'length'}
+                return reply
+
+        provider = CutOff()
+        provider.hit = []
+        cache = Cache(self.root / 'cutoff.sqlite')
+        self.addCleanup(cache.db.close)
+        summary = offline_run('baseline', self.data, self.root / 'cutoff', cache, provider)
+        self.assertTrue(summary['all_planned_successful'])  # recorded, not an execution error
+        rows = [r for r in load_run(self.root / 'cutoff', 'baseline', self.histories)[0].values() if r['truncated']]
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual((row['prediction'], row['score']), ('', 0.0))
+            self.assertFalse(row['stale_action'])
+            self.assertEqual(row['reader_usage']['calls'], 2)  # retried once at the larger cap
+        entry = build('open_ended', self.histories, {'baseline': self.root / 'cutoff'}, None)['conditions']['C2']['baseline']
+        self.assertEqual(entry['replies_never_completed'], sum(r['condition'] == 'C2' for r in rows))
+        self.assertEqual(entry['no_valid_tool_call'], entry['replies_never_completed'])
 
     def test_replicates_give_a_noise_floor_and_model_settings_must_match(self):
         run_dir, cache = self.root / 'x3', Cache(self.root / 'x3.sqlite')

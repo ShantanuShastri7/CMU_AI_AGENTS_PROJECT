@@ -50,6 +50,7 @@ class PromptTests(unittest.TestCase):
         raj = load_config(ROOT / 'configs/retention_fireworks_reference.toml')
         for variant, config in configs.items():
             self.assertEqual(config['experiment'].pop('reader_variant'), variant)
+            self.assertIs(config['experiment'].pop('require_complete_reader'), False)
             self.assertEqual(config, configs['baseline'])
             self.assertEqual(set(config['models']), set(raj['models']))
             for role, settings in config['models'].items():
@@ -57,7 +58,18 @@ class PromptTests(unittest.TestCase):
                                  {k: v for k, v in raj['models'][role].items() if k not in host})
             self.assertEqual(config['budget'], raj['budget'])
             self.assertEqual({k: v for k, v in config['experiment'].items() if k not in ('conditions', 'storage_bytes')},
-                             {k: v for k, v in raj['experiment'].items() if k != 'conditions'})
+                             {k: v for k, v in raj['experiment'].items()
+                              if k not in ('conditions', 'require_complete_reader')})
+
+
+    def test_the_supplementary_configs_change_only_the_conditions_and_top_k(self):
+        for name in ('baseline', 'baseline_x3', 'status', 'status_x3', 'status_hint'):
+            regular = load_config(ROOT / f'configs/freshness/{name}.toml')
+            wide = load_config(ROOT / f'configs/freshness/top32_{name}.toml')
+            self.assertEqual((wide['experiment'].pop('conditions'), wide['experiment'].pop('top_k')), (['C2'], 32))
+            regular['experiment'].pop('conditions')
+            self.assertEqual(regular['experiment'].pop('top_k'), 8)
+            self.assertEqual(wide, regular)
 
 
 class TimeStatusTests(unittest.TestCase):

@@ -133,11 +133,19 @@ def names_city(record: dict, city: str) -> bool:
 def describe_condition(suite: str, histories: list[History], rows: dict, outcomes: dict) -> dict:
     """Descriptive numbers for one variant and condition (replicate 0, action probes)."""
     actions = [(h, q) for h in histories for q in h.questions if q.metric == ACTION_METRIC]
+    usage = [rows[q.id]['reader_usage'] for _, q in actions]
     out = {'metrics': {m: rate(values.values()) for m, (values, _) in outcomes.items()},
            'clarification_rate': mean(rows[q.id]['prediction'] == ASKED for _, q in actions),
            'no_valid_tool_call': sum(rows[q.id]['prediction'] == '' for _, q in actions),
-           'mean_reader_input_tokens': mean(rows[q.id]['reader_usage']['input_tokens'] for _, q in actions),
-           'mean_reader_output_tokens': mean(rows[q.id]['reader_usage']['output_tokens'] for _, q in actions)}
+           # A reply cut off at the first output cap is sent again with the same prompt, and its
+           # usage covers both calls. Prompt size is therefore input tokens per call.
+           'mean_prompt_tokens': mean(u['input_tokens'] / u['calls'] for u in usage),
+           'probes_retried_after_cutoff': sum(u['calls'] > 1 for u in usage),
+           'mean_reader_input_tokens_with_retries': mean(u['input_tokens'] for u in usage),
+           'mean_reader_output_tokens_with_retries': mean(u['output_tokens'] for u in usage),
+           # Still cut off after the retry: no tool call was made, so the probe is scored as wrong.
+           'replies_never_completed': sum(bool(rows[q.id]['truncated']) for _, q in actions),
+           'records_dropped_by_token_budget': sum(rows[q.id]['memory'][0]['dropped_records'] for _, q in actions)}
     recall = {}
     for category in ('historical', 'durable'):
         scores = [rows[q.id]['score'] for h in histories for q in h.questions
@@ -158,15 +166,21 @@ def describe_condition(suite: str, histories: list[History], rows: dict, outcome
         choice = ('asked' if row['prediction'] == ASKED else 'searched the stay city'
                   if row['prediction'] == f'search_restaurants: {city}' else 'other')
         item = later.setdefault(family, {'n': 0, 'right': 0, 'choices': Counter(), 'city_shown': 0,
-                                         'city_shown_with_end_date': 0, 'right_when_city_shown': 0})
+                                         'city_shown_with_end_date': 0, 'right_when_city_shown': 0,
+                                         'newest_city_record_time_status': Counter()})
         item['n'] += 1
         item['right'] += row['score'] == 1
         item['choices'][choice] += 1
         item['city_shown'] += bool(about)
         item['city_shown_with_end_date'] += any(r.get('valid_to') for r in about)
         item['right_when_city_shown'] += bool(about) and row['score'] == 1
+        if about and 'time_status' in about[0]:
+            newest = max(about, key=lambda r: r['observed_at'])
+            item['newest_city_record_time_status'][newest['time_status']] += 1
         visible[question.id] = bool(about)
-    out['later_by_family'] = {f: {**v, 'choices': dict(v['choices'])} for f, v in later.items()}
+    out['later_by_family'] = {f: {**v, 'choices': dict(v['choices']),
+                                  'newest_city_record_time_status': dict(v['newest_city_record_time_status'])}
+                              for f, v in later.items()}
     # The same probes in every variant (record ids are checked), so this subset is not chosen by outcome.
     shown_pairs = {f'pair-{replica:02}' for replica in {family_of(h)[1] for h in histories}
                    if all(visible[q.id] for h in histories for q in h.questions if q.category == 'later'
@@ -278,7 +292,9 @@ def write(result: dict, output_dir: Path, name: str) -> None:
                     low, high = r['wilson_95'] or ('', '')
                     table.append({'condition': condition, 'variant': variant, 'metric': metric, 'probes': subset,
                                   'k': r['k'], 'n': r['n'], 'rate': r['rate'], 'wilson_low': low, 'wilson_high': high,
-                                  'mean_reader_input_tokens': entry['mean_reader_input_tokens']})
+                                  'mean_prompt_tokens': entry['mean_prompt_tokens'],
+                                  'probes_retried_after_cutoff': entry['probes_retried_after_cutoff'],
+                                  'replies_never_completed': entry['replies_never_completed']})
     write_csv(output_dir / f'{name}_tables.csv', table)
     if result['comparisons']:
         rows = []
@@ -313,7 +329,9 @@ def main(argv=None) -> None:
     for condition, variants in result['conditions'].items():
         for variant, entry in variants.items():
             print(condition, variant, ' '.join(f"{m}={r['k']}/{r['n']}" for m, r in entry['metrics'].items()),
-                  f"asked={entry['clarification_rate']:.3f}", f"tokens={entry['mean_reader_input_tokens']:.0f}",
+                  f"asked={entry['clarification_rate']:.3f}", f"prompt_tokens={entry['mean_prompt_tokens']:.0f}",
+                  f"retried={entry['probes_retried_after_cutoff']}",
+                  f"never_completed={entry['replies_never_completed']}",
                   f"changed={entry.get('choices_changed_from_baseline', '')}")
     for condition, noise in result.get('baseline_replicate_noise', {}).items():
         print(condition, 'baseline noise', {name: n['total'] for name, n in noise.items()})

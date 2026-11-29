@@ -1,0 +1,7 @@
+# Supplementary condition: full-archive C2 with room for 32 records instead of 8, so the top-8
+# cut cannot hide the stay. Added by the rule in results/freshness/wording_log.md.
+extends = "baseline.toml"
+
+[experiment]
+conditions = ["C2"]
+top_k = 32

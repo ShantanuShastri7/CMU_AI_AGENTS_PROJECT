@@ -9,6 +9,9 @@ conditions = ["C2", "C2_pending_active"]
 # Used by C2_pending_active only. C2 always reads the full archive, as in Raj's reference run.
 storage_bytes = 2400
 reader_variant = "baseline"
+# Raj stops on a reply that is still cut off after its retry. Here it is kept, because no tool
+# call was made: the probe is scored as wrong and counted (replies_never_completed).
+require_complete_reader = false
 
 # Credentials come from an explicit --env-file. base_url is blank on purpose: without
 # CBT_BASE_URL the run stops instead of falling back to Fireworks.
