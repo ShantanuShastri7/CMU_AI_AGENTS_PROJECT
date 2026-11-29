@@ -1,0 +1,5 @@
+# Same as baseline.toml with three replicates. Replicate 0 is served from the cache of the single run.
+extends = "baseline.toml"
+
+[experiment]
+replicates = 3

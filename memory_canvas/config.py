@@ -36,9 +36,10 @@ def load_config(path: str | Path, seen: set | None = None) -> dict:
         raise ValueError("planner must be rules or llm")
     if int(exp.get("memory_tokens", 2048)) < 32:
         raise ValueError("memory_tokens must be >=32")
-    from .variants import VARIANTS
-    if exp.get("reader_variant", "baseline") not in VARIANTS:
-        raise ValueError("reader_variant must be one of " + ", ".join(VARIANTS))
+    from .variants import ACTION_VARIANTS, VARIANTS
+    allowed = dict.fromkeys(VARIANTS + ACTION_VARIANTS)
+    if exp.get("reader_variant", "baseline") not in allowed:
+        raise ValueError("reader_variant must be one of " + ", ".join(allowed))
     return result
 
 

@@ -1,0 +1,6 @@
+# Baseline from a saved request cache only: with no attempts allowed, a cache miss stops the
+# run before any request is sent. Used to check that baseline reproduces Raj's runs.
+extends = "baseline.toml"
+
+[budget]
+max_api_attempts = 0

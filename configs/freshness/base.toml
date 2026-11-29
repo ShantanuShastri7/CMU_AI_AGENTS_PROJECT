@@ -1,0 +1,10 @@
+# Reader-side freshness on tool-choice probes (Sanath, phase 2). Model, extraction, retrieval
+# and limits match Raj's retention_fireworks_reference.toml. The other files in this folder
+# differ only in reader_variant and replicates.
+extends = "../retention_fireworks_reference.toml"
+
+[experiment]
+conditions = ["C2", "C2_pending_active"]
+# Used by C2_pending_active only. C2 always reads the full archive, as in Raj's reference run.
+storage_bytes = 2400
+reader_variant = "baseline"

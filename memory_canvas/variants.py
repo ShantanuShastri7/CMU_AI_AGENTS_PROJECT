@@ -1,22 +1,32 @@
-"""Reader variants for the confirm-before-trust ablation.
+"""Reader variants for the confirm-before-trust (text) and freshness (tool-choice) ablations.
 
 Only what the reader sees and may reply changes. Retrieval, packing and the retained
-record ids are identical across variants: age fields are added to records that the
-memory backend already selected and packed, never before.
+record ids are identical across variants: age and status fields are added to records
+that the memory backend already selected and packed, never before.
 
+Text probes (phase 1). The status variants leave text probes exactly as in baseline.
     baseline  READER_PROMPT, byte for byte
     neutral   baseline minus the "do not infer expiry" sentence
     age       neutral + record ages + one sentence allowing age to be used
     doubt     age + one sentence on typical persistence + ANSWER/UNSURE reply tags
     confirm   doubt, with a CONFIRM tag for asking the user to confirm
+
+Action probes (phase 2). The reply is a tool call in every variant, so the format never changes.
+    baseline     ACTION_PROMPT and memory, byte for byte
+    status       each record gets a computed time_status + one sentence saying it is reliable
+    status_hint  status + one sentence on records with no stated end date
 """
 from __future__ import annotations
 
 from datetime import datetime
 import json
+import math
 import re
+from typing import Callable
 
 VARIANTS = ('baseline', 'neutral', 'age', 'doubt', 'confirm')
+ACTION_VARIANTS = ('baseline', 'status', 'status_hint')
+STATUS_VARIANTS = {'status', 'status_hint'}
 AGE_VARIANTS = {'age', 'doubt', 'confirm'}
 TAGS = {'doubt': ('ANSWER', 'UNSURE'), 'confirm': ('ANSWER', 'UNSURE', 'CONFIRM')}
 
@@ -35,7 +45,25 @@ FORMAT = {
 }
 
 
+# Phase 2 wording. Revised on the development sets only (results/freshness/wording_log.md),
+# then frozen before any test run.
+STATUS_SENTENCE = ('\nEach memory record has a time_status that is computed from its dates and the question '
+                   'date and is reliable.')
+HINT_SENTENCE = (' If a record has no stated end date, consider whether that kind of situation usually '
+                 'still holds after that long, and use clarify_location if it likely does not.')
+
+
+def action_prompt(base: str, variant: str) -> str:
+    if variant not in ACTION_VARIANTS:
+        raise ValueError(f'reader_variant {variant} is defined for text probes only')
+    if variant == 'baseline':
+        return base
+    return base + STATUS_SENTENCE + (HINT_SENTENCE if variant == 'status_hint' else '')
+
+
 def system_prompt(base: str, variant: str) -> str:
+    if variant in STATUS_VARIANTS:
+        variant = 'baseline'  # These variants change action probes only.
     if variant not in VARIANTS:
         raise ValueError(f'Unknown reader_variant: {variant}')
     if variant == 'baseline':
@@ -71,10 +99,14 @@ def with_age(record: dict, question_date: str | None) -> dict:
         extra = {'age': 'unknown: this record has no date'}
     else:
         extra = {'age': 'unknown: the question has no date'}
+    return insert_after(record, 'observed_at', extra)
+
+
+def insert_after(record: dict, after: str, extra: dict) -> dict:
     out, placed = {}, False
     for key, value in record.items():
         out[key] = value
-        if key == 'observed_at':
+        if key == after:
             out.update(extra)
             placed = True
     if not placed:
@@ -82,8 +114,54 @@ def with_age(record: dict, question_date: str | None) -> dict:
     return out
 
 
-def annotate_memory(text: str, question_date: str | None, retained_ids: list[str] | None = None) -> str:
-    """Add ages to already-packed records. Order and membership are unchanged."""
+def _count(days: int) -> str:
+    return f'{days} day{"s" if days != 1 else ""}'
+
+
+def time_status(record: dict, question_date: str | None) -> str:
+    """Where a record stands at the question date, from its own date fields only.
+
+    The end date is exclusive, as in memory.applicable: on that date the record has ended.
+    Any valid_to counts the same way, whether the user stated it or a model predicted it.
+    """
+    start, end, recorded = (datetime.fromisoformat(record[key]) if record.get(key) else None
+                            for key in ('valid_from', 'valid_to', 'observed_at'))
+    if not question_date or not (start or end or recorded):
+        return 'unknown'
+    now = datetime.fromisoformat(question_date)
+
+    def since(then: datetime) -> int:
+        return math.floor((now - then).total_seconds() / 86400)
+
+    def until(then: datetime) -> int:
+        return math.ceil((then - now).total_seconds() / 86400)
+
+    def ago(then: datetime) -> str:
+        return f'{_count(since(then))} ago' if since(then) > 0 else 'today'
+
+    if end:
+        if now >= end:
+            return f'ended {ago(end)}'
+        if start is None:
+            return f'active now, ends in {_count(until(end))}'
+        if now < start:
+            return f'upcoming, starts in {_count(until(start))}'
+        length = math.ceil((end - start).total_seconds() / 86400)
+        return f'active now, day {since(start) + 1} of {length}'
+    status = 'no end date stated, ' + (
+        'recording date unknown' if recorded is None else
+        'recorded after the question date' if recorded > now else f'recorded {ago(recorded)}')
+    return status + (f', starts in {_count(until(start))}' if start and start > now else '')
+
+
+def with_status(record: dict, question_date: str | None) -> dict:
+    """Insert time_status right after the date fields."""
+    return insert_after(record, 'valid_to', {'time_status': time_status(record, question_date)})
+
+
+def annotate_memory(text: str, question_date: str | None, retained_ids: list[str] | None = None,
+                    annotate: Callable[[dict, str | None], dict] = with_age) -> str:
+    """Add ages (or another per-record field) to already-packed records. Order and membership are unchanged."""
     if not text:
         return text
     blocks = text.split('\n\n')
@@ -94,7 +172,7 @@ def annotate_memory(text: str, question_date: str | None, retained_ids: list[str
         record = json.loads(block)
         if not isinstance(record, dict):
             raise ValueError('Memory record must be a JSON object')
-        records.append(json.dumps(with_age(record, question_date), ensure_ascii=False))
+        records.append(json.dumps(annotate(record, question_date), ensure_ascii=False))
     return '\n\n'.join(records)
 
 

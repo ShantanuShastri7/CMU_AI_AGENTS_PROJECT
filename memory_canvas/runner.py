@@ -14,7 +14,7 @@ from .extract import extract, plan
 from .memory import CONDITIONS, RETENTION_CONDITIONS, FactCanvas, validate_store_budget
 from .metrics import latest_results, lexical, normalize, summarize
 from .reader import ACTION_METRIC, answer
-from .variants import parse_reply
+from .variants import ACTION_VARIANTS, parse_reply
 from .tokens import TokenCounter
 from .types import BudgetExceeded, Usage, canonical, digest
 
@@ -70,6 +70,10 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
     validate_store_budget(storage_bytes)
     if storage_bytes is None and RETENTION_CONDITIONS.intersection(conditions):
         raise ValueError('Retention conditions require [experiment].storage_bytes')
+    if (exp.get('reader_variant', 'baseline') not in ACTION_VARIANTS
+            and any(q.metric == ACTION_METRIC for h in histories for q in h.questions)):
+        raise ValueError('This reader_variant is defined for text probes only; action probes take '
+                         + ', '.join(ACTION_VARIANTS))
     replicates = int(exp.get('replicates', 1))
     if replicates < 1:
         raise ValueError('replicates must be positive')
