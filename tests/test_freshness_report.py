@@ -18,7 +18,7 @@ from memory_canvas.reader import ACTION_METRIC
 from memory_canvas.runner import run
 from memory_canvas.tokens import TokenCounter
 from memory_canvas.types import History, Question, Session
-from memory_canvas.variants import ACTION_VARIANTS, HINT_SENTENCE
+from memory_canvas.variants import HINT_SENTENCE, PHASE2_VARIANTS
 
 ROOT = Path(__file__).resolve().parents[1]
 CITIES = SPLITS['development']['places']
@@ -108,7 +108,7 @@ class PipelineTests(unittest.TestCase):
         cls.provider = FakeProvider()
         cls.cache = Cache(cls.root / 'cache.sqlite')
         cls.runs = {}
-        for variant in ACTION_VARIANTS:
+        for variant in PHASE2_VARIANTS:
             cls.runs[variant] = cls.root / variant
             summary = offline_run(variant, cls.data, cls.runs[variant], cls.cache, cls.provider,
                                   None if variant == 'baseline' else cls.selection)

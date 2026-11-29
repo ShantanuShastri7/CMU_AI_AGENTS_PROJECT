@@ -11,13 +11,20 @@ Text probes (phase 1). The status variants leave text probes exactly as in basel
     doubt     age + one sentence on typical persistence + ANSWER/UNSURE reply tags
     confirm   doubt, with a CONFIRM tag for asking the user to confirm
 
-Action probes (phase 2). The reply is a tool call in every variant, so the format never changes.
-    baseline     ACTION_PROMPT and memory, byte for byte
-    status       each record gets a computed time_status + one sentence saying it is reliable
-    status_hint  status + one sentence on records with no stated end date
+Action probes (phases 2 and 3). The reply is a tool call in every variant, so the format never
+changes. ACTION_VERSIONS lists exactly what each one changes. Phase 2's wording is frozen; each
+phase 3 version only removes parts of it, except that hint_only names the record's own date.
+    baseline              ACTION_PROMPT and memory, byte for byte
+    status                each record gets a computed time_status + one sentence saying it is reliable
+    status_plain          status without "and is reliable"
+    status_no_applicable  status, with C2's own "status" field left out of the records shown
+    hint_only             no time_status; the hint, worded for the record's observed_at date
+    status_hint           status + one sentence on records with no stated end date (the hint)
+    status_hint_notool    status_hint, with the hint ending before "use clarify_location"
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 import json
 import math
@@ -25,8 +32,6 @@ import re
 from typing import Callable
 
 VARIANTS = ('baseline', 'neutral', 'age', 'doubt', 'confirm')
-ACTION_VARIANTS = ('baseline', 'status', 'status_hint')
-STATUS_VARIANTS = {'status', 'status_hint'}
 AGE_VARIANTS = {'age', 'doubt', 'confirm'}
 TAGS = {'doubt': ('ANSWER', 'UNSURE'), 'confirm': ('ANSWER', 'UNSURE', 'CONFIRM')}
 
@@ -53,17 +58,48 @@ HINT_SENTENCE = (' If a record has no stated end date, consider whether that kin
                  'still holds after that long, and use clarify_location if it likely does not.')
 
 
+# Phase 3: the phase 2 sentences with parts removed. Only HINT_ONLY_SENTENCE is reworded, so that
+# it refers to the record's date instead of the label, which that version does not have.
+STATUS_PLAIN_SENTENCE = ('\nEach memory record has a time_status that is computed from its dates and the question '
+                         'date.')
+HINT_NO_TOOL_SENTENCE = (' If a record has no stated end date, consider whether that kind of situation usually '
+                         'still holds after that long.')
+HINT_ONLY_SENTENCE = ('\nIf a record has no stated end date, consider whether that kind of situation usually '
+                      'still holds this long after its observed_at date, and use clarify_location if it likely '
+                      'does not.')
+
+
+@dataclass(frozen=True)
+class ActionVersion:
+    """Everything one version changes on an action probe. Nothing else may differ from baseline."""
+    label: bool = False           # add time_status to every record shown
+    keep_applicable: bool = True  # False leaves out C2's own "status" field ("applicable")
+    sentences: str = ''           # added after ACTION_PROMPT
+
+
+ACTION_VERSIONS = {
+    'baseline': ActionVersion(),
+    'status': ActionVersion(True, True, STATUS_SENTENCE),
+    'status_plain': ActionVersion(True, True, STATUS_PLAIN_SENTENCE),
+    'status_no_applicable': ActionVersion(True, False, STATUS_SENTENCE),
+    'hint_only': ActionVersion(False, True, HINT_ONLY_SENTENCE),
+    'status_hint': ActionVersion(True, True, STATUS_SENTENCE + HINT_SENTENCE),
+    'status_hint_notool': ActionVersion(True, True, STATUS_SENTENCE + HINT_NO_TOOL_SENTENCE),
+}
+ACTION_VARIANTS = tuple(ACTION_VERSIONS)
+PHASE2_VARIANTS = ('baseline', 'status', 'status_hint')
+
+
 def action_prompt(base: str, variant: str) -> str:
-    if variant not in ACTION_VARIANTS:
+    if variant not in ACTION_VERSIONS:
         raise ValueError(f'reader_variant {variant} is defined for text probes only')
-    if variant == 'baseline':
-        return base
-    return base + STATUS_SENTENCE + (HINT_SENTENCE if variant == 'status_hint' else '')
+    sentences = ACTION_VERSIONS[variant].sentences
+    return base + sentences if sentences else base
 
 
 def system_prompt(base: str, variant: str) -> str:
-    if variant in STATUS_VARIANTS:
-        variant = 'baseline'  # These variants change action probes only.
+    if variant in ACTION_VERSIONS:
+        variant = 'baseline'  # Apart from baseline itself, these change action probes only.
     if variant not in VARIANTS:
         raise ValueError(f'Unknown reader_variant: {variant}')
     if variant == 'baseline':
@@ -174,6 +210,22 @@ def annotate_memory(text: str, question_date: str | None, retained_ids: list[str
             raise ValueError('Memory record must be a JSON object')
         records.append(json.dumps(annotate(record, question_date), ensure_ascii=False))
     return '\n\n'.join(records)
+
+
+def action_records(text: str, question_date: str | None, retained_ids: list[str], variant: str) -> str:
+    """The records shown on an action probe in this version, from the records baseline shows."""
+    version = ACTION_VERSIONS[variant]
+    if not version.label and version.keep_applicable:
+        return text
+
+    def change(record: dict, date: str | None) -> dict:
+        if version.label:
+            record = with_status(record, date)
+        if not version.keep_applicable:
+            record = {key: value for key, value in record.items() if key != 'status'}
+        return record
+
+    return annotate_memory(text, question_date, retained_ids, change)
 
 
 _TAG = re.compile(r'^\s*[*_`#>\s]*(ANSWER|UNSURE|CONFIRM)[*_`\s]*:[*_`\s]*', re.IGNORECASE)

@@ -1,0 +1,50 @@
+{
+  "code_sha256": "29bbbc0eab1ac952bb28ff04b6549881e0a9add26a119d8eac51f14634f6cfc2",
+  "runs": {
+    "open_ended-baseline": {
+      "saved_rows": 960,
+      "replayed_rows": 960,
+      "different_rows": 0,
+      "requests_sent": 0
+    },
+    "open_ended-status": {
+      "saved_rows": 480,
+      "replayed_rows": 480,
+      "different_rows": 0,
+      "requests_sent": 0
+    },
+    "open_ended-status_hint": {
+      "saved_rows": 160,
+      "replayed_rows": 160,
+      "different_rows": 0,
+      "requests_sent": 0
+    },
+    "top32-baseline": {
+      "saved_rows": 480,
+      "replayed_rows": 480,
+      "different_rows": 0,
+      "requests_sent": 0
+    },
+    "top32-status": {
+      "saved_rows": 240,
+      "replayed_rows": 240,
+      "different_rows": 0,
+      "requests_sent": 0
+    },
+    "top32-status_hint": {
+      "saved_rows": 80,
+      "replayed_rows": 80,
+      "different_rows": 0,
+      "requests_sent": 0
+    }
+  },
+  "summaries": {
+    "open_ended": {
+      "different_fields": []
+    },
+    "top32": {
+      "different_fields": []
+    }
+  },
+  "reproduced": true
+}

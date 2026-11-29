@@ -15,7 +15,7 @@ from memory_canvas.reader import ACTION_METRIC, ACTION_PROMPT, ACTION_TOOLS, REA
 from memory_canvas.runner import run
 from memory_canvas.tokens import TokenCounter
 from memory_canvas.types import Fact, History, QueryPlan, Question, Session, timestamp
-from memory_canvas.variants import (ACTION_VARIANTS, HINT_SENTENCE, STATUS_SENTENCE, VARIANTS, action_prompt,
+from memory_canvas.variants import (PHASE2_VARIANTS, HINT_SENTENCE, STATUS_SENTENCE, VARIANTS, action_prompt,
                                     system_prompt, time_status, with_status)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +46,7 @@ class PromptTests(unittest.TestCase):
     def test_configs_differ_only_in_the_variant_and_from_raj_only_in_the_host(self):
         host = {'base_url', 'base_url_env', 'api_key_env', 'model_env', 'model', 'cache_namespace', 'retries',
                 'max_tokens_field', 'extra_body'}
-        configs = {v: load_config(ROOT / f'configs/freshness/{v}.toml') for v in ACTION_VARIANTS}
+        configs = {v: load_config(ROOT / f'configs/freshness/{v}.toml') for v in PHASE2_VARIANTS}
         raj = load_config(ROOT / 'configs/retention_fireworks_reference.toml')
         for variant, config in configs.items():
             self.assertEqual(config['experiment'].pop('reader_variant'), variant)

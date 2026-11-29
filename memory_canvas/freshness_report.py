@@ -34,7 +34,7 @@ from .metrics import latest_results
 from .reader import ACTION_METRIC
 from .stats import holm, paired, wilson
 from .types import History, digest
-from .variants import ACTION_VARIANTS
+from .variants import PHASE2_VARIANTS
 
 LOWER_IS_BETTER = {'stale_call', 'over_asking'}
 METRICS = {'open_ended': ('stale_call', 'over_asking', 'matched_pair', 'soon'),
@@ -205,8 +205,8 @@ def changed_choices(rows: dict, reference: dict) -> dict:
 
 
 def build(suite: str, histories: list[History], runs: dict[str, Path], primary: tuple[str, str, str] | None) -> dict:
-    if 'baseline' not in runs or set(runs) - set(ACTION_VARIANTS):
-        raise ValueError('Give a baseline run and only these variants: ' + ', '.join(ACTION_VARIANTS))
+    if 'baseline' not in runs or set(runs) - set(PHASE2_VARIANTS):
+        raise ValueError('Give a baseline run and only these variants: ' + ', '.join(PHASE2_VARIANTS))
     loaded = {variant: load_run(path, variant, histories) for variant, path in runs.items()}
     base_exp = loaded['baseline'][1]['config']['experiment']
     conditions = base_exp['conditions']
