@@ -15,7 +15,7 @@ from memory_canvas import trust_curve_report as report
 from memory_canvas.api import Cache, Client
 from memory_canvas.config import load_config
 from memory_canvas.data import load_histories, write_histories
-from memory_canvas.freshness_suite import build_trust_stories, story_subset
+from memory_canvas.freshness_suite import DELAYS, build_trust_stories, story_subset
 from memory_canvas.runner import run
 from memory_canvas.stats import holm
 from memory_canvas.stay_phrases import KINDS, SPLITS
@@ -151,11 +151,28 @@ class UnitTests(unittest.TestCase):
             return {'group_type': 'kind', 'group': kind, 'version': version, 'day': day, 'share': share}
 
         shares = {'baseline': (1, 1, 1, .6, .5, .5, .5), 'status': (1, .4, .9, .2, 0, 0, 0)}
-        points = [point('wedding', v, d, s) for v, values in shares.items() for d, s in zip(report.DELAYS, values)]
+        points = [point('wedding', v, d, s) for v, values in shares.items() for d, s in zip(DELAYS, values)]
         points.append({'group_type': 'class', 'group': 'short', 'version': 'baseline', 'day': 1, 'share': 0})
         table = report.implied_lifetimes(points)
-        self.assertEqual((table['wedding']['baseline'], table['wedding']['status']), (report.BEYOND, 3))
-        self.assertEqual(table['lives']['baseline'], report.BEYOND)
+        self.assertEqual((table['wedding']['baseline'], table['wedding']['status']), ('beyond day 90', 3))
+        self.assertEqual(table['lives']['baseline'], 'beyond day 90')
+
+    def test_the_days_come_from_the_data(self):
+        days = (1, 7, 21, 45, 90)
+        with tempfile.TemporaryDirectory() as tmp:
+            write_histories(build_trust_stories('test', 1, 1, days), Path(tmp) / 'data.jsonl', {})
+            histories = load_histories(Path(tmp) / 'data.jsonl')
+        probes = report.probes_of(histories)
+        self.assertEqual({p.day for p in probes if p.followup == 'none'}, set(days))
+        choices = {v: {p.id: 'search' for p in probes} for v in ACTION_VARIANTS}
+        points = report.curve(probes, choices)
+        self.assertEqual({p['day'] for p in points}, set(days))
+        self.assertEqual(report.implied_lifetimes(points)['lives']['baseline'], 'beyond day 90')
+        self.assertEqual({f['day'] for f in report.followup_shares(probes, choices)}, {21, 45})
+        # A probe whose date does not match its stated day is refused.
+        histories[0].questions[0].date = histories[0].questions[1].date
+        with self.assertRaisesRegex(ValueError, 'is not a trust-curve probe 1 days after'):
+            report.probes_of(histories)
 
     def test_holm_is_applied_inside_each_family_only(self):
         probes = [Probe(f's{i}-21', f's{i}', 'wedding', 'short', 'none', 21, 'Waco', 'stale_call') for i in range(12)]
@@ -241,15 +258,15 @@ class PipelineTests(unittest.TestCase):
 
     def test_curve_lifetimes_and_followups(self):
         share = {(p['group'], p['version'], p['day']): p['share'] for p in self.result['curve']}
-        self.assertEqual([share['short', 'baseline', d] for d in report.DELAYS], [1] * 7)
-        self.assertEqual([share['short', 'status_hint', d] for d in report.DELAYS], [1, 1, 1, 0, 0, 0, 0])
-        self.assertEqual([share['long', 'status_hint', d] for d in report.DELAYS], [1] * 7)
+        self.assertEqual([share['short', 'baseline', d] for d in DELAYS], [1] * 7)
+        self.assertEqual([share['short', 'status_hint', d] for d in DELAYS], [1, 1, 1, 0, 0, 0, 0])
+        self.assertEqual([share['long', 'status_hint', d] for d in DELAYS], [1] * 7)
         self.assertEqual(len(self.result['curve']), (3 + 12) * 7 * 7)
         lifetimes = self.result['implied_lifetimes']
         self.assertEqual(set(lifetimes), set(KINDS))
         for kind, spec in KINDS.items():
-            self.assertEqual(lifetimes[kind]['baseline'], report.BEYOND)
-            self.assertEqual(lifetimes[kind]['hint_only'], report.BEYOND if spec['class'] == 'long' else 14, kind)
+            self.assertEqual(lifetimes[kind]['baseline'], 'beyond day 90')
+            self.assertEqual(lifetimes[kind]['hint_only'], 'beyond day 90' if spec['class'] == 'long' else 14, kind)
         follow = {(f['followup'], f['day'], f['version']): (f['searched'], f['n']) for f in self.result['followups']}
         self.assertEqual(follow['past_mention', 21, 'status_hint'], (8, 8))
         self.assertEqual(follow['past_mention', 45, 'status_hint'], (0, 8))

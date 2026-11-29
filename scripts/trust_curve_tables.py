@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from memory_canvas.stay_phrases import KINDS  # noqa: E402
-from memory_canvas.trust_curve_report import CLASSES, DELAYS  # noqa: E402
+from memory_canvas.trust_curve_report import CLASSES  # noqa: E402
 from memory_canvas.variants import ACTION_VARIANTS  # noqa: E402
 
 METRIC = {'stale_call': 'Stale calls', 'over_asking': 'Over-asking', 'early_miss': 'Early misses (day 1)'}
@@ -79,12 +79,13 @@ def groups(summary, metric, versions=ACTION_VARIANTS):
 
 def curve(summary, group_type, names, versions):
     share = {(p['group'], p['version'], p['day']): p for p in summary['curve'] if p['group_type'] == group_type}
+    days = sorted({day for _, _, day in share})
     rows = []
     for name in names:
         for v in versions:
             rows.append([name.replace('_', ' '), f'`{v}`',
-                         *[f"{pct(share[name, v, d]['share'], 0)}" for d in DELAYS]])
-    return table(['Stay', 'Version', *[f'Day {d}' for d in DELAYS]], rows)
+                         *[f"{pct(share[name, v, d]['share'], 0)}" for d in days]])
+    return table(['Stay', 'Version', *[f'Day {d}' for d in days]], rows)
 
 
 def lifetimes(summary):

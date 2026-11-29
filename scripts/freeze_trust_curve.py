@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from freeze_freshness import check_run, differences  # noqa: E402  (this folder is on the path)
 from memory_canvas.config import load_config  # noqa: E402
 from memory_canvas.data import load_histories  # noqa: E402
-from memory_canvas.freshness_suite import DELAYS, FOLLOWUP_DELAYS, trust_story  # noqa: E402
+from memory_canvas.freshness_suite import NO_FOLLOWUP, probe_day, trust_story  # noqa: E402
 from memory_canvas.runner import code_fingerprint  # noqa: E402
 from memory_canvas.trust_curve_report import MCNEMAR_DAY, PRIMARY, REPLICATED, RESAMPLES, SECONDARY, SEED  # noqa: E402
 from memory_canvas.types import digest  # noqa: E402
@@ -44,7 +44,10 @@ def state() -> dict:
         'versions': {name: asdict(version) for name, version in ACTION_VERSIONS.items()},
         'declared_tests': {'primary': [list(t) for t in PRIMARY], 'secondary': [list(t) for t in SECONDARY],
                            'mcnemar_day': MCNEMAR_DAY, 'bootstrap_resamples': RESAMPLES, 'bootstrap_seed': SEED},
-        'probe_days': {'main': list(DELAYS), 'follow_up': list(FOLLOWUP_DELAYS)},
+        'probe_days': {split: {name: sorted({probe_day(q) for h in histories for q in h.questions
+                                             if (trust_story(h)[1] == NO_FOLLOWUP) == main})
+                               for name, main in (('main', True), ('follow_up', False))}
+                       for split, histories in stories.items()},
         'stories': {split: dict(sorted(Counter('/'.join(trust_story(h)[:2]) for h in histories).items()))
                     for split, histories in stories.items()},
         'replicates': {'versions': list(REPLICATED), 'replicates': 3, 'seed': subset['seed'],

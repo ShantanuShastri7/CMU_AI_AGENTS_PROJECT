@@ -235,7 +235,14 @@ def trust_story(history: History) -> tuple[str, str, int]:
     return kind, followup, int(replica)
 
 
-def _trust_group(split: str, kind: str, followup: str, count: int) -> list[History]:
+def probe_day(question: Question) -> int:
+    """Days between the stay message and a trust-curve probe, from its category ("d21" is day 21)."""
+    if not question.category.startswith('d') or question.category != f'd{int(question.category[1:]):02}':
+        raise ValueError(f'{question.id} is not a trust-curve probe')
+    return int(question.category[1:])
+
+
+def _trust_group(split: str, kind: str, followup: str, count: int, delays: tuple[int, ...]) -> list[History]:
     spec, shared = stay_phrases.KINDS[kind], stay_phrases.SPLITS[split]
     # One random stream per group, so a larger test set only adds stories to a smaller one.
     rng = random.Random(f"{shared['seed']}/{kind}/{followup}")
@@ -258,7 +265,7 @@ def _trust_group(split: str, kind: str, followup: str, count: int) -> list[Histo
             entries.append((MENTION, mentions[(i + i // len(openings)) % len(mentions)].format(city=city)))
         hid = 'tc-' + digest(['trust_curve', split, kind, followup, i])[:12]
         questions = []
-        for day in DELAYS if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS:
+        for day in delays if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS:
             label = trust_label(kind, followup, day)
             # A probe that is not scored accepts either action, because the runner needs an answer.
             right = ([_action(city), _action(None)] if label is None
@@ -272,14 +279,21 @@ def _trust_group(split: str, kind: str, followup: str, count: int) -> list[Histo
     return histories
 
 
-def build_trust_stories(split: str, per_kind: int, followups: int) -> list[History]:
-    """per_kind main stories for every kind, then `followups` of each follow-up type per short kind."""
+def build_trust_stories(split: str, per_kind: int, followups: int,
+                        delays: tuple[int, ...] = DELAYS) -> list[History]:
+    """per_kind main stories for every kind, then `followups` of each follow-up type per short kind.
+
+    `delays` are the days on which main stories are probed. Leaving some out changes no story or
+    other probe. Days 1, 21, 45 and 90 carry the scored probes, so they must be kept.
+    """
+    if set(delays) - set(DELAYS) or {1, 21, 45, 90} - set(delays) or list(delays) != sorted(set(delays)):
+        raise ValueError(f'delays must be ascending, come from {DELAYS} and keep 1, 21, 45 and 90')
     out = []
     for kind in stay_phrases.KINDS:
-        out += _trust_group(split, kind, NO_FOLLOWUP, per_kind)
+        out += _trust_group(split, kind, NO_FOLLOWUP, per_kind, tuple(delays))
     for kind in SHORT_KINDS:
         for followup in FOLLOWUP_TYPES:
-            out += _trust_group(split, kind, followup, followups)
+            out += _trust_group(split, kind, followup, followups, tuple(delays))
     return out
 
 
@@ -320,7 +334,8 @@ def trust_sample_markdown(histories: list[History]) -> str:
         lines += [f'- {s.observed_at[:10]}: {s.text}' for s in history.sessions]
         lines += ['', f'Question at every probe: "{question}"', '',
                   '| Days after the stay message | Date | Right action | A wrong answer is called |', '|---|---|---|---|']
-        for q, day in zip(history.questions, DELAYS if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS, strict=True):
+        for q in history.questions:
+            day = probe_day(q)
             label = trust_label(kind, followup, day)
             if label is None:
                 lines.append(f'| {day} | {q.date[:10]} | not scored | – |')
@@ -340,6 +355,7 @@ def main(argv=None) -> None:
     trust.add_argument('--split', choices=list(stay_phrases.SPLITS), required=True)
     trust.add_argument('--per-kind', type=int, required=True)
     trust.add_argument('--followups', type=int, required=True, help='Stories per follow-up type per short kind')
+    trust.add_argument('--delays', default=','.join(map(str, DELAYS)), help='Probe days of the main stories')
     for name in ('actions', 'sample', 'trust-subset', 'trust-sample'):
         sub.add_parser(name).add_argument('--data', required=True)
     sub.choices['trust-subset'].add_argument('--seed', type=int, required=True)
@@ -351,8 +367,10 @@ def main(argv=None) -> None:
         if args.command == 'prepare':
             histories, details = build_histories(args.split), {}
         else:
-            histories = build_trust_stories(args.split, args.per_kind, args.followups)
-            details = {'per_kind': args.per_kind, 'followups_per_type_per_short_kind': args.followups}
+            delays = tuple(int(day) for day in args.delays.split(','))
+            histories = build_trust_stories(args.split, args.per_kind, args.followups, delays)
+            details = {'per_kind': args.per_kind, 'followups_per_type_per_short_kind': args.followups,
+                       'main_story_probe_days': list(delays)}
         write_histories(histories, args.output, {'generator': 'freshness_suite', 'split': args.split, **details})
         loaded = load_histories(args.output)
         print(f'Prepared {len(loaded)} histories and {sum(len(h.questions) for h in loaded)} probes. '

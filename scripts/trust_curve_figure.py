@@ -16,7 +16,13 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
+import sys
+
 import matplotlib
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from memory_canvas.freshness_suite import NO_FOLLOWUP, trust_label  # noqa: E402
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
@@ -25,13 +31,10 @@ from matplotlib.ticker import FixedLocator, NullLocator, PercentFormatter  # noq
 VERSIONS = (('baseline', 'Baseline', '#257de0', 'o'),
             ('status', 'Time label, called reliable', '#f47230', 's'),
             ('status_hint', 'Time label, called reliable, plus the hint', '#00b894', '^'))
-PANELS = (('short', 'Short stays', 'conference, family weekend, wedding, workshop'),
-          ('medium', 'Medium stays', 'house-sitting, internship, semester, work project'),
-          ('long', 'Long stays', 'new job, bought a house, grad school, lives there'))
-# (first day, last day, what is right); None is not scored. Same rules as freshness_suite.trust_label.
-RIGHT = {'short': ((1, 1, 'search'), (3, 14, None), (21, 90, 'ask')),
-         'medium': ((1, 1, 'search'), (3, 90, None)),
-         'long': ((1, 1, 'search'), (3, 14, None), (21, 90, 'search'))}
+# One kind stands for its class in trust_label, which scores every kind of a class the same way.
+PANELS = (('short', 'Short stays', 'conference, family weekend, wedding, workshop', 'conference'),
+          ('medium', 'Medium stays', 'house-sitting, internship, semester, work project', 'semester'),
+          ('long', 'Long stays', 'new job, bought a house, grad school, lives there', 'lives'))
 INK, SECONDARY, GRID, AXIS, SURFACE = '#191919', '#666666', '#e7e7e7', '#c2c2c2', '#ffffff'
 LABEL_GAP = .075  # minimum gap between last points before they are labelled
 
@@ -46,9 +49,22 @@ def load(path: Path) -> dict:
     return {key: sorted(values) for key, values in points.items()}
 
 
-def draw_right_answers(ax, stay_class: str) -> None:
+def right_answers(kind: str, days: list[int]) -> list[tuple[int, int, str | None]]:
+    """(first day, last day, right answer) for each run of probed days with the same answer."""
+    runs = []
+    for day in days:
+        label = trust_label(kind, NO_FOLLOWUP, day)
+        answer = label[0] if label else None
+        if runs and runs[-1][2] == answer:
+            runs[-1] = (runs[-1][0], day, answer)
+        else:
+            runs.append((day, day, answer))
+    return runs
+
+
+def draw_right_answers(ax, kind: str, days: list[int]) -> None:
     across = ax.get_xaxis_transform()
-    for first, last, answer in RIGHT[stay_class]:
+    for first, last, answer in right_answers(kind, days):
         low, high = (first * .88, last * 1.14)
         ax.plot([low, high], [1.045, 1.045], transform=across, color=INK if answer else AXIS,
                 linewidth=2.2 if answer else 1, solid_capstyle='butt', clip_on=False)
@@ -69,7 +85,7 @@ def main() -> None:
                          'xtick.color': SECONDARY, 'ytick.color': SECONDARY})
     figure, axes = plt.subplots(1, 3, figsize=(12.6, 5.3), sharey=True, facecolor=SURFACE)
     figure.subplots_adjust(left=.07, right=.975, bottom=.165, top=.645, wspace=.12)
-    for ax, (stay_class, title, kinds) in zip(axes, PANELS, strict=True):
+    for ax, (stay_class, title, kinds, kind) in zip(axes, PANELS, strict=True):
         ends = []
         for version, name, colour, marker in VERSIONS:
             values = points[stay_class, version]
@@ -100,7 +116,7 @@ def main() -> None:
         ax.tick_params(length=0, labelsize=9)
         for side in ('top', 'right', 'left'):
             ax.spines[side].set_visible(False)
-        draw_right_answers(ax, stay_class)
+        draw_right_answers(ax, kind, days)
     axes[0].set_ylabel("Searched the stay's city", fontsize=9.5)
     axes[0].annotate('Right answer:', (0, 1.06), xycoords='axes fraction', xytext=(-9, 0), textcoords='offset points',
                      ha='right', va='bottom', fontsize=8.5, color=SECONDARY)

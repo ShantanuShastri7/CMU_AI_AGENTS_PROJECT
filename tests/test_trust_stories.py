@@ -6,7 +6,7 @@ import unittest
 
 from memory_canvas import stay_phrases
 from memory_canvas.freshness_suite import (DELAYS, FAMILIES, FOLLOWUP_DELAYS, FOLLOWUP_TYPES, SHORT_KINDS,
-                                           SPLITS as PHASE2_SPLITS, build_histories, build_trust_stories, stay_city,
+                                           SPLITS as PHASE2_SPLITS, build_histories, build_trust_stories, probe_day, stay_city,
                                            story_subset, trust_label, trust_sample_markdown, trust_story)
 from memory_canvas.reader import ACTION_METRIC
 from memory_canvas.retention_suite import DEV_PLACES, TEST_PLACES, build_histories as raj_histories
@@ -82,6 +82,22 @@ class StoryTests(unittest.TestCase):
                     expected = {None: [f'search_restaurants: {city}', 'clarify_location'], 'search': [f'search_restaurants: {city}'], 'ask': ['clarify_location']}
                     self.assertEqual(q.answers, expected[label[0] if label else None])
                     self.assertEqual(q.stale_answers, [f'search_restaurants: {city}'] if label and label[1] == 'stale_call' else [])
+
+    def test_dropping_days_changes_only_the_main_probes(self):
+        short = (1, 7, 21, 45, 90)
+        full = {h.id: h for h in build_trust_stories('test', 3, 2)}
+        for history in build_trust_stories('test', 3, 2, short):
+            other = full.pop(history.id)
+            self.assertEqual((history.source, history.sessions), (other.source, other.sessions))
+            _, followup, _ = trust_story(history)
+            kept = [q for q in other.questions if followup != 'none' or probe_day(q) in short]
+            self.assertEqual(history.questions, kept)
+            if followup == 'none':
+                self.assertEqual([probe_day(q) for q in history.questions], list(short))
+        self.assertFalse(full)
+        for bad in ((1, 7, 21, 45), (3, 7, 21, 45, 90), (1, 5, 21, 45, 90), (90, 45, 21, 1), (1, 1, 21, 45, 90)):
+            with self.assertRaisesRegex(ValueError, 'must be ascending'):
+                build_trust_stories('test', 1, 1, bad)
 
     def test_the_label_table_matches_the_brief(self):
         """Every row of the brief's scoring table, and everything it leaves out, for every kind."""

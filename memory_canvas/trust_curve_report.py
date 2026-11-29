@@ -26,6 +26,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
+from datetime import date
 import json
 from pathlib import Path
 import random
@@ -33,7 +34,7 @@ from statistics import mean
 
 from .data import load_histories, select
 from .freshness_report import names_city, shown_records
-from .freshness_suite import DELAYS, FOLLOWUP_DELAYS, FOLLOWUP_TYPES, NO_FOLLOWUP, stay_city, trust_label, trust_story
+from .freshness_suite import FOLLOWUP_TYPES, NO_FOLLOWUP, probe_day, stay_city, trust_label, trust_story
 from .metrics import latest_results
 from .reader import ACTION_METRIC
 from .stats import holm, mcnemar_exact
@@ -53,7 +54,7 @@ SECONDARY = tuple((version, 'baseline', metric)
     ('status_plain', 'status', 'stale_call'), ('status_no_applicable', 'status', 'stale_call'),
     ('hint_only', 'status_hint', 'stale_call'), ('status_hint_notool', 'status_hint', 'stale_call'))
 REPLICATED = ('baseline', 'status', 'status_hint')
-BEYOND = f'beyond {DELAYS[-1]} days'
+BEYOND = 'beyond day {}'  # filled with the last day probed
 
 
 @dataclass(frozen=True)
@@ -72,10 +73,11 @@ def probes_of(histories: list[History]) -> list[Probe]:
     out = []
     for history in histories:
         kind, followup, _ = trust_story(history)
-        city, days = stay_city(history), DELAYS if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS
-        for question, day in zip(history.questions, days, strict=True):
-            if question.metric != ACTION_METRIC or question.category != f'd{day:02}':
-                raise ValueError(f'{question.id} is not a trust-curve probe')
+        city, start = stay_city(history), date.fromisoformat(history.sessions[0].observed_at[:10])
+        for question in history.questions:
+            day = probe_day(question)  # The days come from the data, so a shorter design needs no change here.
+            if question.metric != ACTION_METRIC or (date.fromisoformat(question.date[:10]) - start).days != day:
+                raise ValueError(f'{question.id} is not a trust-curve probe {day} days after its story starts')
             label = trust_label(kind, followup, day)
             out.append(Probe(question.id, history.id, kind, KINDS[kind]['class'], followup, day, city,
                              label[1] if label else None))
@@ -233,6 +235,12 @@ def breakdown(probes: list[Probe], choices: dict[str, str]) -> list[dict]:
 def curve(probes: list[Probe], choices: dict[str, dict[str, str]]) -> list[dict]:
     """Share of main-grid probes that searched the stay's city, by day, for each class and kind."""
     main = [p for p in probes if p.followup == NO_FOLLOWUP]
+    days_by_story = defaultdict(set)
+    for p in main:
+        days_by_story[p.story].add(p.day)
+    if len(set(map(frozenset, days_by_story.values()))) != 1:
+        raise ValueError('Main stories must all be probed on the same days')
+    all_days = sorted(next(iter(days_by_story.values())))
     groups = [('class', c, [p for p in main if p.stay_class == c]) for c in CLASSES]
     groups += [('kind', k, [p for p in main if p.kind == k]) for k in KINDS]
     out = []
@@ -242,8 +250,8 @@ def curve(probes: list[Probe], choices: dict[str, dict[str, str]]) -> list[dict]
             stories[p.story][p.day] = p.id
         ordered = [stories[s] for s in sorted(stories)]
         for version in choices:
-            rows = [[int(choices[version][days[d]] == 'search') for d in DELAYS] for days in ordered]
-            for i, (day, (low, high)) in enumerate(zip(DELAYS, bootstrap_columns(rows), strict=True)):
+            rows = [[int(choices[version][days[d]] == 'search') for d in all_days] for days in ordered]
+            for i, (day, (low, high)) in enumerate(zip(all_days, bootstrap_columns(rows), strict=True)):
                 searched = sum(row[i] for row in rows)
                 out.append({'group_type': group_type, 'group': name, 'version': version, 'day': day,
                             'searched': searched, 'n': len(rows), 'share': searched / len(rows), 'low': low, 'high': high})
@@ -253,16 +261,17 @@ def curve(probes: list[Probe], choices: dict[str, dict[str, str]]) -> list[dict]
 def implied_lifetimes(points: list[dict]) -> dict[str, dict[str, int | str]]:
     """Per kind and version, the first day on which fewer than half of the probes search the city."""
     out = {kind: {} for kind in KINDS}
+    never = BEYOND.format(max(point['day'] for point in points))
     for point in points:
         if point['group_type'] == 'kind' and point['share'] < .5:
             out[point['group']].setdefault(point['version'], point['day'])
-    return {kind: {v: found.get(v, BEYOND) for v in ACTION_VARIANTS} for kind, found in out.items()}
+    return {kind: {v: found.get(v, never) for v in ACTION_VARIANTS} for kind, found in out.items()}
 
 
 def followup_shares(probes: list[Probe], choices: dict[str, dict[str, str]]) -> list[dict]:
     out = []
     for followup in FOLLOWUP_TYPES:
-        for day in FOLLOWUP_DELAYS:
+        for day in sorted({p.day for p in probes if p.followup == followup}):
             group = [p for p in probes if (p.followup, p.day) == (followup, day)]
             for version in choices:
                 searched = [choices[version][p.id] == 'search' for p in group]
