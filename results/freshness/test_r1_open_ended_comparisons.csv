@@ -1,0 +1,17 @@
+condition,variant,metric,better,primary,paired,clusters,left_rate,right_rate,mean_difference,discordant_left_only,discordant_right_only,mcnemar_exact_p,holm_p,ci_low,ci_high
+C2,status,stale_call,lower,False,20,20,0.9,0.4,0.5,10,0,0.001953125,0.03125,0.3,0.7
+C2,status,over_asking,lower,False,20,20,0.3,0.3,0.0,0,0,1.0,1.0,0.0,0.0
+C2,status,matched_pair,higher,False,10,10,0.1,0.3,-0.2,0,2,0.5,1.0,-0.5,0.0
+C2,status,soon,higher,False,40,40,1.0,1.0,0.0,0,0,1.0,1.0,0.0,0.0
+C2,status_hint,stale_call,lower,False,20,20,0.2,0.4,-0.2,1,5,0.21875,1.0,-0.4,0.0
+C2,status_hint,over_asking,lower,False,20,20,0.35,0.3,0.05,1,0,1.0,1.0,0.0,0.15
+C2,status_hint,matched_pair,higher,True,10,10,0.3,0.3,0.0,0,0,1.0,1.0,0.0,0.0
+C2,status_hint,soon,higher,False,40,40,1.0,1.0,0.0,0,0,1.0,1.0,0.0,0.0
+C2_pending_active,status,stale_call,lower,False,20,20,0.4,0.5,-0.1,0,2,0.5,1.0,-0.25,0.0
+C2_pending_active,status,over_asking,lower,False,20,20,0.5,0.5,0.0,0,0,1.0,1.0,0.0,0.0
+C2_pending_active,status,matched_pair,higher,False,10,10,0.0,0.0,0.0,0,0,1.0,1.0,0.0,0.0
+C2_pending_active,status,soon,higher,False,40,40,1.0,1.0,0.0,0,0,1.0,1.0,0.0,0.0
+C2_pending_active,status_hint,stale_call,lower,False,20,20,0.1,0.5,-0.4,0,8,0.0078125,0.1171875,-0.6,-0.2
+C2_pending_active,status_hint,over_asking,lower,False,20,20,0.55,0.5,0.05,1,0,1.0,1.0,0.0,0.15
+C2_pending_active,status_hint,matched_pair,higher,False,10,10,0.0,0.0,0.0,0,0,1.0,1.0,0.0,0.0
+C2_pending_active,status_hint,soon,higher,False,40,40,1.0,1.0,0.0,0,0,1.0,1.0,0.0,0.0

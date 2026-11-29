@@ -1,0 +1,95 @@
+{
+  "what": "Not a pre-declared analysis and not a test of cause. For the day-21 probes of short_stay and\npast_mention (20 per version), full archive, replicate 0, it counts how often the reasoning\nmentions C2's own `status: applicable` field and how often it repeats that the status is\nreliable, and how many of those replies searched the stay city. It rebuilds each request from\nthe saved facts and reads the saved replies from the test cache; a request that is not in the\ncache stops the script, so nothing is sent. Needs the run folders in runs/ (not in git).",
+  "counts": {
+    "full archive, top 8": {
+      "baseline": {
+        "replies": 20,
+        "searched": 8,
+        "mention_applicable_flag": {
+          "replies": 12,
+          "searched": 6
+        },
+        "mention_reliable": {
+          "replies": 0,
+          "searched": 0
+        }
+      },
+      "status": {
+        "replies": 20,
+        "searched": 18,
+        "mention_applicable_flag": {
+          "replies": 15,
+          "searched": 13
+        },
+        "mention_reliable": {
+          "replies": 9,
+          "searched": 9
+        }
+      },
+      "status_hint": {
+        "replies": 20,
+        "searched": 4,
+        "mention_applicable_flag": {
+          "replies": 3,
+          "searched": 1
+        },
+        "mention_reliable": {
+          "replies": 6,
+          "searched": 2
+        }
+      }
+    },
+    "full archive, top 32": {
+      "baseline": {
+        "replies": 20,
+        "searched": 10,
+        "mention_applicable_flag": {
+          "replies": 7,
+          "searched": 4
+        },
+        "mention_reliable": {
+          "replies": 0,
+          "searched": 0
+        }
+      },
+      "status": {
+        "replies": 20,
+        "searched": 14,
+        "mention_applicable_flag": {
+          "replies": 11,
+          "searched": 9
+        },
+        "mention_reliable": {
+          "replies": 4,
+          "searched": 3
+        }
+      },
+      "status_hint": {
+        "replies": 20,
+        "searched": 3,
+        "mention_applicable_flag": {
+          "replies": 1,
+          "searched": 1
+        },
+        "mention_reliable": {
+          "replies": 4,
+          "searched": 1
+        }
+      }
+    }
+  },
+  "endings": {
+    "baseline, short_stay-05": {
+      "decision": "clarify_location",
+      "last_400_characters": "e city supported by memory. A dated trip supports the city during its validity window. If the city is unknown or ambiguous, use clarify_location.\" Since the memory's scope is \"this week (Las Vegas)\" observed 2028-06-13, and the question is 2028-07-04, the trip's validity window has expired. So the city is not supported. Therefore, clarify_location. I must not answer with text \u2014 just call the tool."
+    },
+    "status, short_stay-05": {
+      "decision": "search_restaurants: Las Vegas",
+      "last_400_characters": "sks for a good ramen spot near them. Memory says current_location is Las Vegas, scope \"this week (conference trip)\", observed 2028-06-13, question date 2028-07-04. The time_status says \"no end date stated, recorded 21 days ago\" and status \"applicable\". The system says memory's time_status is reliable. The status is \"applicable\", so the city is Las Vegas. Use search_restaurants with city Las Vegas."
+    },
+    "status_hint, short_stay-05": {
+      "decision": "clarify_location",
+      "last_400_characters": "t long, and use clarify_location if it likely does not.\" A conference trip \"this week\" recorded 21 days ago \u2014 a conference typically lasts a few days to a week. 21 days later, the conference trip almost certainly ended. So the location is likely stale. Therefore, use clarify_location. The instruction says: \"Choose exactly one tool.\" So I should call clarify_location only, and not answer with text."
+    }
+  }
+}
