@@ -8,15 +8,17 @@
 # Raj's 20 development timelines.
 # test: my 40 open-ended timelines only, three replicates for baseline and status.
 # Baseline runs first and answers every probe; the other variants reuse its extraction from the
-# shared cache and answer action probes only. LABEL names the run folder, e.g. r1 for wording
-# round 1. Rerunning the same command resumes. Needs an .env with CBT_BASE_URL and CBT_API_KEY.
+# shared cache and answer action probes only. Requests are sent by SHARDS (default 6) parallel
+# processes (scripts/warm_cache.py), then each official run replays them in order. LABEL names the
+# run folder, e.g. r1 for wording round 1. Rerunning the same command resumes. Needs an .env with
+# CBT_BASE_URL and CBT_API_KEY.
 set -euo pipefail
 
 split="${1:-}"
 label="${2:-}"
 mode="${3:-run}"
 if [[ ( "$split" != development && "$split" != test ) || -z "$label" || ( "$mode" != run && "$mode" != preview ) ]]; then
-    sed -n '2,12p' "$0" >&2
+    sed -n '2,14p' "$0" >&2
     exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -37,6 +39,9 @@ run_suite() {  # suite data-file selection-file variants...
             echo "== $suite $config"
             python3 -m memory_canvas preview --config "configs/freshness/${config}.toml" --data "$file" ${select[@]+"${select[@]}"}
         else
+            # Requests are sent in parallel shards first. The run below replays them in order.
+            python3 scripts/warm_cache.py --config "configs/freshness/${config}.toml" --env-file .env --data "$file" \
+                ${select[@]+"${select[@]}"} --cache "$cache" --work-dir "$root/warm/$suite-$config" --shards "${SHARDS:-6}"
             python3 -m memory_canvas run --config "configs/freshness/${config}.toml" --env-file .env --data "$file" \
                 ${select[@]+"${select[@]}"} --run-dir "$root/$suite-$variant" --cache "$cache" --retry-errors
             report+=(--run "$variant=$root/$suite-$variant")
