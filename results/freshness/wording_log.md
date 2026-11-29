@@ -48,3 +48,31 @@ Both sentences are added after Raj's unchanged `ACTION_PROMPT`.
 - `status_hint`: the `status` sentence, then "If a record has no stated end date, consider
   whether that kind of situation usually still holds after that long, and use
   clarify_location if it likely does not."
+
+### Result of round 1 (official run)
+
+Reports: `development_r1_open_ended_*`, `development_r1_top32_*` and `development_r1_retention_*`.
+
+- **Did the stay reach the reader?** At the `later` probe it was shown on 10 of 12 timelines
+  in full-archive C2. That is below 11, so the top-32 condition was added. With the top 32 it was
+  shown on all 12. In the 2,400-byte store it was shown on 6 of 12, because stays with no end date
+  are evicted.
+- **Did the variants change choices?** My rule compares them with how much baseline changes
+  between its own three replicates. The largest difference was 2 of 48 choices.
+
+  | Variant | Full-archive C2 | 2,400 bytes | Total of 48 | Directions |
+  |---|---|---|---|---|
+  | `status` | 4 | 0 | 4 | 4 ask to search |
+  | `status_hint` | 2 | 3 | 5 | 5 search to ask |
+
+- **Decision.** Both variants changed more choices than the noise, so neither is reworded. The round 1
+  wording is final, and rounds 2 and 3 were not used.
+- **Recorded, but not a reason to reword.** Every `status` change was from asking to
+  searching. Its stale calls rose from 2 to 6 of 6 in full-archive C2, and from 2 to 5 of 6
+  with the top 32. `status_hint` had none in any condition. Rewording to improve a score is
+  not allowed by the rules above.
+- **Host check on Raj's 20 development timelines.** Baseline against his archived Fireworks
+  report: full timelines 9/20 and 9/20 (full archive), 15/20 and 14/20 (2,400 bytes). Stale
+  calls were 7/24 and 6/24, then 1/24 and 4/24. On these dated trips, each variant changed at
+  most 2 of 60 choices per condition. `status` had one reply that never finished (it counts as
+  wrong).

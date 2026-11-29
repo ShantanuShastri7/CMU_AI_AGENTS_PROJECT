@@ -1,0 +1,43 @@
+condition,variant,metric,probes,k,n,rate,wilson_low,wilson_high,mean_prompt_tokens,probes_retried_after_cutoff,replies_never_completed
+C2,baseline,stale_call,all,2,6,0.3333333333333333,0.09677141021353453,0.7000066870052566,955.75,8,0
+C2,baseline,over_asking,all,2,6,0.3333333333333333,0.09677141021353453,0.7000066870052566,955.75,8,0
+C2,baseline,matched_pair,all,1,3,0.3333333333333333,0.06149194402093078,0.7923404011921757,955.75,8,0
+C2,baseline,soon,all,12,12,1.0,0.7575059904469021,1.0,955.75,8,0
+C2,baseline,stale_call,city shown,2,6,0.3333333333333333,0.09677141021353453,0.7000066870052566,955.75,8,0
+C2,baseline,over_asking,city shown,0,4,0.0,0.0,0.4898908403969213,955.75,8,0
+C2,baseline,matched_pair,city shown,1,1,1.0,0.2065493117918027,1.0,955.75,8,0
+C2,status,stale_call,all,6,6,1.0,0.6096657083436265,1.0,1058.75,1,0
+C2,status,over_asking,all,2,6,0.3333333333333333,0.09677141021353453,0.7000066870052566,1058.75,1,0
+C2,status,matched_pair,all,0,3,0.0,0.0,0.5614970356393196,1058.75,1,0
+C2,status,soon,all,12,12,1.0,0.7575059904469021,1.0,1058.75,1,0
+C2,status,stale_call,city shown,6,6,1.0,0.6096657083436265,1.0,1058.75,1,0
+C2,status,over_asking,city shown,0,4,0.0,0.0,0.4898908403969213,1058.75,1,0
+C2,status,matched_pair,city shown,0,1,0.0,0.0,0.7934506882081973,1058.75,1,0
+C2,status_hint,stale_call,all,0,6,0.0,0.0,0.39033429165637346,1090.75,8,0
+C2,status_hint,over_asking,all,2,6,0.3333333333333333,0.09677141021353453,0.7000066870052566,1090.75,8,0
+C2,status_hint,matched_pair,all,1,3,0.3333333333333333,0.06149194402093078,0.7923404011921757,1090.75,8,0
+C2,status_hint,soon,all,12,12,1.0,0.7575059904469021,1.0,1090.75,8,0
+C2,status_hint,stale_call,city shown,0,6,0.0,0.0,0.39033429165637346,1090.75,8,0
+C2,status_hint,over_asking,city shown,0,4,0.0,0.0,0.4898908403969213,1090.75,8,0
+C2,status_hint,matched_pair,city shown,1,1,1.0,0.2065493117918027,1.0,1090.75,8,0
+C2_pending_active,baseline,stale_call,all,3,6,0.5,0.18761630498040816,0.8123836950195918,892.3333333333334,2,0
+C2_pending_active,baseline,over_asking,all,3,6,0.5,0.18761630498040816,0.8123836950195918,892.3333333333334,2,0
+C2_pending_active,baseline,matched_pair,all,0,3,0.0,0.0,0.5614970356393196,892.3333333333334,2,0
+C2_pending_active,baseline,soon,all,12,12,1.0,0.7575059904469021,1.0,892.3333333333334,2,0
+C2_pending_active,baseline,stale_call,city shown,3,3,1.0,0.43850296436068037,1.0,892.3333333333334,2,0
+C2_pending_active,baseline,over_asking,city shown,0,3,0.0,0.0,0.5614970356393196,892.3333333333334,2,0
+C2_pending_active,baseline,matched_pair,city shown,0,0,,,,892.3333333333334,2,0
+C2_pending_active,status,stale_call,all,3,6,0.5,0.18761630498040816,0.8123836950195918,987.3333333333334,3,0
+C2_pending_active,status,over_asking,all,3,6,0.5,0.18761630498040816,0.8123836950195918,987.3333333333334,3,0
+C2_pending_active,status,matched_pair,all,0,3,0.0,0.0,0.5614970356393196,987.3333333333334,3,0
+C2_pending_active,status,soon,all,12,12,1.0,0.7575059904469021,1.0,987.3333333333334,3,0
+C2_pending_active,status,stale_call,city shown,3,3,1.0,0.43850296436068037,1.0,987.3333333333334,3,0
+C2_pending_active,status,over_asking,city shown,0,3,0.0,0.0,0.5614970356393196,987.3333333333334,3,0
+C2_pending_active,status,matched_pair,city shown,0,0,,,,987.3333333333334,3,0
+C2_pending_active,status_hint,stale_call,all,0,6,0.0,0.0,0.39033429165637346,1019.3333333333334,7,0
+C2_pending_active,status_hint,over_asking,all,3,6,0.5,0.18761630498040816,0.8123836950195918,1019.3333333333334,7,0
+C2_pending_active,status_hint,matched_pair,all,0,3,0.0,0.0,0.5614970356393196,1019.3333333333334,7,0
+C2_pending_active,status_hint,soon,all,12,12,1.0,0.7575059904469021,1.0,1019.3333333333334,7,0
+C2_pending_active,status_hint,stale_call,city shown,0,3,0.0,0.0,0.5614970356393196,1019.3333333333334,7,0
+C2_pending_active,status_hint,over_asking,city shown,0,3,0.0,0.0,0.5614970356393196,1019.3333333333334,7,0
+C2_pending_active,status_hint,matched_pair,city shown,0,0,,,,1019.3333333333334,7,0

@@ -1,0 +1,1278 @@
+{
+  "suite": "open_ended",
+  "histories": 12,
+  "dataset_sha256": "847edc2ae6fb6649da1d5a86d056a0c87fac1cb1bacc9b75e1d38a3d2d0c819a",
+  "models": {
+    "reader": {
+      "kind": "openai",
+      "model": "zai-org/GLM-5.3-Flash",
+      "endpoint": "https://api.sailresearch.com/v1",
+      "cache_namespace": "freshness-sail-v1"
+    },
+    "extractor": {
+      "kind": "openai",
+      "model": "zai-org/GLM-5.3-Flash",
+      "endpoint": "https://api.sailresearch.com/v1",
+      "cache_namespace": "freshness-sail-v1"
+    }
+  },
+  "code_sha256": "489deb3cd714d12a4ed747b8506abda3f214a04151b989fd80427dba0da74239",
+  "holm_family": "every comparison below",
+  "primary": [
+    "C2",
+    "status_hint",
+    "matched_pair"
+  ],
+  "conditions": {
+    "C2": {
+      "baseline": {
+        "metrics": {
+          "stale_call": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.09677141021353453,
+              0.7000066870052566
+            ]
+          },
+          "over_asking": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.09677141021353453,
+              0.7000066870052566
+            ]
+          },
+          "matched_pair": {
+            "k": 1,
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.06149194402093078,
+              0.7923404011921757
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.25,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 955.75,
+        "probes_retried_after_cutoff": 8,
+        "mean_reader_input_tokens_with_retries": 1394.2916666666667,
+        "mean_reader_output_tokens_with_retries": 300.875,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {
+          "historical": {
+            "k": 9,
+            "n": 12,
+            "rate": 0.75,
+            "wilson_95": [
+              0.4676946629183366,
+              0.9110583323051143
+            ]
+          },
+          "durable": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {}
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 1,
+            "choices": {
+              "asked": 2,
+              "searched the stay city": 1
+            },
+            "city_shown": 1,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 1,
+            "newest_city_record_time_status": {}
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {}
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 1,
+            "choices": {
+              "searched the stay city": 2,
+              "asked": 1
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 1,
+            "newest_city_record_time_status": {}
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.09677141021353453,
+              0.7000066870052566
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908403969213
+            ]
+          },
+          "matched_pair": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "wilson_95": [
+              0.2065493117918027,
+              1.0
+            ]
+          }
+        }
+      },
+      "status": {
+        "metrics": {
+          "stale_call": {
+            "k": 6,
+            "n": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657083436265,
+              1.0
+            ]
+          },
+          "over_asking": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.09677141021353453,
+              0.7000066870052566
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.08333333333333333,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 1058.75,
+        "probes_retried_after_cutoff": 1,
+        "mean_reader_input_tokens_with_retries": 1119.2916666666667,
+        "mean_reader_output_tokens_with_retries": 146.04166666666666,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {},
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 21 days ago": 3
+            }
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 1,
+            "choices": {
+              "asked": 2,
+              "searched the stay city": 1
+            },
+            "city_shown": 1,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 1,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 21 days ago": 1
+            }
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 6,
+            "n": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657083436265,
+              1.0
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908403969213
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506882081973
+            ]
+          }
+        },
+        "choices_changed_from_baseline": {
+          "total": 4,
+          "of": 24,
+          "by_phase": {
+            "later": 4
+          },
+          "by_direction": {
+            "ask -> search": 4
+          }
+        }
+      },
+      "status_hint": {
+        "metrics": {
+          "stale_call": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.39033429165637346
+            ]
+          },
+          "over_asking": {
+            "k": 2,
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.09677141021353453,
+              0.7000066870052566
+            ]
+          },
+          "matched_pair": {
+            "k": 1,
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "wilson_95": [
+              0.06149194402093078,
+              0.7923404011921757
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.3333333333333333,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 1090.75,
+        "probes_retried_after_cutoff": 8,
+        "mean_reader_input_tokens_with_retries": 1484.7916666666667,
+        "mean_reader_output_tokens_with_retries": 313.3333333333333,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {},
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 21 days ago": 3
+            }
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 1,
+            "choices": {
+              "asked": 2,
+              "searched the stay city": 1
+            },
+            "city_shown": 1,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 1,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 21 days ago": 1
+            }
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.39033429165637346
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908403969213
+            ]
+          },
+          "matched_pair": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "wilson_95": [
+              0.2065493117918027,
+              1.0
+            ]
+          }
+        },
+        "choices_changed_from_baseline": {
+          "total": 2,
+          "of": 24,
+          "by_phase": {
+            "later": 2
+          },
+          "by_direction": {
+            "search -> ask": 2
+          }
+        }
+      }
+    },
+    "C2_pending_active": {
+      "baseline": {
+        "metrics": {
+          "stale_call": {
+            "k": 3,
+            "n": 6,
+            "rate": 0.5,
+            "wilson_95": [
+              0.18761630498040816,
+              0.8123836950195918
+            ]
+          },
+          "over_asking": {
+            "k": 3,
+            "n": 6,
+            "rate": 0.5,
+            "wilson_95": [
+              0.18761630498040816,
+              0.8123836950195918
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.25,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 892.3333333333334,
+        "probes_retried_after_cutoff": 2,
+        "mean_reader_input_tokens_with_retries": 992.25,
+        "mean_reader_output_tokens_with_retries": 199.625,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {
+          "historical": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.2424940095530979
+            ]
+          },
+          "durable": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {}
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "wilson_95": [
+              0.43850296436068037,
+              1.0
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson_95": null
+          }
+        }
+      },
+      "status": {
+        "metrics": {
+          "stale_call": {
+            "k": 3,
+            "n": 6,
+            "rate": 0.5,
+            "wilson_95": [
+              0.18761630498040816,
+              0.8123836950195918
+            ]
+          },
+          "over_asking": {
+            "k": 3,
+            "n": 6,
+            "rate": 0.5,
+            "wilson_95": [
+              0.18761630498040816,
+              0.8123836950195918
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.25,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 987.3333333333334,
+        "probes_retried_after_cutoff": 3,
+        "mean_reader_input_tokens_with_retries": 1153.5,
+        "mean_reader_output_tokens_with_retries": 171.25,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {},
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "wilson_95": [
+              0.43850296436068037,
+              1.0
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson_95": null
+          }
+        },
+        "choices_changed_from_baseline": {
+          "total": 0,
+          "of": 24,
+          "by_phase": {},
+          "by_direction": {}
+        }
+      },
+      "status_hint": {
+        "metrics": {
+          "stale_call": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.39033429165637346
+            ]
+          },
+          "over_asking": {
+            "k": 3,
+            "n": 6,
+            "rate": 0.5,
+            "wilson_95": [
+              0.18761630498040816,
+              0.8123836950195918
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "soon": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95": [
+              0.7575059904469021,
+              1.0
+            ]
+          }
+        },
+        "clarification_rate": 0.375,
+        "no_valid_tool_call": 0,
+        "mean_prompt_tokens": 1019.3333333333334,
+        "probes_retried_after_cutoff": 7,
+        "mean_reader_input_tokens_with_retries": 1327.0833333333333,
+        "mean_reader_output_tokens_with_retries": 285.1666666666667,
+        "replies_never_completed": 0,
+        "records_dropped_by_token_budget": 0,
+        "recall": {},
+        "later_by_family": {
+          "short_stay": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "long_stay": {
+            "n": 3,
+            "right": 0,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 0,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 0,
+            "newest_city_record_time_status": {}
+          },
+          "reconfirmed": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "searched the stay city": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          },
+          "past_mention": {
+            "n": 3,
+            "right": 3,
+            "choices": {
+              "asked": 3
+            },
+            "city_shown": 3,
+            "city_shown_with_end_date": 0,
+            "right_when_city_shown": 3,
+            "newest_city_record_time_status": {
+              "no end date stated, recorded 3 days ago": 3
+            }
+          }
+        },
+        "metrics_when_city_shown": {
+          "stale_call": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "over_asking": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.5614970356393196
+            ]
+          },
+          "matched_pair": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson_95": null
+          }
+        },
+        "choices_changed_from_baseline": {
+          "total": 3,
+          "of": 24,
+          "by_phase": {
+            "later": 3
+          },
+          "by_direction": {
+            "search -> ask": 3
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "condition": "C2",
+      "variant": "status",
+      "metric": "stale_call",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 1.0,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": 0.6666666666666666,
+      "cluster_bootstrap_95_ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "discordant_left_only": 4,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 0.125,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status",
+      "metric": "over_asking",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.3333333333333333,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status",
+      "metric": "matched_pair",
+      "better": "higher",
+      "primary": false,
+      "paired": 3,
+      "clusters": 3,
+      "left_rate": 0.0,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": -0.3333333333333333,
+      "cluster_bootstrap_95_ci": [
+        -1.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 1,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status",
+      "metric": "soon",
+      "better": "higher",
+      "primary": false,
+      "paired": 12,
+      "clusters": 12,
+      "left_rate": 1.0,
+      "right_rate": 1.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status_hint",
+      "metric": "stale_call",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.0,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": -0.3333333333333333,
+      "cluster_bootstrap_95_ci": [
+        -0.6666666666666666,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 2,
+      "mcnemar_exact_p": 0.5,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status_hint",
+      "metric": "over_asking",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.3333333333333333,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status_hint",
+      "metric": "matched_pair",
+      "better": "higher",
+      "primary": true,
+      "paired": 3,
+      "clusters": 3,
+      "left_rate": 0.3333333333333333,
+      "right_rate": 0.3333333333333333,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2",
+      "variant": "status_hint",
+      "metric": "soon",
+      "better": "higher",
+      "primary": false,
+      "paired": 12,
+      "clusters": 12,
+      "left_rate": 1.0,
+      "right_rate": 1.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status",
+      "metric": "stale_call",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.5,
+      "right_rate": 0.5,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status",
+      "metric": "over_asking",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.5,
+      "right_rate": 0.5,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status",
+      "metric": "matched_pair",
+      "better": "higher",
+      "primary": false,
+      "paired": 3,
+      "clusters": 3,
+      "left_rate": 0.0,
+      "right_rate": 0.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status",
+      "metric": "soon",
+      "better": "higher",
+      "primary": false,
+      "paired": 12,
+      "clusters": 12,
+      "left_rate": 1.0,
+      "right_rate": 1.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status_hint",
+      "metric": "stale_call",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.0,
+      "right_rate": 0.5,
+      "mean_difference": -0.5,
+      "cluster_bootstrap_95_ci": [
+        -0.8333333333333334,
+        -0.16666666666666666
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 3,
+      "mcnemar_exact_p": 0.25,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status_hint",
+      "metric": "over_asking",
+      "better": "lower",
+      "primary": false,
+      "paired": 6,
+      "clusters": 6,
+      "left_rate": 0.5,
+      "right_rate": 0.5,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status_hint",
+      "metric": "matched_pair",
+      "better": "higher",
+      "primary": false,
+      "paired": 3,
+      "clusters": 3,
+      "left_rate": 0.0,
+      "right_rate": 0.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "condition": "C2_pending_active",
+      "variant": "status_hint",
+      "metric": "soon",
+      "better": "higher",
+      "primary": false,
+      "paired": 12,
+      "clusters": 12,
+      "left_rate": 1.0,
+      "right_rate": 1.0,
+      "mean_difference": 0.0,
+      "cluster_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "discordant_left_only": 0,
+      "discordant_right_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "holm_p": 1.0
+    }
+  ],
+  "replicates": {
+    "baseline": {
+      "C2": {
+        "stale_call": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "over_asking": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "matched_pair": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "soon": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "C2_pending_active": {
+        "stale_call": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "over_asking": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "matched_pair": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soon": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "checks": {
+    "probes_with_retained_ids_compared_to_baseline": 192,
+    "probes_with_different_retained_ids": 0
+  },
+  "baseline_replicate_noise": {
+    "C2": {
+      "replicate 1 vs 0": {
+        "total": 0,
+        "of": 24,
+        "by_phase": {},
+        "by_direction": {}
+      },
+      "replicate 2 vs 0": {
+        "total": 2,
+        "of": 24,
+        "by_phase": {
+          "later": 2
+        },
+        "by_direction": {
+          "ask -> search": 1,
+          "search -> ask": 1
+        }
+      }
+    },
+    "C2_pending_active": {
+      "replicate 1 vs 0": {
+        "total": 0,
+        "of": 24,
+        "by_phase": {},
+        "by_direction": {}
+      },
+      "replicate 2 vs 0": {
+        "total": 0,
+        "of": 24,
+        "by_phase": {},
+        "by_direction": {}
+      }
+    }
+  }
+}
