@@ -1,0 +1,5 @@
+# status with three replicates, for the random quarter of the test stories. Replicate 0 comes from the cache.
+extends = "status.toml"
+
+[experiment]
+replicates = 3

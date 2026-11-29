@@ -51,6 +51,23 @@ class WarmCacheTests(unittest.TestCase):
         self.addCleanup(db.close)
         self.assertEqual(dict(db.execute('SELECT * FROM cache')), {'a': '1', 'b': '3'})
 
+    def test_a_shard_reads_the_shared_cache_and_writes_only_its_own(self):
+        shared = warm_cache.Cache(self.root / 'shared cache.sqlite')  # the space must survive the URI
+        shared.put('a', 1)
+        shared.db.close()
+        before = (self.root / 'shared cache.sqlite').read_bytes()
+        layered = warm_cache.LayeredCache(self.root / 'own.sqlite', self.root / 'shared cache.sqlite')
+        self.addCleanup(layered.db.close)
+        self.addCleanup(layered.shared.close)
+        self.assertEqual((layered.get('a'), layered.get('b')), (1, None))
+        layered.put('b', 2)
+        layered.put('a', 3)
+        self.assertEqual((layered.get('a'), layered.get('b')), (3, 2))  # its own entries come first
+        self.assertEqual((self.root / 'shared cache.sqlite').read_bytes(), before)
+        alone = warm_cache.LayeredCache(self.root / 'alone.sqlite', self.root / 'missing.sqlite')
+        self.addCleanup(alone.db.close)
+        self.assertIsNone(alone.get('a'))
+
     def test_a_warmed_cache_replays_to_the_same_results_with_no_new_requests(self):
         config = ROOT / 'configs/demo.toml'
         with redirect_stdout(io.StringIO()):
@@ -58,11 +75,13 @@ class WarmCacheTests(unittest.TestCase):
             # As a script, the way it is used: worker processes must be able to import it.
             output = subprocess.run([sys.executable, str(ROOT / 'scripts/warm_cache.py'), '--config', str(config),
                                      '--data', str(DEMO), '--cache', str(self.root / 'cache.sqlite'),
-                                     '--work-dir', str(self.root / 'warm'), '--shards', '2'],
+                                     '--work-dir', str(self.root / 'warm'), '--shards', '3', '--workers', '2'],
                                     capture_output=True, text=True, check=True).stdout
             replay = run(load_config(config), DEMO, self.root / 'replay', self.root / 'cache.sqlite')
         report = json.loads(output.strip().split('\n')[-1])
-        self.assertEqual((report['shards'], report['failed_rows']), (2, 0))
+        self.assertEqual((report['shards'], report['workers'], report['failed_rows']), (3, 2, 0))
+        self.assertEqual(json.loads((self.root / 'warm/warm_summary.json').read_text()), report)
+        self.assertGreater(report['attempts_per_second'], 0)
         self.assertTrue(direct['all_planned_successful'] and replay['all_planned_successful'])
         invocation = json.loads((self.root / 'replay/invocations.jsonl').read_text().strip())
         self.assertEqual(invocation['physical_api_attempts'], 0)

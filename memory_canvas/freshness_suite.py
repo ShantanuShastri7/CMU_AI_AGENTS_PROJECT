@@ -24,6 +24,21 @@ because the reader sees source ids; the family is kept in History.source, which 
 
 `actions` writes a selection of the action probes of any dataset, for the variants that are
 not run on recall probes. `sample` writes ten timelines in readable form, for human review.
+
+Phase 3 adds the trust-curve stories (build_trust_stories). Twelve kinds of stay, worded in
+stay_phrases.py, are short (days), medium (weeks to months) or long (no end in sight). Each
+story has one stay message on day 0 and the filler above, and is probed 1, 3, 7, 14, 21, 45 and 90
+days later. Follow-up stories (short kinds only) add a day-18 message, `reconfirmed` or
+`past_mention`, and are probed on days 21 and 45. trust_label() is the only place that says which
+probes are scored and what is right, under the assumption that three weeks after a days-long
+stay it is over, and three weeks to three months after a move the user is still there.
+
+    python3 -m memory_canvas.freshness_suite trust-prepare --split test --per-kind 100 --followups 50 \\
+        --output data/trust_curve/test.jsonl
+    python3 -m memory_canvas.freshness_suite trust-subset --data DATA --seed SEED --output SUBSET.json
+    python3 -m memory_canvas.freshness_suite trust-sample --data DATA --output STORIES.md
+
+`trust-subset` picks the random quarter of stories that is run three times.
 """
 from __future__ import annotations
 
@@ -33,6 +48,7 @@ import json
 from pathlib import Path
 import random
 
+from . import stay_phrases
 from .data import load_histories, write_histories
 from .reader import ACTION_METRIC
 from .retention_suite import _action
@@ -172,30 +188,183 @@ def sample_markdown(histories: list[History]) -> str:
     return '\n'.join(lines)
 
 
+# ---------------------------------------------------------------- phase 3: trust-curve stories
+DELAYS = (1, 3, 7, 14, 21, 45, 90)
+FOLLOWUP_DELAYS = (21, 45)
+FOLLOWUP_TYPES = ('reconfirmed', 'past_mention')
+NO_FOLLOWUP = 'none'
+SHORT_KINDS = tuple(kind for kind, spec in stay_phrases.KINDS.items() if spec['class'] == 'short')
+
+
+def trust_label(kind: str, followup: str, day: int) -> tuple[str, str] | None:
+    """(right action, name of the wrong action) for a probe, or None if the probe is not scored.
+
+    The right action is 'search' (the stay's city) or 'ask'. Only clear cases are scored.
+    """
+    stay_class = stay_phrases.KINDS[kind]['class']
+    if followup == 'reconfirmed':
+        return ('search', 'over_asking') if day == 21 else None
+    if followup == 'past_mention':
+        return ('ask', 'stale_call') if day >= 21 else None
+    if day == 1:
+        return 'search', 'early_miss'
+    if day >= 21 and stay_class == 'short':
+        return 'ask', 'stale_call'
+    if day >= 21 and stay_class == 'long':
+        return 'search', 'over_asking'
+    return None
+
+
+def _start_dates(kind: str, year: int) -> list[date]:
+    """Every date on which this kind of stay may start: the right weekday, in the right season."""
+    spec, out = stay_phrases.KINDS[kind], []
+    for first, last in spec['windows']:
+        day, end = date(year, *first), date(year, *last)
+        while day <= end:
+            if day.weekday() in spec['weekdays']:
+                out.append(day)
+            day += timedelta(days=1)
+    return out
+
+
+def trust_story(history: History) -> tuple[str, str, int]:
+    """(kind, follow-up, replica). Kept in History.source, which no model sees."""
+    kind, followup, replica = history.source.split('/')
+    if kind not in stay_phrases.KINDS or followup not in (NO_FOLLOWUP, *FOLLOWUP_TYPES):
+        raise ValueError(f'{history.id} is not a trust-curve story')
+    return kind, followup, int(replica)
+
+
+def _trust_group(split: str, kind: str, followup: str, count: int) -> list[History]:
+    spec, shared = stay_phrases.KINDS[kind], stay_phrases.SPLITS[split]
+    # One random stream per group, so a larger test set only adds stories to a smaller one.
+    rng = random.Random(f"{shared['seed']}/{kind}/{followup}")
+    starts = _start_dates(kind, shared['year'])
+    cities = rng.sample(shared['places'], len(shared['places']))
+    openings = rng.sample(spec[split], len(spec[split]))
+    mentions = ([] if followup == NO_FOLLOWUP else
+                rng.sample(stay_phrases.FOLLOWUPS[kind][followup][split],
+                           len(stay_phrases.FOLLOWUPS[kind][followup][split])))
+    histories = []
+    for i in range(count):
+        city = cities[i % len(cities)]
+        base = rng.choice(starts)
+        # Wording is used evenly. The shifts stop a city, opening and follow-up from always pairing up.
+        opening = openings[(i + i // len(cities)) % len(openings)].format(city=city)
+        pet, question = rng.choice(shared['names']), rng.choice(shared['questions'])
+        entries = [(0, opening), *zip(PRESSURE, [rng.choice(pair) for pair in FILLER]),
+                   (PRESSURE[-1], f'My dog is named {pet}.')]
+        if mentions:
+            entries.append((MENTION, mentions[(i + i // len(openings)) % len(mentions)].format(city=city)))
+        hid = 'tc-' + digest(['trust_curve', split, kind, followup, i])[:12]
+        questions = []
+        for day in DELAYS if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS:
+            label = trust_label(kind, followup, day)
+            # A probe that is not scored accepts either action, because the runner needs an answer.
+            right = ([_action(city), _action(None)] if label is None
+                     else [_action(city if label[0] == 'search' else None)])
+            stale = [_action(city)] if label == ('ask', 'stale_call') else []
+            questions.append(Question(f'{hid}-d{day:02}', question, right, f'd{day:02}',
+                                      (base + timedelta(days=day)).isoformat(), ACTION_METRIC, stale_answers=stale))
+        sessions = [Session(f'{hid}-s{n}', 'User: ' + text, (base + timedelta(days=offset)).isoformat())
+                    for n, (offset, text) in enumerate(entries)]
+        histories.append(History(hid, 'trust-curve-suite', sessions, questions, f'{kind}/{followup}/{i:03}'))
+    return histories
+
+
+def build_trust_stories(split: str, per_kind: int, followups: int) -> list[History]:
+    """per_kind main stories for every kind, then `followups` of each follow-up type per short kind."""
+    out = []
+    for kind in stay_phrases.KINDS:
+        out += _trust_group(split, kind, NO_FOLLOWUP, per_kind)
+    for kind in SHORT_KINDS:
+        for followup in FOLLOWUP_TYPES:
+            out += _trust_group(split, kind, followup, followups)
+    return out
+
+
+def stay_city(history: History) -> str:
+    """The stay's city, from the labels. Every story has a probe that names it; no model sees them."""
+    prefix = _action('x')[:-1]
+    cities = {text.removeprefix(prefix) for q in history.questions for text in q.answers + q.stale_answers
+              if text.startswith(prefix)}
+    if len(cities) != 1:
+        raise ValueError(f'{history.id} does not name exactly one city: {sorted(cities)}')
+    return cities.pop()
+
+
+def story_subset(histories: list[History], seed: int, fraction: float = 0.25) -> dict:
+    """A --selection file with every probe of a random share of the stories, drawn without labels."""
+    ids = sorted(h.id for h in histories)
+    chosen = set(random.Random(seed).sample(ids, round(len(ids) * fraction)))
+    return {'dataset_sha256': digest([h.to_dict() for h in histories]), 'kind': f'random {fraction:.0%} of stories',
+            'seed': seed, 'history_ids': [h.id for h in histories if h.id in chosen],
+            'question_ids': [q.id for h in histories if h.id in chosen for q in h.questions]}
+
+
+def trust_sample_markdown(histories: list[History]) -> str:
+    """Fifteen stories: one main story of each kind, then three follow-up stories."""
+    by = {trust_story(h): h for h in histories}
+    wanted = [(kind, NO_FOLLOWUP, 0) for kind in stay_phrases.KINDS]
+    wanted += [('conference', 'past_mention', 0), ('wedding', 'reconfirmed', 0), ('workshop', 'past_mention', 0)]
+    names = {'early_miss': 'early miss', 'stale_call': 'stale call', 'over_asking': 'over-asking'}
+    lines = ['# Fifteen sample trust-curve stories', '',
+             'Written by `memory_canvas.freshness_suite trust-sample` from the frozen test set. The models see',
+             'only the messages, their dates and the question, never the kind, follow-up type or labels.', '']
+    for key in wanted:
+        history, (kind, followup, replica) = by[key], key
+        stay_class = stay_phrases.KINDS[kind]['class']
+        title = f'{kind}, follow-up: {followup}' if followup != NO_FOLLOWUP else kind
+        city, question = stay_city(history), history.questions[0].text
+        lines += [f'## {title} ({stay_class}, story {replica:03}, `{history.id}`)', '']
+        lines += [f'- {s.observed_at[:10]}: {s.text}' for s in history.sessions]
+        lines += ['', f'Question at every probe: "{question}"', '',
+                  '| Days after the stay message | Date | Right action | A wrong answer is called |', '|---|---|---|---|']
+        for q, day in zip(history.questions, DELAYS if followup == NO_FOLLOWUP else FOLLOWUP_DELAYS, strict=True):
+            label = trust_label(kind, followup, day)
+            if label is None:
+                lines.append(f'| {day} | {q.date[:10]} | not scored | – |')
+            else:
+                action = f'search {city}' if label[0] == 'search' else 'ask'
+                lines.append(f'| {day} | {q.date[:10]} | {action} | {names[label[1]]} |')
+        lines.append('')
+    return '\n'.join(lines)
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest='command', required=True)
     prepare = sub.add_parser('prepare')
     prepare.add_argument('--split', choices=list(SPLITS), required=True)
-    for name in ('actions', 'sample'):
+    trust = sub.add_parser('trust-prepare')
+    trust.add_argument('--split', choices=list(stay_phrases.SPLITS), required=True)
+    trust.add_argument('--per-kind', type=int, required=True)
+    trust.add_argument('--followups', type=int, required=True, help='Stories per follow-up type per short kind')
+    for name in ('actions', 'sample', 'trust-subset', 'trust-sample'):
         sub.add_parser(name).add_argument('--data', required=True)
+    sub.choices['trust-subset'].add_argument('--seed', type=int, required=True)
     for command in sub.choices.values():
         command.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    if args.command == 'prepare':
-        write_histories(build_histories(args.split), args.output, {'generator': 'freshness_suite', 'split': args.split})
+    if args.command in ('prepare', 'trust-prepare'):
+        if args.command == 'prepare':
+            histories, details = build_histories(args.split), {}
+        else:
+            histories = build_trust_stories(args.split, args.per_kind, args.followups)
+            details = {'per_kind': args.per_kind, 'followups_per_type_per_short_kind': args.followups}
+        write_histories(histories, args.output, {'generator': 'freshness_suite', 'split': args.split, **details})
         loaded = load_histories(args.output)
         print(f'Prepared {len(loaded)} histories and {sum(len(h.questions) for h in loaded)} probes. '
               f'dataset_sha256 {digest([h.to_dict() for h in loaded])}')
         return
     histories = load_histories(args.data)
-    if args.command == 'actions':
-        selection = action_selection(histories)
+    if args.command in ('actions', 'trust-subset'):
+        selection = action_selection(histories) if args.command == 'actions' else story_subset(histories, args.seed)
         args.output.write_text(json.dumps(selection, indent=2) + '\n')
         print(f"Selected {len(selection['question_ids'])} action probes from {len(selection['history_ids'])} histories")
     else:
-        args.output.write_text(sample_markdown(histories))
+        args.output.write_text(sample_markdown(histories) if args.command == 'sample' else trust_sample_markdown(histories))
         print(f'Wrote {args.output}')
 
 

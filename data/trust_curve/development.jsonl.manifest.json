@@ -1,0 +1,9 @@
+{
+  "generator": "freshness_suite",
+  "split": "development",
+  "per_kind": 5,
+  "followups_per_type_per_short_kind": 5,
+  "content_sha256": "d28ac1fa56683ec92512163e1f1bbd496a63b925a2574c2de72ae0292166eca2",
+  "histories": 100,
+  "questions": 500
+}

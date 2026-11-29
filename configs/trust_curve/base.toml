@@ -1,0 +1,4 @@
+# Phase 3 trust curve (Sanath): full-archive C2 with room for 32 records, exactly as in phase 2's
+# top-32 condition, so retrieval is not what is tested. Same model, host and limits as phase 2.
+# The version files differ only in reader_variant, and the _x3 files also in replicates.
+extends = "../freshness/top32_baseline.toml"

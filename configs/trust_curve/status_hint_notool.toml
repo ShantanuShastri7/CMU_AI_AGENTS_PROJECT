@@ -1,0 +1,4 @@
+extends = "base.toml"
+
+[experiment]
+reader_variant = "status_hint_notool"
