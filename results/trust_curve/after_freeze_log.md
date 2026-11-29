@@ -73,3 +73,47 @@ stories and the number of tries, and say whether the stay was shown in them.
 **What I had read when I wrote this:** the number of answers with each status, the error messages,
 and the extraction requests and replies of failed stories. I had not read any of the test's answers
 or scores. No official test run had started, and no report existed.
+
+## 2. All 14 stories were extracted on the next try (29 November, 17:12 EST)
+
+**Failures.** When the baseline step ended, 14 of the 1,280 stories (1.1%) had failed: the 7 above, and 7
+more where the stay message failed because a fact's scope was not text:
+
+| Story | Message that failed |
+|---|---|
+| `tc-4687e275efa1` | "I'm in Baton Rouge this weekend because my old roommate is getting married." |
+| `tc-58ed717a63fd` | "I'm visiting family in Knoxville this weekend." |
+| `tc-602cae947ce1` | "My cousin's wedding is in Tallahassee this weekend, and I'm already here." |
+| `tc-944e78efab1e` | "I'm in Harrisburg this weekend because my old roommate is getting married." |
+| `tc-e41d4b430034` | "I'm in Norfolk this weekend because my old roommate is getting married." |
+| `tc-e7c7ea2c1f44` | "I'm in Trenton this weekend because my old roommate is getting married." |
+| `tc-ea15dc7cfdaa` | "I'm in Kalamazoo this weekend because my old roommate is getting married." |
+
+- These 14 stories caused all 58 failed baseline answers. There were no other errors.
+- 13 of the 14 failed in the stay message, and 12 of them because of the scope.
+- 9 of the 14 are wedding stories. 7 of those have the same wording ("my old roommate is getting
+  married"), out of the 32 stories with that wording. Leaving the failed stories out would have
+  removed mostly that wording.
+- 6 are main stories and 8 are follow-up stories. Two of the 14 are in the replicate subset
+  (`tc-602cae947ce1` and `tc-c72b6076dbcb`).
+
+**What was removed.** At 17:08 EST the script had stopped with exit code 2, as expected, and nothing was
+using the cache. `scripts/retry_extraction.py` moved 33 saved replies, 2 or 3 per failed message, to its
+record. In 5 of the messages, one reply had been cut off and sent again with a higher limit, as usual.
+Compared with a copy of the cache made just before, exactly those 33 replies were gone. The other
+17,459 entries were unchanged.
+
+**What happened next.** The same command was restarted. Each message needed only one new round (up to
+two replies, as always). The rerun of the baseline step made 175 attempts, including the rest of these
+stories and their 58 answers. All 7,360 baseline answers then succeeded. A shown record names the stay's
+city on all 58 probes of these 14 stories.
+
+**Correction to entry 1.** For the first four stories with the scope error, I wrote that both replies of
+each story had a null scope. That is true for three of them. For `tc-141d55a881e8`, only the second reply
+had one, and the first was invalid because a fact's value was missing or empty. Across the 12
+stories with this error, 23 of the 24 complete replies had a null scope.
+
+**What I had read when I wrote this:** what entry 1 lists, the replies that were removed, and whether the
+records shown name the city. I had not read any of the test's answers or scores. Of the official runs, only
+baseline's had finished. `status_hint` was still sending its requests, the other five versions had not
+started, and no report existed.
