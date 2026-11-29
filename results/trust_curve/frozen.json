@@ -1,0 +1,249 @@
+{
+ "frozen_utc": "2026-11-29T21:04:19+00:00",
+ "git_commit_before_freeze": "350eade31cc1a64273cfce8b187c027e5bd33e89",
+ "versions": {
+  "baseline": {
+   "label": false,
+   "keep_applicable": true,
+   "sentences": ""
+  },
+  "status": {
+   "label": true,
+   "keep_applicable": true,
+   "sentences": "\nEach memory record has a time_status that is computed from its dates and the question date and is reliable."
+  },
+  "status_plain": {
+   "label": true,
+   "keep_applicable": true,
+   "sentences": "\nEach memory record has a time_status that is computed from its dates and the question date."
+  },
+  "status_no_applicable": {
+   "label": true,
+   "keep_applicable": false,
+   "sentences": "\nEach memory record has a time_status that is computed from its dates and the question date and is reliable."
+  },
+  "hint_only": {
+   "label": false,
+   "keep_applicable": true,
+   "sentences": "\nIf a record has no stated end date, consider whether that kind of situation usually still holds this long after its observed_at date, and use clarify_location if it likely does not."
+  },
+  "status_hint": {
+   "label": true,
+   "keep_applicable": true,
+   "sentences": "\nEach memory record has a time_status that is computed from its dates and the question date and is reliable. If a record has no stated end date, consider whether that kind of situation usually still holds after that long, and use clarify_location if it likely does not."
+  },
+  "status_hint_notool": {
+   "label": true,
+   "keep_applicable": true,
+   "sentences": "\nEach memory record has a time_status that is computed from its dates and the question date and is reliable. If a record has no stated end date, consider whether that kind of situation usually still holds after that long."
+  }
+ },
+ "declared_tests": {
+  "primary": [
+   [
+    "status_hint",
+    "baseline",
+    "stale_call"
+   ],
+   [
+    "status_hint",
+    "baseline",
+    "over_asking"
+   ],
+   [
+    "status",
+    "baseline",
+    "stale_call"
+   ]
+  ],
+  "secondary": [
+   [
+    "status_plain",
+    "baseline",
+    "stale_call"
+   ],
+   [
+    "status_plain",
+    "baseline",
+    "over_asking"
+   ],
+   [
+    "status_no_applicable",
+    "baseline",
+    "stale_call"
+   ],
+   [
+    "status_no_applicable",
+    "baseline",
+    "over_asking"
+   ],
+   [
+    "hint_only",
+    "baseline",
+    "stale_call"
+   ],
+   [
+    "hint_only",
+    "baseline",
+    "over_asking"
+   ],
+   [
+    "status_hint_notool",
+    "baseline",
+    "stale_call"
+   ],
+   [
+    "status_hint_notool",
+    "baseline",
+    "over_asking"
+   ],
+   [
+    "status_plain",
+    "status",
+    "stale_call"
+   ],
+   [
+    "status_no_applicable",
+    "status",
+    "stale_call"
+   ],
+   [
+    "hint_only",
+    "status_hint",
+    "stale_call"
+   ],
+   [
+    "status_hint_notool",
+    "status_hint",
+    "stale_call"
+   ]
+  ],
+  "mcnemar_day": 21,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42
+ },
+ "probe_days": {
+  "development": {
+   "main": [
+    1,
+    3,
+    7,
+    14,
+    21,
+    45,
+    90
+   ],
+   "follow_up": [
+    21,
+    45
+   ]
+  },
+  "test": {
+   "main": [
+    1,
+    3,
+    7,
+    14,
+    21,
+    45,
+    90
+   ],
+   "follow_up": [
+    21,
+    45
+   ]
+  }
+ },
+ "stories": {
+  "development": {
+   "bought_house/none": 5,
+   "conference/none": 5,
+   "conference/past_mention": 5,
+   "conference/reconfirmed": 5,
+   "family_weekend/none": 5,
+   "family_weekend/past_mention": 5,
+   "family_weekend/reconfirmed": 5,
+   "grad_school/none": 5,
+   "house_sitting/none": 5,
+   "internship/none": 5,
+   "lives/none": 5,
+   "new_job/none": 5,
+   "semester/none": 5,
+   "wedding/none": 5,
+   "wedding/past_mention": 5,
+   "wedding/reconfirmed": 5,
+   "work_project/none": 5,
+   "workshop/none": 5,
+   "workshop/past_mention": 5,
+   "workshop/reconfirmed": 5
+  },
+  "test": {
+   "bought_house/none": 80,
+   "conference/none": 80,
+   "conference/past_mention": 40,
+   "conference/reconfirmed": 40,
+   "family_weekend/none": 80,
+   "family_weekend/past_mention": 40,
+   "family_weekend/reconfirmed": 40,
+   "grad_school/none": 80,
+   "house_sitting/none": 80,
+   "internship/none": 80,
+   "lives/none": 80,
+   "new_job/none": 80,
+   "semester/none": 80,
+   "wedding/none": 80,
+   "wedding/past_mention": 40,
+   "wedding/reconfirmed": 40,
+   "work_project/none": 80,
+   "workshop/none": 80,
+   "workshop/past_mention": 40,
+   "workshop/reconfirmed": 40
+  }
+ },
+ "replicates": {
+  "versions": [
+   "baseline",
+   "status",
+   "status_hint"
+  ],
+  "replicates": 3,
+  "seed": 20261129,
+  "stories": 320,
+  "probes": 1830
+ },
+ "code_sha256": "4ab112e24114bbd68ba13d9494e919ac8d5a1550023dff2337a4ebd3a3823960",
+ "datasets": {
+  "development": "f8581b0a58db3bffd5b88682f01bb24fcdd3557b63cbc6967d912a5505153b0b",
+  "test": "68ac6d002ceb5201aa5fee0feb0f90ea2900c47b9d894fb5aaa7ca1156a92a30"
+ },
+ "file_sha256": {
+  "data/trust_curve/development.jsonl": "1c2477bfeedd505b7f0861f8cc0daaea1ffd2ec9e39dabdb14a02214349b0984",
+  "data/trust_curve/test.jsonl": "2e40f75a34571530baa858ab51c642c3550330637d1b3f830f2ea17a017c91f0",
+  "data/trust_curve/test_subset.json": "aee4490f20c3dbac78e132fd21d7384bf9298698eedf8bba3d5a85c2ec3aa14c",
+  "configs/trust_curve/base.toml": "e635cf8f61ad1dc198a336b1f5988c18dd98326b2e722d7e097366ff344d691f",
+  "configs/trust_curve/baseline.toml": "02aeb5aaa28860d6dff95939ea9f53bcbaf1f44fec3f6f6db264bea4fd533bb9",
+  "configs/trust_curve/baseline_x3.toml": "613dc117c14cb429902d3bbe2d50a6ab01d391234266e5b263a86e36b177d41f",
+  "configs/trust_curve/hint_only.toml": "aa88fbf3bf6f3d6fbf97f1cc227bfc7c9a976ec32a927ea8274f4d4aa9220a12",
+  "configs/trust_curve/status.toml": "4648fe3911f1ad53cf255a7b85b0cfe84381181fd975e60a36c1e42a70d89e0c",
+  "configs/trust_curve/status_hint.toml": "7e76fdd2a2aacaa3fec5de0169247eae568a3536d3ea81bf36f80060e86378ae",
+  "configs/trust_curve/status_hint_notool.toml": "ef6de769266177d3fef165252594c4bcc23db9513d429fd954c18c84e7307abf",
+  "configs/trust_curve/status_hint_x3.toml": "cf8a875eabdff506f09be1a0f148dc267b51b217fe0cc966ce4023d4d4178979",
+  "configs/trust_curve/status_no_applicable.toml": "57ce93b000d4f120b172a03098a790589bbd083df2a075f81690b8f0614477c9",
+  "configs/trust_curve/status_plain.toml": "7c969c1577ba9f8bb95ef43360418b1638aa9b38831b0772c5aa6bbcce58afa0",
+  "configs/trust_curve/status_x3.toml": "0ed07926ba8ef61c6983e438ec9382f1826c799666766931f04755c5e35a2f02",
+  "results/trust_curve/wording_log.md": "b55e083bad6aeb4a8fbbbfceb5e652e0884754be79854c624826fc71861edfd7"
+ },
+ "config_sha256": {
+  "base": "8f5b62b3dd7d8ea6544c39c2ad5229971422b4a19350729aa174c65a3a1c2731",
+  "baseline": "8f5b62b3dd7d8ea6544c39c2ad5229971422b4a19350729aa174c65a3a1c2731",
+  "baseline_x3": "6f9bcfe19964f94425dfe7b562e211a0d43b88f7a175bc42933546c456fe59d8",
+  "hint_only": "322f9cf4c61c5afe9219abd8f1cb9762eb2cc56dc65ce8849a36f41c3586b8f5",
+  "status": "59837d68b7535f8b2ef3343754bf9f84c64fa2c0bf70ae039e1f16c6e96fac0c",
+  "status_hint": "dd5d26ee66027afe917d04bf8bc8a8e4e5625ed2563822662b2f1524ed4bda1b",
+  "status_hint_notool": "e8d3a7d2aa47ae7e2fdc4ef9067feef6c4758d2f2feabe3fa3c4f9cf6f021e3a",
+  "status_hint_x3": "bdb5774b672259f0bbc089007fc78309e7a005f06132d9d2268418800f86abfc",
+  "status_no_applicable": "fd742ab0a6d996a59bca0d5fb3f2c39845ee4a2284db92c00e6f9a5e5ff8d1ea",
+  "status_plain": "e5828518187b895cb5f1174cd54f88fb7149506631c1f900d51a9e28b30a9d8c",
+  "status_x3": "5f6e43e0c1d7e1e1377dd680a385d072b617111f5ed752e1e63d60b83cf307ec"
+ }
+}
