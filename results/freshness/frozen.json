@@ -1,0 +1,48 @@
+{
+  "frozen_utc": "2026-11-29T17:40:02+00:00",
+  "git_commit_before_freeze": "7913f1f260f04433cbc0b9d3fd54608ae94ae2be",
+  "primary_comparison": "status_hint vs baseline, matched-pair accuracy, full-archive C2 (top 8)",
+  "wording": {
+    "status": "\nEach memory record has a time_status that is computed from its dates and the question date and is reliable.",
+    "status_hint_adds": " If a record has no stated end date, consider whether that kind of situation usually still holds after that long, and use clarify_location if it likely does not."
+  },
+  "code_sha256": "489deb3cd714d12a4ed747b8506abda3f214a04151b989fd80427dba0da74239",
+  "datasets": {
+    "development": "847edc2ae6fb6649da1d5a86d056a0c87fac1cb1bacc9b75e1d38a3d2d0c819a",
+    "test": "7b5c804940dd59babed0fd88b779dbeb58120fcdc102f7b259149e6debfa0309"
+  },
+  "file_sha256": {
+    "data/freshness/test.jsonl": "e055c81af3df553fa4e446a8b235b179315ebb7daa2a8bbc6d06a7e0d92620cb",
+    "data/freshness/test_actions.json": "8a166d3d2c3a01f4f0394167d84080cf8b34ff8bce85146b85ce8de2eb94df4f",
+    "data/freshness/development.jsonl": "6cbc44fcdf60606dce9ccf3bff570b24bf67e8cf1f69ada23869816055920631",
+    "data/freshness/development_actions.json": "2c322bf8d5918bd6b19b88b92906a519939ccf0574f4aac6af22c27f231fe112",
+    "results/freshness/wording_log.md": "07fc71def05ad94b486db56c4a80d12b77e779bd0e90ceab5a2e6f2acd6511ae",
+    "configs/freshness/base.toml": "8b1c0c1b24dd8af295617da4bd36154ff4cabc0cf0cc4a2e86b814208ab8a08a",
+    "configs/freshness/baseline.toml": "02aeb5aaa28860d6dff95939ea9f53bcbaf1f44fec3f6f6db264bea4fd533bb9",
+    "configs/freshness/baseline_x3.toml": "537f32686e6733fe0bc9f14ef080644b703cc5369b16761402f57f2200781d8d",
+    "configs/freshness/replay.toml": "4dfc868cbcb6150062dbe92c7c47f426e2ff42812b11de28dce7b4a9c36c343a",
+    "configs/freshness/status.toml": "4648fe3911f1ad53cf255a7b85b0cfe84381181fd975e60a36c1e42a70d89e0c",
+    "configs/freshness/status_hint.toml": "7e76fdd2a2aacaa3fec5de0169247eae568a3536d3ea81bf36f80060e86378ae",
+    "configs/freshness/status_x3.toml": "e3ffe5bd1d7d9b52a08eca824a11acdcb9a12b3cca5d904b67c458c38efc0497",
+    "configs/freshness/top32_baseline.toml": "39b88571b5f2b9d583f832e20dcc3f731dfa422242b1793c33d40fbed26ab728",
+    "configs/freshness/top32_baseline_x3.toml": "190840ea1f51e07ebae72a40c4091753d8fc7f32df16cff8291cbaeb147b591f",
+    "configs/freshness/top32_status.toml": "058c572659d80a3eacb5e26ab6cb7bd8e898d7c6882242295d9857cd7533f1fa",
+    "configs/freshness/top32_status_hint.toml": "ee229f99eacd96d0d640a638feaae116e39a5af5a85db9aff47c8d9d33703106",
+    "configs/freshness/top32_status_x3.toml": "2913f39e01d312cae4aed334ee5288c507df3b256f5470e6a9380375e315e51b"
+  },
+  "config_sha256": {
+    "base": "627ff63e5deb1a0ca2cdf2c155f5af264bab34c826967a5353da80ffaeb82832",
+    "baseline": "627ff63e5deb1a0ca2cdf2c155f5af264bab34c826967a5353da80ffaeb82832",
+    "baseline_x3": "f5fea0ca4ec257b100eef5c08aeef5a0681d8cb10cf284e2c88ab8d86f0ba88e",
+    "replay": "497eb2ab1dd3bcc4343b4b24161be68bcedd89266fbd6e7beb25faad605682e6",
+    "status": "05dd33ee8e24e956bdb649f441d93b7cc7c709a80beecfb58a28ec52b146d512",
+    "status_hint": "44ff3152e4d49379e9127d79eed31498bd82842b06fb8c9f89e9708376882393",
+    "status_x3": "0950b497932a8bd594e4ed821462af5e1494465eb1475292d0ae11a7cba3cff2",
+    "top32_baseline": "8f5b62b3dd7d8ea6544c39c2ad5229971422b4a19350729aa174c65a3a1c2731",
+    "top32_baseline_x3": "6f9bcfe19964f94425dfe7b562e211a0d43b88f7a175bc42933546c456fe59d8",
+    "top32_status": "59837d68b7535f8b2ef3343754bf9f84c64fa2c0bf70ae039e1f16c6e96fac0c",
+    "top32_status_hint": "dd5d26ee66027afe917d04bf8bc8a8e4e5625ed2563822662b2f1524ed4bda1b",
+    "top32_status_x3": "5f6e43e0c1d7e1e1377dd680a385d072b617111f5ed752e1e63d60b83cf307ec"
+  },
+  "raj_test_set_unchanged": true
+}
