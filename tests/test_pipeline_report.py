@@ -10,6 +10,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from memory_canvas import freshness_suite, pipeline_report as report, retention_suite, stay_phrases
 from memory_canvas.api import Cache, Client
@@ -23,9 +24,16 @@ from memory_canvas.tokens import TokenCounter
 from memory_canvas.types import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('pipeline_tables', ROOT / 'scripts/pipeline_tables.py')
-tables = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(tables)
+
+
+def load_script(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f'scripts/{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+tables, recount = load_script('pipeline_tables'), load_script('recount_pipeline')
 CITIES = FRESH_SPLITS['fresh-development']['places'] + FRESH_SPLITS['fresh-test']['places']
 ISO = re.compile(r'\d{4}-\d{2}-\d{2}')
 
@@ -362,6 +370,27 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(files['test_comparisons.csv']), 1 + 2 + 13)
         self.assertEqual(len(files['test_error_causes.csv']), 1 + 2 * 2 * 6)
         self.assertTrue(json.loads('\n'.join(files['test_summary.json'])))
+
+    def test_the_independent_recount_matches_and_catches_changes(self):
+        path = self.root / 'recount_summary.json'
+
+        def recount_with(change=lambda summary: None):
+            summary = json.loads(json.dumps(self.result))
+            change(summary)
+            path.write_text(json.dumps(summary))
+            with patch('sys.argv', ['recount', '--data', str(self.data), '--runs', str(self.root),
+                                    '--summary', str(path)]), redirect_stdout(io.StringIO()) as out:
+                return recount.main(), out.getvalue()
+
+        code, text = recount_with()
+        self.assertEqual((code, '0 differ' in text), (0, True), text)
+        for change in (lambda s: s['rates']['r1_e1']['during'].update(k=9),
+                       lambda s: s['trips']['k32_e0']['shown'].update(k=0),
+                       lambda s: s['comparisons']['primary'][1].update(holm_p=0.5),
+                       lambda s: s['error_causes']['r0_e0'].update(stale_calls=5),
+                       lambda s: s['noise']['r1_e1']['rates']['during'][1].update(k=0)):
+            code, text = recount_with(change)
+            self.assertEqual((code, '1 differ' in text), (1, True), text)
 
     def test_every_table_prints_and_matches_the_report(self):
         sections = tables.sections(json.loads(json.dumps(self.result)))  # as it is after loading the JSON file
