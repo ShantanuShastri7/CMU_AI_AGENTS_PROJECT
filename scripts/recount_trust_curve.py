@@ -59,14 +59,17 @@ def load_stories(path):
 
 
 def load_choices(path, probes):
-    out = {}
+    latest, out = {}, {}
     for line in path.read_text().split('\n'):
         if line.strip():
             row = json.loads(line)
-            answer = ' '.join(row['prediction'].casefold().split())
-            city = ' '.join(f"search_restaurants: {probes[row['question_id']]['city']}".casefold().split())
-            out[row['question_id'], row['replicate']] = ('ask' if answer == 'clarify_location' else
-                                                        'search' if answer == city else 'other')
+            latest[row['question_id'], row['replicate']] = row  # A rerun adds a new row after a failed one.
+    for (question_id, replicate), row in latest.items():
+        assert row['status'] == 'ok', f'{path}: {question_id} failed'
+        answer = ' '.join(row['prediction'].casefold().split())
+        city = ' '.join(f"search_restaurants: {probes[question_id]['city']}".casefold().split())
+        out[question_id, replicate] = ('ask' if answer == 'clarify_location' else
+                                       'search' if answer == city else 'other')
     return out
 
 
