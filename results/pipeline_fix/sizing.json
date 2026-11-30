@@ -1,0 +1,145 @@
+{
+  "limits": {
+    "hours": 4.0,
+    "calls": 40000,
+    "dollars": 15.0
+  },
+  "already_used": {
+    "attempts": 1395,
+    "estimated_dollars": 0.2611
+  },
+  "speed": {
+    "development_attempts": 1375,
+    "development_seconds_per_attempt": 10.77,
+    "test_workers": 64,
+    "safety_margin": 0.9,
+    "attempts_per_second_from_development": 5.349,
+    "slowest_phase3_step_at_64_workers": 4.3,
+    "planned_attempts_per_second": 4.3
+  },
+  "development_timelines": 20,
+  "development_replay_seconds": 138.9,
+  "attempts_per_returned_attempt": 1.0109,
+  "reader_per_probe": {
+    "r0_e0": {
+      "attempts": 1.18,
+      "input_tokens": 1345.11,
+      "output_tokens": 216.74
+    },
+    "r1_e0": {
+      "attempts": 1.11,
+      "input_tokens": 1320.69,
+      "output_tokens": 159.37
+    },
+    "r2_e0": {
+      "attempts": 1.12,
+      "input_tokens": 1268.15,
+      "output_tokens": 184.56
+    },
+    "k32_e0": {
+      "attempts": 1.21,
+      "input_tokens": 2008.18,
+      "output_tokens": 278.45
+    },
+    "r0_e1": {
+      "attempts": 1.03,
+      "input_tokens": 1211.4,
+      "output_tokens": 109.0
+    },
+    "r1_e1": {
+      "attempts": 1.03,
+      "input_tokens": 1225.12,
+      "output_tokens": 117.76
+    },
+    "r2_e1": {
+      "attempts": 1.04,
+      "input_tokens": 1220.0,
+      "output_tokens": 111.98
+    },
+    "store2400_r0_e0": {
+      "attempts": 1.12,
+      "input_tokens": 1041.9,
+      "output_tokens": 182.96
+    },
+    "store2400_r0_e1": {
+      "attempts": 1.05,
+      "input_tokens": 1038.34,
+      "output_tokens": 160.31
+    }
+  },
+  "planner_per_probe": {
+    "attempts": 1.22,
+    "input_tokens": 198.98,
+    "output_tokens": 224.21
+  },
+  "extraction_per_timeline": {
+    "default": {
+      "attempts": 6.8,
+      "input_tokens": 1930.45,
+      "output_tokens": 4768.3
+    },
+    "dated_stay": {
+      "attempts": 6.65,
+      "input_tokens": 2249.75,
+      "output_tokens": 3221.05
+    }
+  },
+  "estimates": [
+    {
+      "N": 30,
+      "timelines": 300,
+      "probes_per_config": 1500,
+      "calls": 22601,
+      "cost_dollars": 4.15,
+      "hours": 2.14,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    },
+    {
+      "N": 20,
+      "timelines": 200,
+      "probes_per_config": 1000,
+      "calls": 15067,
+      "cost_dollars": 2.77,
+      "hours": 1.42,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    },
+    {
+      "N": 10,
+      "timelines": 100,
+      "probes_per_config": 500,
+      "calls": 7534,
+      "cost_dollars": 1.38,
+      "hours": 0.71,
+      "fits": {
+        "time": true,
+        "calls": true,
+        "cost": true
+      },
+      "fits_all": true
+    }
+  ],
+  "chosen": {
+    "N": 30,
+    "timelines": 300,
+    "probes_per_config": 1500,
+    "calls": 22601,
+    "cost_dollars": 4.15,
+    "hours": 2.14,
+    "fits": {
+      "time": true,
+      "calls": true,
+      "cost": true
+    },
+    "fits_all": true
+  }
+}

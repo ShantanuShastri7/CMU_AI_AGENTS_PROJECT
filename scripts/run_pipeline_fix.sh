@@ -12,7 +12,8 @@
 # per prompt. Requests are sent by WORKERS parallel processes over SHARDS pieces
 # (scripts/warm_cache.py), then each official run replays them in order. Requests that were lost
 # (for example, timed out) are first sent again in parallel, at most twice, because the official run
-# would send them one at a time. After every attempt at a step, trust_curve_usage.py stops the
+# would send them one at a time. For the same reason, warm_planner.py first sends each different
+# planner request once for the R2 configs. After every attempt at a step, trust_curve_usage.py stops the
 # script if a spending cap is reached. If answers failed,
 # retry_extraction.py removes saved extraction replies that failed validation (at most 10 rounds per
 # message) and the step is rerun. If it finds nothing to remove, the step is rerun at most twice.
@@ -23,7 +24,7 @@ set -euo pipefail
 split="${1:-}"
 label="${2:-}"
 if [[ ( "$split" != development && "$split" != test ) || -z "$label" ]]; then
-    sed -n '2,21p' "$0" >&2
+    sed -n '2,22p' "$0" >&2
     exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -59,6 +60,11 @@ step() {  # config name, extra arguments such as --selection FILE...
     local config="$1" plain=0 try again
     shift
     local toml="configs/pipeline_fix/${config}.toml"
+    if [[ "$config" == r2_* ]]; then
+        echo "== $(date '+%H:%M:%S') $config: sending each different planner request once"
+        python3 scripts/warm_planner.py --config "$toml" --env-file .env --data "$data" --cache "$cache" \
+            --work-dir "$root/warm/planner-$config" --workers "$workers" || return 1
+    fi
     # 10 extraction rounds, 2 other reruns and the first run. The inner checks stop it earlier.
     for try in $(seq 1 13); do
         echo "== $(date '+%H:%M:%S') $config: sending requests (try $try)"

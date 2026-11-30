@@ -1,0 +1,279 @@
+{
+ "frozen_utc": "2026-11-30T02:37:09+00:00",
+ "git_commit_before_freeze": "4e94e11f6cf3fa9622cbdf1ffebb10f182549f2c",
+ "e1_sentence": "When the source states a stay, trip or plan with a place and dates, emit one fact whose value is the place, with valid_from and valid_to set to those dates (valid_to is the departure date), and do not split the place and dates into separate facts.",
+ "max_pinned_records": 4,
+ "configs": {
+  "r0_e0": {},
+  "r1_e0": {
+   "retrieval": "pinned"
+  },
+  "r2_e0": {
+   "planner": "llm",
+   "planner_fallback": "rules"
+  },
+  "k32_e0": {
+   "top_k": 32
+  },
+  "r0_e1": {
+   "extraction_prompt": "dated_stay"
+  },
+  "r1_e1": {
+   "retrieval": "pinned",
+   "extraction_prompt": "dated_stay"
+  },
+  "r2_e1": {
+   "planner": "llm",
+   "planner_fallback": "rules",
+   "extraction_prompt": "dated_stay"
+  },
+  "store2400_r0_e0": {
+   "conditions": [
+    "C2_pending_active"
+   ]
+  },
+  "store2400_r0_e1": {
+   "conditions": [
+    "C2_pending_active"
+   ],
+   "extraction_prompt": "dated_stay"
+  }
+ },
+ "declared_tests": {
+  "primary": [
+   [
+    "r1_e1",
+    "r0_e0",
+    "full_timeline"
+   ],
+   [
+    "r1_e1",
+    "r0_e0",
+    "during"
+   ]
+  ],
+  "secondary": [
+   [
+    "r1_e0",
+    "r0_e0",
+    "full_timeline"
+   ],
+   [
+    "r1_e0",
+    "r0_e0",
+    "during"
+   ],
+   [
+    "r0_e1",
+    "r0_e0",
+    "full_timeline"
+   ],
+   [
+    "r0_e1",
+    "r0_e0",
+    "during"
+   ],
+   [
+    "r2_e0",
+    "r0_e0",
+    "full_timeline"
+   ],
+   [
+    "r2_e0",
+    "r0_e0",
+    "during"
+   ],
+   [
+    "k32_e0",
+    "r0_e0",
+    "full_timeline"
+   ],
+   [
+    "k32_e0",
+    "r0_e0",
+    "during"
+   ],
+   [
+    "store2400_r0_e1",
+    "store2400_r0_e0",
+    "full_timeline"
+   ],
+   [
+    "store2400_r0_e1",
+    "store2400_r0_e0",
+    "during"
+   ],
+   [
+    "r1_e1",
+    "r0_e0",
+    "stale_call"
+   ],
+   [
+    "r1_e1",
+    "r0_e0",
+    "historical"
+   ],
+   [
+    "r1_e1",
+    "r0_e0",
+    "durable"
+   ]
+  ],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42
+ },
+ "fresh_splits": {
+  "fresh-development": {
+   "seed": 5768,
+   "start": "2032-01-01",
+   "several_wordings": false,
+   "places": [
+    "Altoona",
+    "Elmira",
+    "Joplin",
+    "Laramie",
+    "Nashua",
+    "Pueblo",
+    "Saginaw",
+    "Utica"
+   ],
+   "names": [
+    "Copper",
+    "Echo",
+    "Pretzel",
+    "Willow"
+   ]
+  },
+  "fresh-test": {
+   "seed": 6768,
+   "start": "2033-04-01",
+   "several_wordings": true,
+   "places": [
+    "Abilene",
+    "Alexandria",
+    "Annapolis",
+    "Appleton",
+    "Augusta",
+    "Bangor",
+    "Biloxi",
+    "Bridgeport",
+    "Burlington",
+    "Casper",
+    "Charleston",
+    "Charlottesville",
+    "Chula Vista",
+    "Dubuque",
+    "Eugene",
+    "Fort Smith",
+    "Grand Forks",
+    "Great Falls",
+    "Hattiesburg",
+    "Helena",
+    "Irvine",
+    "Ithaca",
+    "Kalispell",
+    "La Crosse",
+    "Lafayette",
+    "Lake Charles",
+    "Montgomery",
+    "Morgantown",
+    "Myrtle Beach",
+    "Oshkosh",
+    "Rapid City",
+    "San Antonio",
+    "San Francisco",
+    "Scottsdale",
+    "Spartanburg",
+    "Terre Haute",
+    "Traverse City",
+    "Tuscaloosa",
+    "Wilmington",
+    "Youngstown"
+   ],
+   "names": [
+    "Basil",
+    "Bramble",
+    "Dune",
+    "Fig",
+    "Marble",
+    "Rolo",
+    "Skipper",
+    "Thistle"
+   ]
+  }
+ },
+ "timelines_by_scenario": {
+  "development": {
+   "advance_notice": 2,
+   "cancelled": 2,
+   "changed_city": 2,
+   "durable_pressure": 2,
+   "extended": 2,
+   "late_pressure": 2,
+   "overlapping": 2,
+   "returned_home": 2,
+   "short_trip": 2,
+   "undated": 2
+  },
+  "test": {
+   "advance_notice": 30,
+   "cancelled": 30,
+   "changed_city": 30,
+   "durable_pressure": 30,
+   "extended": 30,
+   "late_pressure": 30,
+   "overlapping": 30,
+   "returned_home": 30,
+   "short_trip": 30,
+   "undated": 30
+  }
+ },
+ "replicates": {
+  "configs": [
+   "r0_e0",
+   "r1_e1"
+  ],
+  "replicates": 3,
+  "seed": 20261130,
+  "timelines": 75,
+  "probes": 375
+ },
+ "code_sha256": "4eb653daec39944794f31aa99872984b547b1809c416028a04ba731476b4bc8a",
+ "datasets": {
+  "development": "e233184a306683d55640271cc336f6310734b6038e55215b009bb4cdc52e84ba",
+  "test": "b581670eac9d94928d94b718123a7314b1898c88b346a70ad3f781dd96fa8eec"
+ },
+ "file_sha256": {
+  "data/pipeline_fix/development.jsonl": "b843c21e9046fb33240f12ffc269ab7e932cbb40664d9ac43769b514886261e7",
+  "data/pipeline_fix/test.jsonl": "d9f2ea8bb0598d90512da3975ddca842e04612a4c79b2b7640356c7b21ba61fa",
+  "data/pipeline_fix/test_subset.json": "9edf43ff7fa9dc9039d3db27192d223e6122c29ee8d1e8503f297e383219e380",
+  "configs/pipeline_fix/base.toml": "72b4271a82e0fb0685248fcf0649f97e3cedc95cd14c7a1b431604f13a6c8457",
+  "configs/pipeline_fix/k32_e0.toml": "f2d3cd514334ab5b51b37c9dd95604f2882cd4aab27b7e16a5aabe3ba92c7fee",
+  "configs/pipeline_fix/r0_e0.toml": "4e05d643e74fada8bb4a71a9df94bbc1e7660b5efb3144ab38d1d443fdcb516e",
+  "configs/pipeline_fix/r0_e0_x3.toml": "5ac6d4fafff92f0be1b6db036d97cf9ca7bcc633a378dcce44298305f85ec171",
+  "configs/pipeline_fix/r0_e1.toml": "b611a5c5f4c2e12ce8a2af12069804071e3b918f5ce852d47fbf03978f14ed7a",
+  "configs/pipeline_fix/r1_e0.toml": "cfb11ed32ef6e6829433cb02f47f155ab51aee8b3899068f7966cee622d5f573",
+  "configs/pipeline_fix/r1_e1.toml": "350ee91c6f5ae67bf1cf9f444c5c9609d11c3f272cad1057fe8844333252c7a5",
+  "configs/pipeline_fix/r1_e1_x3.toml": "6351a0b2988e38a07d72450bdb67c8c7b4ccb3993c23bcf1f06f15792ae9ebc0",
+  "configs/pipeline_fix/r2_e0.toml": "12d9f6b996ebdf19ac6b36f6afac26da97c16fd209cc8ba6f684a806bb560bb8",
+  "configs/pipeline_fix/r2_e1.toml": "a63005534ff43352c5f1a7310423ceddcebfb7225e946c3993284c9da4652ef6",
+  "configs/pipeline_fix/store2400_r0_e0.toml": "8bd167a26257d756441f9346100c7d77f32a8037e0a9a2b7962e812dc7dedcf5",
+  "configs/pipeline_fix/store2400_r0_e1.toml": "e44d34e4add401e3e0d7507587f57d7de95e5907349fc6dffa2dcbfd8c88250f",
+  "results/pipeline_fix/decision_log.md": "e4fb8ee3bc9b2c59b4ac72aff65a25999887764801947dc03bb9f5b0188b103f",
+  "results/pipeline_fix/sizing.json": "9e3395ee6ff3f2e2bdaf02fbc82cd35609fdd70023d344d0d05236d704157624"
+ },
+ "config_sha256": {
+  "base": "c80e4295a07451d3af568f0925aa4a27b7c6e791199f30eaaa85763e14bf2021",
+  "k32_e0": "7dfa525bbe8eda48a104a8b5a9e4adeb28dfdf88236a5fd88fee5b7a7ecb0e96",
+  "r0_e0": "c80e4295a07451d3af568f0925aa4a27b7c6e791199f30eaaa85763e14bf2021",
+  "r0_e0_x3": "4e3de597a693dd8508fe6bcdb875b6dd0356c57c92dafb43e0c6d3b6accdf049",
+  "r0_e1": "e410711e10d18d0e6a0bcf55733e28845efdf20860c10bab58cfe5b4810d7ef0",
+  "r1_e0": "b350fbb968d13637dec6ac5d16567454000d5e824a263b03a918298556e355f0",
+  "r1_e1": "53921c81907c10449a1c8e57ae5971fb509bbf1374fbaa0dfd22ef0d9fff5262",
+  "r1_e1_x3": "9fc50edba8f0f4ce510f65e9637ed96e521b6f764246120082f6e97c7fe8c453",
+  "r2_e0": "fb1a94c410bce13e2e99d203bd54b2ae10461d687dbe6221758b57f1703a41bf",
+  "r2_e1": "f101039d8c6c06c8e1edc31927ab67a3062f5c28d8b3494f6ddac1924d3e325f",
+  "store2400_r0_e0": "375ca5b9246fcd1fb0dc3a0599a20dbc91691181008acc3573c23be036a92b76",
+  "store2400_r0_e1": "2b45c17610e82967b89c1691c763386771274f5ba62f9d8b9ba159cf97974fde"
+ }
+}

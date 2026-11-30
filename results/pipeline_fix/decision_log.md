@@ -175,3 +175,62 @@ measure run-to-run noise.
   request was still in progress when r1 was stopped, so it is in no usage record.
 - **What had been read:** statuses, error messages, timings, token counts, and the extraction requests of the
   timeline that failed. No answers or scores.
+
+## 4. Development run r2, and one more fix before the test (29 November, 21:33 EST)
+
+**Development run r2 finished.** All nine configs have all 100 answers, with no failures. The long request from
+section 3 finished this time. Scores, comparisons, error causes and how trips were stored or shown were not read.
+These checks were:
+
+- **Do the fixes run and parse?** Yes. Under both prompts, all 130 extraction replies were valid on the first try. E0
+  extracted 260 facts and E1 222. Under each prompt, 22 facts have both date fields. No change was made because
+  of these counts.
+- **Is retrieval consistent?** Yes. The report rebuilt all 900 retrievals from the saved facts and got the same
+  records in the same order, including for R1 and R2.
+- **R2's planner.** No reply was invalid, so the rules planner was never used as a fallback, and the terms were never the
+  question itself. It chose "as of" for 18 of the 20 historical questions, and "current" for everything else.
+- **Unfinished replies.** Two replies never finished, one in K32+E0 and one in R0+E1 at 2,400 bytes. They count
+  as wrong, as the rule says. No record was dropped because of the token budget.
+
+**A problem found in the R2+E0 step.** The official run should only have replayed saved replies, but it sent
+15 requests one at a time, which took 138 seconds. Timelines that ask the same question on the same date
+have the same planner request. When two parallel pieces sent it at the same time, they could get different plans, but the
+merged cache keeps only one. The other piece's reader requests used the plan that was dropped, so
+the official run had to send those again. The results are still consistent, because the official run uses the
+saved plan everywhere. But with 30 timelines per scenario, only 444 of the test's 1,500 planner requests are
+different. Sending hundreds of requests one at a time could take more than an hour.
+
+**Fix.** Before each R2 config, `scripts/warm_planner.py` sends each different planner request once, in
+parallel, and saves the replies. All pieces then use the same plans, as in a sequential run. No request
+or rule changes, only the order in which they are sent. A test uses a local server that returns a different
+plan for every request. It checks that each planner request is sent once and that the official run
+sends nothing. This was found after r2's R2 step, so development did not use it.
+
+## 5. Sizing, test set and freeze (29 November, 21:37 EST)
+
+**Sizing** (`sizing.json`, from `scripts/pipeline_size.py`). Across r1 and r2, an attempt took 10.8 seconds on
+average. That gives 5.3 attempts a second at 64 workers, after the 10% margin. Phase 3's slowest step was 4.3, so the
+planned speed is 4.3. Phase 4 had used 1,395 calls and an estimated $0.26.
+
+| N per scenario | Timelines | Estimated calls | Estimated cost | Estimated hours | Fits |
+|---|---|---|---|---|---|
+| **30** | **300** | **22,601** | **$4.15** | **2.14** | **yes** |
+| 20 | 200 | 15,067 | $2.77 | 1.42 | yes |
+| 10 | 100 | 7,534 | $1.38 | 0.71 | yes |
+
+**N = 30.** Two things probably make the estimates a little high. They were left as they are, because N = 30
+fits anyway. The replay time includes the 138 seconds of one-at-a-time requests from section 4, scaled up, and
+those no longer happen. And planner calls are counted per question, but only 444 of the 1,500 are different.
+
+**Test set.** `data/pipeline_fix/test.jsonl` has 300 timelines (30 per scenario) and 1,500 probes per config. Its
+dataset digest starts with `b581670eac9d`. The replicate quarter has 75 timelines, 4 to 11 per
+scenario, drawn with seed 20261130 (`test_subset.json`). Both files and the development file rebuild byte for byte.
+
+**Checks before the freeze.**
+
+- With the final code, `scripts/replay_earlier.py` again matched all 33 earlier runs: 76,266 rows
+  and 10,460 fact stores, with no request sent (`earlier_replay.json`).
+- `scripts/recount_pipeline.py` matched all 307 checks on development. The table and figure scripts ran on
+  development's output without errors. Their output was not read, so no scores were seen.
+
+Anything that changes after the freeze will be recorded in a new file, `after_freeze_log.md`.

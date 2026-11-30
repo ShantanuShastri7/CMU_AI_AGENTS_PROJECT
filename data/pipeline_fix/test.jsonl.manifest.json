@@ -1,0 +1,8 @@
+{
+  "generator": "pipeline_suite",
+  "split": "fresh-test",
+  "per_scenario": 30,
+  "content_sha256": "bfc04af28b86af126d25ae6774728e954e5537be631757b55dfbc915da815d6e",
+  "histories": 300,
+  "questions": 1500
+}
