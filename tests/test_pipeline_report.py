@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from contextlib import redirect_stdout
 from datetime import date
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -22,6 +23,9 @@ from memory_canvas.tokens import TokenCounter
 from memory_canvas.types import digest
 
 ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('pipeline_tables', ROOT / 'scripts/pipeline_tables.py')
+tables = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tables)
 CITIES = FRESH_SPLITS['fresh-development']['places'] + FRESH_SPLITS['fresh-test']['places']
 ISO = re.compile(r'\d{4}-\d{2}-\d{2}')
 
@@ -358,6 +362,21 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(files['test_comparisons.csv']), 1 + 2 + 13)
         self.assertEqual(len(files['test_error_causes.csv']), 1 + 2 * 2 * 6)
         self.assertTrue(json.loads('\n'.join(files['test_summary.json'])))
+
+    def test_every_table_prints_and_matches_the_report(self):
+        sections = tables.sections(json.loads(json.dumps(self.result)))  # as it is after loading the JSON file
+        self.assertTrue(all(isinstance(text, str) and text for text in sections.values()))
+        self.assertEqual(sections['results'].count('\n'), 1 + 9)
+        self.assertEqual(sections['secondary'].count('\n'), 1 + 13)
+        row = next(line for line in sections['primary'].splitlines() if '| During |' in line)
+        self.assertIn('| R1+E1 | R0+E0 (current) | During | 8/10 (80.0%) | 3/10 (30.0%) | +50.0 (', row)
+        self.assertIn('| 7 / 2 of 10 |', row)
+        for config, options in report.CONFIGS.items():
+            line = next(line for line in sections['configs'].splitlines() if f'`{config}`' in line)
+            for option, value in options.items():
+                if option != 'conditions':
+                    self.assertIn(f'`{option} = {json.dumps(value)}`', line)
+        self.assertIn('| Extraction: not extracted as one record | 7 (100.0%) | 0 (0.0%) |', sections['causes_single'])
 
 
 if __name__ == '__main__':
