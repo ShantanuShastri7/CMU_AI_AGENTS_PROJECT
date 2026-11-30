@@ -1,0 +1,5 @@
+extends = "base.toml"
+
+[experiment]
+# The store limit, 2,400 bytes, comes from configs/freshness/base.toml.
+conditions = ["C2_pending_active"]

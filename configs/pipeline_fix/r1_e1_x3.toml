@@ -1,0 +1,4 @@
+extends = "r1_e1.toml"
+
+[experiment]
+replicates = 3

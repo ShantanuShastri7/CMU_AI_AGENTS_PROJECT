@@ -1,0 +1,5 @@
+extends = "base.toml"
+
+[experiment]
+retrieval = "pinned"
+extraction_prompt = "dated_stay"

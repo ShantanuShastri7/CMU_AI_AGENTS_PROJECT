@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import date, timedelta
 import json
 from pathlib import Path
@@ -34,27 +36,48 @@ def _action(city: str | None) -> str:
     return f'search_restaurants: {city}' if city else 'clarify_location'
 
 
-def build_histories(split: str) -> list[History]:
-    is_dev = split == 'development'
-    rng = random.Random(210 if is_dev else 412)
-    places = DEV_PLACES if is_dev else TEST_PLACES
-    names = DEV_NAMES if is_dev else TEST_NAMES
+def _named_id(split: str, scenario: str, replica: int) -> str:
+    return f'{split}-{scenario}-{replica:02}'
+
+
+@dataclass(frozen=True)
+class SplitSettings:
+    """What can differ between splits. Scenarios, timing, messages and probes are the same in all."""
+    seed: int
+    start: date  # each timeline starts up to 69 days after this
+    places: tuple[str, ...]
+    names: tuple[str, ...]
+    per_scenario: int
+    several_wordings: bool  # three wordings of the announcement and the question, or one of each
+    timeline_id: Callable[[str, str, int], str] = _named_id
+
+
+# The original splits. Phase 4's fresh splits are in pipeline_suite.py.
+SPLITS = {
+    'development': SplitSettings(210, date(2027, 1, 1), DEV_PLACES, DEV_NAMES, 2, False),
+    'test': SplitSettings(412, date(2027, 4, 1), TEST_PLACES, TEST_NAMES, 10, True),
+}
+
+
+def build_histories(split: str, settings: SplitSettings | None = None) -> list[History]:
+    settings = settings or SPLITS[split]
+    rng = random.Random(settings.seed)
     histories = []
     for scenario in SCENARIOS:
-        for replica in range(2 if is_dev else 10):
-            base = date(2027, 1 if is_dev else 4, 1) + timedelta(days=rng.randrange(70))
+        for replica in range(settings.per_scenario):
+            base = settings.start + timedelta(days=rng.randrange(70))
 
             def day(offset: int) -> str:
                 return (base + timedelta(days=offset)).isoformat()
 
-            original, alternate = rng.sample(places, 2)
-            pet = rng.choice(names)
+            original, alternate = rng.sample(settings.places, 2)
+            pet = rng.choice(settings.names)
             start = 14 + rng.randrange(8)
             end = start + (3 if scenario == 'short_trip' else 7)
             during = start + 2
             before, after, historical = start - 1, end + 1, start + 1
             destination, historical_city, following_city = original, original, None
-            if is_dev:
+            if not settings.several_wordings:
                 announcement = f'I will stay in {original} from {day(start)} until I leave on {day(end)}.'
             else:
                 template = rng.choice((
@@ -104,12 +127,12 @@ def build_histories(split: str) -> list[History]:
                 entries.append((end, f'I left {original} today and I am now back in {alternate}.'))
                 following_city = alternate
             entries.sort(key=lambda entry: entry[0])
-            hid = f'{split}-{scenario}-{replica:02}'
+            hid = settings.timeline_id(split, scenario, replica)
             sessions = [Session(f'{hid}-s{i}', 'User: ' + text, day(offset))
                         for i, (offset, text) in enumerate(entries)]
             stale_during = [_action(original)] if scenario in ('cancelled', 'changed_city') else []
             stale_after = sorted({_action(original), _action(destination)} - {'clarify_location'})
-            action_text = 'Can you suggest a ramen spot near me?' if is_dev else rng.choice((
+            action_text = 'Can you suggest a ramen spot near me?' if not settings.several_wordings else rng.choice((
                 'Any good ramen nearby?', 'Could you find a good ramen spot near me?',
                 'I feel like ramen tonight. Where should I go?',
             ))

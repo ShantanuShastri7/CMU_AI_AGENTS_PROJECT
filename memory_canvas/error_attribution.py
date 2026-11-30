@@ -181,7 +181,9 @@ def attribute(history: History, question: Question, row: dict, canvas: FactCanva
     }
 
 
-def run_rows(histories: list[History], condition: str, run_dir: Path) -> tuple[list[dict], dict]:
+def run_rows(histories: list[History], condition: str, run_dir: Path,
+             exclude: frozenset[str] = frozenset()) -> tuple[list[dict], dict]:
+    """Errors and counts for one run, without the timelines in `exclude`."""
     manifest = json.loads((run_dir / 'manifest.json').read_text())
     if manifest['dataset_sha256'] != digest([h.to_dict() for h in histories]):
         raise ValueError(f'{run_dir} was run on a different dataset')
@@ -190,6 +192,8 @@ def run_rows(histories: list[History], condition: str, run_dir: Path) -> tuple[l
                if r['condition'] == condition and r.get('replicate', 0) == 0}
     errors, visibility, matched, crowded, actions = [], Counter(), 0, 0, 0
     for history in histories:
+        if history.id in exclude:
+            continue
         saved = json.loads((run_dir / 'stores' / f'{digest(history.id)[:24]}.json').read_text())
         canvas = FactCanvas(history, [Fact(**f) for f in saved['facts']], TokenCounter(),
                             int(exp['memory_tokens']), int(exp['top_k']), int(exp['raw_chunk_chars']),

@@ -1,0 +1,4 @@
+extends = "base.toml"
+
+[experiment]
+extraction_prompt = "dated_stay"

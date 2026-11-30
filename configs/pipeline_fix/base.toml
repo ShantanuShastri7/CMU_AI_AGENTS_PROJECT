@@ -1,0 +1,12 @@
+# Phase 4 pipeline fix (Sanath): R0 + E0 on full-archive C2. Model, host, limits and the baseline
+# reader prompt are phase 2's. Each other file changes only the options its name says:
+#   r1  retrieval = "pinned"        e1         extraction_prompt = "dated_stay"
+#   r2  planner = "llm"             k32        top_k = 32
+#   store2400  C2_pending_active with a 2,400-byte store     x3  three replicates
+# results/pipeline_fix/decision_log.md explains each one.
+extends = "../freshness/baseline.toml"
+
+[experiment]
+conditions = ["C2"]
+# A text reply that is cut off before any text counts as a wrong answer instead of stopping the run.
+keep_unfinished_text = true

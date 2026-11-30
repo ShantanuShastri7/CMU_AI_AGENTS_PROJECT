@@ -1,0 +1,6 @@
+extends = "base.toml"
+
+[experiment]
+# An invalid planner reply gets the rules planner's plan instead of stopping the run.
+planner = "llm"
+planner_fallback = "rules"
