@@ -65,6 +65,26 @@ def comparisons(tests, holm=True):
     return table(header + (['Holm p'] if holm else []), rows)
 
 
+def ingredients(summary):
+    """What each version contains, read from its prompt, next to its stale calls and over-asking."""
+    against_baseline = {c['version']: c for family in ('primary', 'secondary') for c in summary['comparisons'][family]
+                        if (c['reference'], c['metric']) == ('baseline', 'stale_call')}
+    rows = []
+    for name, v in ACTION_VERSIONS.items():
+        parts = (v.label, 'is reliable' in v.sentences, v.keep_applicable, 'consider whether' in v.sentences,
+                 'use clarify_location' in v.sentences)
+        stale, over = (summary['rates']['all'][name][m] for m in ('stale_call', 'over_asking'))
+        change = '–'
+        if name in against_baseline:
+            low, high = against_baseline[name]['story_bootstrap_95_ci']
+            change = f"{points(against_baseline[name]['difference'])} ({points(low)} to {points(high)})"
+        rows.append([f'`{name}`', *['yes' if part else '–' for part in parts], pct(stale['rate']), change,
+                     pct(over['rate'])])
+    return table(['Version', 'Time label', 'Label called reliable', "C2's `applicable` field",
+                  'Hint: question records with no end date', 'Hint: use `clarify_location`', 'Stale calls',
+                  'Change from baseline, points (95% CI)', 'Over-asking'], rows)
+
+
 def groups(summary, metric, versions=ACTION_VARIANTS):
     """Rate by story group and day, one row per group and day, one column per version."""
     found = {(b['group'], b['day']): {} for v in versions for b in summary['breakdown'][v] if b['metric'] == metric}
@@ -170,6 +190,7 @@ def sections(summary):
         'rates_shown': rates(summary, 'city shown'),
         'primary': comparisons(summary['comparisons']['primary']),
         'secondary': comparisons(summary['comparisons']['secondary']),
+        'ingredients': ingredients(summary),
         'shown_only': comparisons(summary['comparisons']['city_shown_only'], holm=False),
         'stale_by_group': groups(summary, 'stale_call'),
         'over_asking_by_group': groups(summary, 'over_asking'),

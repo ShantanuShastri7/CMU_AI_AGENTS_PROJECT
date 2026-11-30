@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from contextlib import redirect_stdout
 from datetime import date
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -24,6 +25,9 @@ from memory_canvas.trust_curve_report import Probe
 from memory_canvas.variants import ACTION_VARIANTS, ACTION_VERSIONS
 
 ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('trust_curve_tables', ROOT / 'scripts/trust_curve_tables.py')
+tables = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tables)
 HINT = 'usually still holds'
 HINTED = {v for v, spec in ACTION_VERSIONS.items() if HINT in spec.sentences}
 
@@ -355,6 +359,29 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(files['test_curve.csv'].splitlines()[0], 'group_type,group,version,day,searched,n,share,low,high')
         self.assertIn('holm_p', files['test_comparisons.csv'].splitlines()[0])
         self.assertEqual(len(files['test_comparisons.csv'].splitlines()), 1 + 3 + 12 + 15)
+
+    def test_every_table_prints_and_the_ingredients_match_the_prompts(self):
+        sections = tables.sections(json.loads(json.dumps(self.result)))  # as it is after loading the JSON file
+        self.assertTrue(all(isinstance(text, str) and text for text in sections.values()))
+        rows = [[cell.strip() for cell in line.strip('|').split('|')]
+                for line in sections['ingredients'].splitlines()[2:]]
+        yes = {'yes': True, '–': False}
+        self.assertEqual({row[0].strip('`'): tuple(yes[cell] for cell in row[1:6]) for row in rows}, {
+            # label, "reliable", C2's applicable field, hint, hint names the tool
+            'baseline': (False, False, True, False, False),
+            'status': (True, True, True, False, False),
+            'status_plain': (True, False, True, False, False),
+            'status_no_applicable': (True, True, False, False, False),
+            'hint_only': (False, False, True, True, True),
+            'status_hint': (True, True, True, True, True),
+            'status_hint_notool': (True, True, True, True, False)})
+        for row in rows:
+            version, rates = row[0].strip('`'), self.result['rates']['all'][row[0].strip('`')]
+            self.assertEqual((row[6], row[8]), tuple(f"{100 * rates[m]['rate']:.1f}%"
+                                                     for m in ('stale_call', 'over_asking')))
+            self.assertEqual(row[7], '–' if version == 'baseline' else row[7])
+            if version in HINTED:
+                self.assertTrue(row[7].startswith('-80.0 ('), version)
 
 
 if __name__ == '__main__':
