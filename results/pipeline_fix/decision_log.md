@@ -1,0 +1,134 @@
+# Phase 4 decision log
+
+What was decided, and when. **Section 1 was committed before the first phase 4 model call.** Later sections
+are added at the end. Committed entries are not edited, and any correction is a new entry.
+
+## 1. Plan, before any model call (29 November 2026)
+
+### Starting state
+
+Phase 3 was finished and pushed (`5e4fa8d`), with a clean working tree and the branch the same as on
+GitHub. Before any code changed, `scripts/replay_earlier.py` replayed Raj's three test runs and all the test
+runs of phases 1 to 3 from their saved replies (`earlier_replay_before.json`). All 33 runs matched exactly:
+76,266 rows and 10,460 fact stores, with no request sent. The same check must pass after the code changes.
+
+### What the code does today
+
+- **`QueryPlan.terms` is already used in ranking.** With `planner = "llm"`, the planner's search terms *replace* the
+  question as the BM25 query (`plan.terms or question.text` in `reader.py`). They are not added to it. So R2 needs
+  no new wiring. The same planner also chooses between the current, as-of and history modes, as it already did.
+- C2 ranks **keys** (entity, attribute and scope), not records, and shows every applicable record of the top 8 keys.
+  Equal BM25 scores keep the alphabetical order of the keys.
+
+### The levels
+
+All levels are config options. Their defaults are today's behaviour.
+
+- **E0:** the current extraction prompt.
+- **E1** (`extraction_prompt = "dated_stay"`): the current prompt, then this exact sentence on a new line. It was
+  written once, before any development call:
+
+  > When the source states a stay, trip or plan with a place and dates, emit one fact whose value is the
+  > place, with valid_from and valid_to set to those dates (valid_to is the departure date), and do not
+  > split the place and dates into separate facts.
+
+- **R0:** today's retrieval.
+- **R1** (`retrieval = "pinned"`, C2 only):
+  - *Pin.* Take the records C2 would show (after its date check) that have both dates and whose window contains the
+    question date (`valid_from` ≤ question date < `valid_to`). Sort them by newest observation, then by highest
+    ordinal. The keys of the first 4 records are pinned. They come first and use up slots out of the 8.
+  - *Ties.* Other slots are filled by the usual BM25 ranking. Keys with equal scores go by their newest record's
+    observation date, then by its ordinal, newest first. If those are equal too, they keep today's order.
+- **R2** (`planner = "llm"`): the existing planner, as it is. If its reply is not a valid plan, the existing rules
+  planner is used for that question, so one bad reply cannot stop the run (`planner_fallback = "rules"`). The
+  planner call is still counted. The write-up reports how often the planner's terms were the question
+  itself, which includes every fallback.
+- **K32:** R0 with room for 32 keys (`top_k = 32`), as in phase 2's top-32 setup.
+
+### Nine configs
+
+| Store | Configs |
+|---|---|
+| Full archive, C2 | R0+E0, R1+E0, R2+E0, K32+E0, R0+E1, R1+E1, R2+E1 |
+| 2,400 bytes, C2_pending_active | R0+E0, R0+E1 |
+
+All use GLM 5.3 Flash on Sail with the phase 2 settings, baseline reader prompt and one replicate. They differ only
+in the options above, the store and its condition.
+
+### Replies that fail
+
+- **A reader reply that never finishes** counts as wrong, as in phase 2 (`require_complete_reader = false`). This now
+  also covers text replies with no text at all, which today stop a run. The new option `keep_unfinished_text`
+  scores them as an empty, wrong answer. No earlier recall reply was cut off.
+- **Extraction replies that fail validation twice** stop a story, and rerunning repeats the failure because the
+  replies are saved. This happened to 14 of 1,280 stories in phase 3's test. Phase 4 uses the same tool
+  (`scripts/retry_extraction.py`) and the same limit, 10 rounds per message. The run script applies it
+  after any step where this happens. Every version that shares the extraction then uses the same facts, and
+  no answer affects whether a message is asked again. If a message still fails after 10 rounds, its timeline is
+  left out of every config. `RESULTS.md` will name it and give the smaller counts.
+
+### Stories
+
+- **Raj's generator**, with new settings: fresh city and pet names, new seeds and years, and opaque ids. None of the
+  cities are in his splits, or in phase 2's or phase 3's. His ten scenarios, message templates, timing and five probes
+  are unchanged. A test checks that his two splits still come out byte for byte the same.
+- **`fresh-development`:** 2 timelines per scenario (20), with his development wording (one announcement and one
+  question wording). **`fresh-test`:** N per scenario, with his test wording (three of each).
+- **Opaque ids.** His ids name the scenario (such as `test-cancelled-03`), and each record shown to the reader
+  carries its message id. The new ids are hashes.
+- **The fixes were worked out on his test stories.** Phase 2's analysis of them led to both fixes, and the fresh test
+  stories use the same wording. So this checks whether the fixes work on new stories of the same kind, not
+  whether they carry over to other kinds.
+
+### What is measured
+
+- **Raj's definitions, unchanged:** full-timeline success (all three action probes right), accuracy before,
+  during and after the trip, stale calls, clarification rate, and the historical and durable recall probes.
+- **How trips were stored** under E0 and E1, for the during-trip probes whose right answer is a city (seven of the
+  ten scenarios). Phase 2's definition is used: one record with the city and its dates, split over records from
+  one message, or not both extracted. Also, the share where one record names the city and has both date fields
+  covering that day. R1 can pin only such records.
+- **Whether the trip was shown:** the share of those probes where a shown record names the right city, by
+  phase 2's rule.
+- **Error causes** (`error_attribution`) for R0+E0 and R1+E1 on full-archive C2, shown side by side. It rebuilds each
+  retrieval and stops if the record ids differ, so it must know about the new retrieval option.
+- **Cost:** reader tokens per probe, extraction tokens per timeline, and the planner's calls for R2.
+
+### Declared tests
+
+The unit is the timeline. **Full-timeline success** and **during-trip accuracy** each give one right-or-wrong
+result per timeline. During-trip accuracy covers every during-trip probe, including the ones where the right
+answer is to ask, as in Raj's report.
+
+- **Primary (2 tests, one Holm correction):** R1+E1 vs R0+E0, full-archive C2, on full-timeline success and on
+  during-trip accuracy.
+- **Secondary (13 tests, one Holm correction).** Each of the first five comparisons is tested on full-timeline
+  success and on during-trip accuracy:
+  - full-archive C2: R1+E0, R0+E1, R2+E0 and K32+E0, each vs R0+E0
+  - 2,400 bytes: R0+E1 vs R0+E0
+  - do-no-harm checks for R1+E1 vs R0+E0: stale calls, historical recall and durable recall
+- **Differences and intervals:** a paired percentile bootstrap that resamples whole timelines (2,000 resamples,
+  seed 42).
+- **P-values:** two-sided exact McNemar tests on timelines. A timeline can have two probes where a stale call is
+  possible, so the stale-call test uses whether the timeline had any stale call. Its difference and interval use
+  the rate over those probes.
+- Everything else is descriptive, including R2+E1, which is in no declared test.
+
+### Replicates
+
+R0+E0 and R1+E1 on full-archive C2 get two extra replicates on a random quarter of the test timelines. The quarter is
+drawn with seed 20261130 and committed before the test. Each replicate is compared with the main run to
+measure run-to-run noise.
+
+### Sizing and running
+
+- **Development is only for checking** that the fixes run and parse, finding bugs, and timing. Bugs found there
+  may be fixed. The pin size, tie rule and E1 sentence will not change to improve scores, and development
+  scores are not read before the freeze.
+- **N** is the largest of 30, 20 and 10 timelines per scenario whose estimated test time is at most 4 hours and
+  whose calls and cost fit within the caps (40,000 calls or $15, whichever comes first), counting development.
+- **Speed.** Phase 3's test ran with 64 parallel workers at 4.3 to 9.0 attempts a second without rate-limit
+  trouble. The time estimate uses development's speed at 64 workers, or 4.3 attempts a second if that is
+  lower. If rate-limit errors appear, the number of workers is halved.
+- **Freeze.** The wording, configs, code, N, replicate quarter and test data are frozen and committed before any
+  test call.

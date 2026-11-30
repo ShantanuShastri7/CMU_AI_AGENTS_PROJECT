@@ -1,0 +1,399 @@
+{
+  "code_sha256": "4ab112e24114bbd68ba13d9494e919ac8d5a1550023dff2337a4ebd3a3823960",
+  "groups": {
+    "raj": {
+      "runs/retention-fireworks-test-v3/reference": {
+        "saved_rows": 500,
+        "replayed_rows": 500,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [
+          "action",
+          "format_miss",
+          "raw_prediction",
+          "reader_variant"
+        ],
+        "saved_fact_stores": 100,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/retention-fireworks-test-v3/tight": {
+        "saved_rows": 1500,
+        "replayed_rows": 1500,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [
+          "action",
+          "format_miss",
+          "raw_prediction",
+          "reader_variant"
+        ],
+        "saved_fact_stores": 100,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/retention-fireworks-test-v3/roomy": {
+        "saved_rows": 1500,
+        "replayed_rows": 1500,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [
+          "action",
+          "format_miss",
+          "raw_prediction",
+          "reader_variant"
+        ],
+        "saved_fact_stores": 100,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      }
+    },
+    "phase1": {
+      "runs/cbt/lme-test-baseline": {
+        "saved_rows": 120,
+        "replayed_rows": 120,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-age": {
+        "saved_rows": 120,
+        "replayed_rows": 120,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-neutral": {
+        "saved_rows": 120,
+        "replayed_rows": 120,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-doubt": {
+        "saved_rows": 120,
+        "replayed_rows": 120,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-confirm": {
+        "saved_rows": 120,
+        "replayed_rows": 120,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-baseline-x3": {
+        "saved_rows": 360,
+        "replayed_rows": 360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/lme-test-confirm-x3": {
+        "saved_rows": 360,
+        "replayed_rows": 360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-baseline": {
+        "saved_rows": 96,
+        "replayed_rows": 96,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-age": {
+        "saved_rows": 96,
+        "replayed_rows": 96,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-neutral": {
+        "saved_rows": 96,
+        "replayed_rows": 96,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-doubt": {
+        "saved_rows": 96,
+        "replayed_rows": 96,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-confirm": {
+        "saved_rows": 96,
+        "replayed_rows": 96,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-baseline-x3": {
+        "saved_rows": 288,
+        "replayed_rows": 288,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/cbt/se-test-confirm-x3": {
+        "saved_rows": 288,
+        "replayed_rows": 288,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 0,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      }
+    },
+    "phase2": {
+      "runs/freshness/test-r1/open_ended-baseline": {
+        "saved_rows": 960,
+        "replayed_rows": 960,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/freshness/test-r1/open_ended-status": {
+        "saved_rows": 480,
+        "replayed_rows": 480,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/freshness/test-r1/open_ended-status_hint": {
+        "saved_rows": 160,
+        "replayed_rows": 160,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/freshness/test-r1/top32-baseline": {
+        "saved_rows": 480,
+        "replayed_rows": 480,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/freshness/test-r1/top32-status": {
+        "saved_rows": 240,
+        "replayed_rows": 240,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/freshness/test-r1/top32-status_hint": {
+        "saved_rows": 80,
+        "replayed_rows": 80,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 40,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      }
+    },
+    "phase3": {
+      "runs/trust_curve/test-r1/baseline": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_plain": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_no_applicable": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/hint_only": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_hint": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_hint_notool": {
+        "saved_rows": 7360,
+        "replayed_rows": 7360,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 1280,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/baseline_x3": {
+        "saved_rows": 5490,
+        "replayed_rows": 5490,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 320,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_x3": {
+        "saved_rows": 5490,
+        "replayed_rows": 5490,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 320,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      },
+      "runs/trust_curve/test-r1/status_hint_x3": {
+        "saved_rows": 5490,
+        "replayed_rows": 5490,
+        "different_rows": 0,
+        "different_fields": [],
+        "fields_added_since": [],
+        "saved_fact_stores": 320,
+        "different_fact_stores": 0,
+        "dataset_matches": true,
+        "requests_sent": 0
+      }
+    }
+  },
+  "total": {
+    "saved_rows": 76266,
+    "different_rows": 0,
+    "saved_fact_stores": 10460,
+    "different_fact_stores": 0,
+    "requests_sent": 0
+  },
+  "reproduced": true
+}
