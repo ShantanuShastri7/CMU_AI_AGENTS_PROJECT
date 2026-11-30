@@ -132,3 +132,23 @@ measure run-to-run noise.
   lower. If rate-limit errors appear, the number of workers is halved.
 - **Freeze.** The wording, configs, code, N, replicate quarter and test data are frozen and committed before any
   test call.
+
+## 2. Timing and stopping rules, before any model call (29 November 2026)
+
+- **Development cannot time 64 workers.** A timeline is always run by one process, and development has only 20
+  timelines, so at most 20 requests can run at once. Section 1's rule for the time estimate needs a
+  64-worker speed, so it is made exact here. The planned speed is the lower of:
+  - 4.3 attempts a second, the slowest step in phase 3's test at 64 workers
+  - 0.9 × 64 ÷ L, where L is development's average time per attempt: the total time its workers spent in their
+    runs, divided by their attempts
+
+  This assumes that attempts do not get slower with more workers. Phase 3 saw no sign of that, but attempts
+  did get slower at some times of day.
+- **The estimate covers:** extraction once per prompt, planner calls once (both R2 configs ask the same
+  questions), every config's reader calls, and the two extra replicates. Each count comes from development. The
+  total is multiplied by development's ratio of attempts sent to replies received. The time also includes the official
+  replays, scaled from development.
+- **Steps that fail.** The run script reruns a step after it removes failed extraction replies (section 1). If a step
+  fails for any other reason, such as a lost connection, it is rerun at most twice. Then the script stops.
+- **Spending** is checked after every step. The script stops once 40,000 calls or $15 is reached, counting every
+  attempt in development and the test.

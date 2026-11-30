@@ -1,0 +1,8 @@
+{
+  "generator": "pipeline_suite",
+  "split": "fresh-development",
+  "per_scenario": 2,
+  "content_sha256": "33e5f4099515de5895058fb1422fdb235cac1efa0c515821a6dc89617d973e4d",
+  "histories": 20,
+  "questions": 100
+}

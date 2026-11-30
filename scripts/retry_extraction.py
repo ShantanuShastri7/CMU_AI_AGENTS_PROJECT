@@ -11,7 +11,8 @@ CACHE to RECORD (a JSON lines file, kept under runs/). Rerunning the usual comma
 --retry-errors asks for them again and counts the calls as usual.
 
 A message is asked again at most LIMIT times, counting the rounds already in RECORD. The rule is
-in results/trust_curve/after_freeze_log.md. Run this only when nothing else is using CACHE.
+in results/trust_curve/after_freeze_log.md (phase 3) and results/pipeline_fix/decision_log.md
+(phase 4). Run this only when nothing else is using CACHE.
 Exit code 0 means that a rerun will try something again, and 1 means that it will not.
 
     python3 scripts/retry_extraction.py --config CONFIG --data DATA --cache CACHE \\
