@@ -8,8 +8,8 @@ CSV. The strip above each panel shows the right answer at each delay. Every numb
 from the CSV. Needs matplotlib, which the rest of the project does not.
 
 Colours are the first three slots of a palette checked for colour-blind readers. Two are light
-on white, so each version also has its own marker, the legend shows both, the last point is
-labelled where there is room, and the same numbers are in the CSV.
+on white, so each version also has its own marker, the legend shows both, the last points are
+labelled (with one range where the lines end together), and the same numbers are in the CSV.
 """
 import argparse
 import csv
@@ -84,7 +84,7 @@ def main() -> None:
                          'text.color': INK, 'axes.edgecolor': AXIS, 'axes.labelcolor': SECONDARY,
                          'xtick.color': SECONDARY, 'ytick.color': SECONDARY})
     figure, axes = plt.subplots(1, 3, figsize=(12.6, 5.3), sharey=True, facecolor=SURFACE)
-    figure.subplots_adjust(left=.07, right=.975, bottom=.165, top=.645, wspace=.12)
+    figure.subplots_adjust(left=.08, right=.96, bottom=.165, top=.645, wspace=.12)
     for ax, (stay_class, title, kinds, kind) in zip(axes, PANELS, strict=True):
         ends = []
         for version, name, colour, marker in VERSIONS:
@@ -99,6 +99,11 @@ def main() -> None:
             for value in ends:
                 ax.annotate(f'{value:.0%}', (days[-1], value), xytext=(9, 0), textcoords='offset points',
                             va='center', fontsize=9, color=INK)
+        elif max(ends) - min(ends) < LABEL_GAP:
+            # The lines end together, so one label gives their range.
+            low, high = f'{min(ends):.0%}', f'{max(ends):.0%}'
+            ax.annotate(low if low == high else f"{low.rstrip('%')}–{high}", (days[-1], sum(ends) / len(ends)),
+                        xytext=(9, 0), textcoords='offset points', va='center', fontsize=9, color=INK)
         stories = points[stay_class, 'baseline'][0][4]
         ax.text(0, 1.32, title, transform=ax.transAxes, fontsize=12.5, fontweight='bold', va='bottom')
         ax.text(0, 1.305, f'{kinds}\n{stories} stories', transform=ax.transAxes, fontsize=8.6, color=SECONDARY,
@@ -121,14 +126,14 @@ def main() -> None:
     axes[0].annotate('Right answer:', (0, 1.06), xycoords='axes fraction', xytext=(-9, 0), textcoords='offset points',
                      ha='right', va='bottom', fontsize=8.5, color=SECONDARY)
     figure.supxlabel('Days since the user mentioned the stay (log scale)', x=.52, y=.073, fontsize=9.5, color=SECONDARY)
-    figure.text(.07, .965, "How often the agent still searches the city, by time since the user mentioned it",
+    figure.text(.08, .965, "How often the agent still searches the city, by time since the user mentioned it",
                 fontsize=15, fontweight='bold', va='top')
     handles, labels = axes[0].get_legend_handles_labels()
-    legend = figure.legend(handles, labels, loc='upper left', bbox_to_anchor=(.062, .915), ncol=3, frameon=False,
+    legend = figure.legend(handles, labels, loc='upper left', bbox_to_anchor=(.072, .915), ncol=3, frameon=False,
                            fontsize=10, handlelength=2.4, columnspacing=2.2)
     for text in legend.get_texts():
         text.set_color(INK)
-    figure.text(.07, .018, 'Bands: 95% bootstrap intervals over stories. Full-archive C2 with room for 32 '
+    figure.text(.08, .018, 'Bands: 95% bootstrap intervals over stories. Full-archive C2 with room for 32 '
                 'records. GLM 5.3 Flash, one run per version. Descriptive: no tests are attached to these curves.',
                 fontsize=8, color=SECONDARY, va='bottom')
     args.output.parent.mkdir(parents=True, exist_ok=True)

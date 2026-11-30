@@ -1,0 +1,30 @@
+{
+  "prices_per_million": {
+    "input": 0.11,
+    "output": 0.35
+  },
+  "caps": {
+    "calls": 150000,
+    "dollars": 30.0
+  },
+  "stages": {
+    "development-r1": {
+      "attempts": 6876,
+      "input_tokens": 10083411,
+      "output_tokens": 1990040,
+      "estimated_dollars": 1.8057
+    },
+    "test-r1": {
+      "attempts": 89904,
+      "input_tokens": 135940402,
+      "output_tokens": 25375084,
+      "estimated_dollars": 23.8347
+    }
+  },
+  "total": {
+    "attempts": 96780,
+    "input_tokens": 146023813,
+    "output_tokens": 27365124,
+    "estimated_dollars": 25.6404
+  }
+}
