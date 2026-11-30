@@ -57,6 +57,16 @@ def _restaurant_action(message: dict) -> str:
     return ''
 
 
+def _reply_text(completion, exp: dict) -> str:
+    """The reply's text. With keep_unfinished_text, a reply cut off before any text is an empty answer."""
+    try:
+        return content(completion).strip()
+    except ValueError:
+        if exp.get('keep_unfinished_text', False) and completion.finish_reason in {'length', 'max_tokens'}:
+            return ''
+        raise
+
+
 def answer(question: Question, plan: QueryPlan, store: FactCanvas, condition: str, config: dict,
            client: Client, replicate=0):
     exp = config.get('experiment', {})
@@ -93,7 +103,7 @@ def answer(question: Question, plan: QueryPlan, store: FactCanvas, condition: st
         messages.append({'role': 'user', 'content': json.dumps({**question_data, 'memory': view.text}, ensure_ascii=False)})
         completion = client.complete(settings, messages, role='reader', nonce=replicate)
         usage += completion.usage
-        return content(completion).strip(), usage, views, tool_calls, completion.finish_reason
+        return _reply_text(completion, exp), usage, views, tool_calls, completion.finish_reason
     from .types import timestamp
     messages.append({'role': 'user', 'content': json.dumps(question_data, ensure_ascii=False)})
     maximum = int(exp.get('max_tool_calls', 2))
@@ -105,7 +115,7 @@ def answer(question: Question, plan: QueryPlan, store: FactCanvas, condition: st
         usage += completion.usage
         calls = completion.message.get('tool_calls') or []
         if not calls:
-            return content(completion).strip(), usage, views, tool_calls, completion.finish_reason
+            return _reply_text(completion, exp), usage, views, tool_calls, completion.finish_reason
         if not allow_tools or len(calls) > maximum - tool_calls:
             raise ValueError('Reader exceeded tool-call allowance')
         messages.append(completion.message)

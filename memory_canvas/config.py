@@ -34,6 +34,16 @@ def load_config(path: str | Path, seen: set | None = None) -> dict:
         raise ValueError("extraction must be llm or structured")
     if exp.get("planner", "rules") not in {"rules", "llm"}:
         raise ValueError("planner must be rules or llm")
+    if exp.get("planner_fallback", "none") not in {"none", "rules"}:
+        raise ValueError("planner_fallback must be none or rules")
+    from .extract import EXTRACT_PROMPTS
+    if exp.get("extraction_prompt", "default") not in EXTRACT_PROMPTS:
+        raise ValueError("extraction_prompt must be one of " + ", ".join(EXTRACT_PROMPTS))
+    from .memory import RETRIEVAL_MODES
+    if exp.get("retrieval", "standard") not in RETRIEVAL_MODES:
+        raise ValueError("retrieval must be one of " + ", ".join(RETRIEVAL_MODES))
+    if type(exp.get("keep_unfinished_text", False)) is not bool:
+        raise ValueError("keep_unfinished_text must be true or false")
     if int(exp.get("memory_tokens", 2048)) < 32:
         raise ValueError("memory_tokens must be >=32")
     from .variants import ACTION_VARIANTS, VARIANTS

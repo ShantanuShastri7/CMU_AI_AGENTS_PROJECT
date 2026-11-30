@@ -193,7 +193,8 @@ def run_rows(histories: list[History], condition: str, run_dir: Path) -> tuple[l
         saved = json.loads((run_dir / 'stores' / f'{digest(history.id)[:24]}.json').read_text())
         canvas = FactCanvas(history, [Fact(**f) for f in saved['facts']], TokenCounter(),
                             int(exp['memory_tokens']), int(exp['top_k']), int(exp['raw_chunk_chars']),
-                            storage_bytes=exp.get('storage_bytes') if condition in RETENTION_CONDITIONS else None)
+                            storage_bytes=exp.get('storage_bytes') if condition in RETENTION_CONDITIONS else None,
+                            retrieval=exp.get('retrieval', 'standard'))
         for question in history.questions:
             if question.metric != ACTION_METRIC:
                 continue

@@ -128,7 +128,7 @@ def run(config: dict, dataset_path, run_dir, cache_path='.cache/canvas.sqlite',
                     ingest_error = type(exc).__name__ + ': ' + str(exc)
             store = FactCanvas(history, facts, counter, int(exp.get('memory_tokens', 2048)),
                                int(exp.get('top_k', 8)), int(exp.get('raw_chunk_chars', 4000)),
-                               storage_bytes=storage_bytes)
+                               storage_bytes=storage_bytes, retrieval=exp.get('retrieval', 'standard'))
             plans = {}
             for question, condition, rep in pending:
                 key = (question.id, condition, rep)

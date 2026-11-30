@@ -12,14 +12,21 @@ from .types import Fact, History, QueryPlan, canonical, timestamp
 
 RETENTION_CONDITIONS = {'C2_recency', 'C2_active', 'C2_pending_active'}
 CONDITIONS = {'C0', 'C1', 'C2', 'C3', 'raw_rag', 'recent', 'full_history', 'no_memory'} | RETENTION_CONDITIONS
+# standard: BM25 over fact keys, with ties in alphabetical key order.
+# pinned (C2 only): keys of records in force on the question date come first, and ties go newest first.
+RETRIEVAL_MODES = ('standard', 'pinned')
+MAX_PINNED_RECORDS = 4
 
 
 def words(text: str) -> list[str]:
     return re.findall(r'\w+', text.casefold())
 
 
-def rank(query: str, documents: list[str]) -> list[int]:
-    """Small dependency-free BM25 index, rebuilt over eligible (non-future) records."""
+def rank(query: str, documents: list[str], recency: list | None = None) -> list[int]:
+    """Small dependency-free BM25 index, rebuilt over eligible (non-future) records.
+
+    Equal scores keep the given order. With `recency`, they go by its values instead, highest first.
+    """
     if not documents:
         return []
     counts = [Counter(words(d)) for d in documents]
@@ -35,7 +42,11 @@ def rank(query: str, documents: list[str]) -> list[int]:
                 idf = math.log(1 + (len(documents) - dfs[term] + .5) / (dfs[term] + .5))
                 score += idf * tf * 2.2 / (tf + 1.2 * (.25 + .75 * lengths[i] / average))
         scores.append(score)
-    return sorted(range(len(documents)), key=lambda i: (-scores[i], i))
+    if recency is None:
+        return sorted(range(len(documents)), key=lambda i: (-scores[i], i))
+    # Both sorts are stable, so documents with equal scores and recency also keep the given order.
+    newest_first = sorted(range(len(documents)), key=lambda i: recency[i], reverse=True)
+    return sorted(newest_first, key=lambda i: -scores[i])
 
 
 def known_facts(facts: list[Fact], cutoff: str | None) -> list[Fact]:
@@ -69,6 +80,16 @@ def applicable(chain: list[Fact], target: str | None) -> list[Fact]:
                 state = None
     values = ([state] if state else []) + list(events.values())
     return [f for f in values if not target or not f.valid_to or target < f.valid_to]
+
+
+def recency(fact: Fact) -> tuple[str, int]:
+    """When a record was observed, then its place in the stream. Records with no date count as oldest."""
+    return fact.observed_at or '', fact.ordinal
+
+
+def in_force(fact: Fact, date: str | None) -> bool:
+    """Both dates are known and valid_from <= date < valid_to."""
+    return bool(date and fact.valid_from and fact.valid_to and fact.valid_from <= date < fact.valid_to)
 
 
 def validate_store_budget(value: int | None) -> None:
@@ -175,18 +196,36 @@ class MemoryBackend(Protocol):
 
 class FactCanvas:
     def __init__(self, history: History, facts: list[Fact], counter: TokenCounter,
-                 memory_tokens=2048, top_k=8, raw_chunk_chars=4000, *, storage_bytes=None):
+                 memory_tokens=2048, top_k=8, raw_chunk_chars=4000, *, storage_bytes=None,
+                 retrieval='standard'):
         self.history, self.facts, self.counter = history, tuple(facts), counter
         self.budget, self.top_k, self.raw_chunk_chars = memory_tokens, top_k, raw_chunk_chars
+        if retrieval not in RETRIEVAL_MODES:
+            raise ValueError('retrieval must be one of ' + ', '.join(RETRIEVAL_MODES))
+        self.retrieval = retrieval
         validate_store_budget(storage_bytes)
         self.storage_bytes = storage_bytes
         self.replay: RetentionReplay | None = None
         if top_k < 1:
             raise ValueError('top_k must be positive')
 
+    def _pinned_keys(self, groups, query, docs, keys, plan, target, date) -> list[tuple]:
+        """R1: keys of up to 4 records C2 would show that are in force on `date`, then BM25 order."""
+        def shown_by_c2(chain):
+            return (f for f in (chain if plan.mode == 'history' else applicable(chain, target))
+                    if f.operation != 'retract')
+
+        current = sorted((f for key in keys for f in shown_by_c2(groups[key]) if in_force(f, date)),
+                         key=recency, reverse=True)
+        pinned = list(dict.fromkeys(f.key for f in current[:MAX_PINNED_RECORDS]))
+        ranked = [keys[i] for i in rank(query, docs, [max(map(recency, groups[key])) for key in keys])]
+        return (pinned + [key for key in ranked if key not in pinned])[:self.top_k]
+
     def retrieve(self, query: str, plan: QueryPlan, condition: str, cutoff: str | None) -> MemoryView:
         if condition not in CONDITIONS:
             raise ValueError(f'Unknown memory condition: {condition}')
+        if self.retrieval != 'standard' and condition != 'C2' and condition not in RETENTION_CONDITIONS:
+            raise ValueError(f'retrieval = "{self.retrieval}" is only defined for C2 conditions')
         cutoff = timestamp(cutoff)
         stored_bytes = None
         evicted_records = None
@@ -215,7 +254,10 @@ class FactCanvas:
         if condition in {'C0', 'C1', 'C2', 'C3'}:
             keys = sorted(groups)
             docs = [' '.join(f'{f.entity} {f.attribute} {f.scope} {f.value}' for f in groups[k]) for k in keys]
-            candidate_keys = [keys[i] for i in rank(query, docs)[:self.top_k]]
+            if self.retrieval == 'pinned':
+                candidate_keys = self._pinned_keys(groups, query, docs, keys, plan, target, cutoff)
+            else:
+                candidate_keys = [keys[i] for i in rank(query, docs)[:self.top_k]]
             if condition == 'C0':
                 # Same key candidates, relevance-only ranking within candidate facts.
                 candidate = [f for key in candidate_keys for f in groups[key]]
