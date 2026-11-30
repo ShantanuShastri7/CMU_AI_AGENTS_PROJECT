@@ -10,8 +10,10 @@
 # results/pipeline_fix/frozen.json. The data are used as committed, never generated here.
 # R0+E0 runs first and R1+E1 second, for the primary tests, so every config shares one extraction
 # per prompt. Requests are sent by WORKERS parallel processes over SHARDS pieces
-# (scripts/warm_cache.py), then each official run replays them in order. After every attempt at a
-# step, trust_curve_usage.py stops the script if a spending cap is reached. If answers failed,
+# (scripts/warm_cache.py), then each official run replays them in order. Requests that were lost
+# (for example, timed out) are first sent again in parallel, at most twice, because the official run
+# would send them one at a time. After every attempt at a step, trust_curve_usage.py stops the
+# script if a spending cap is reached. If answers failed,
 # retry_extraction.py removes saved extraction replies that failed validation (at most 10 rounds per
 # message) and the step is rerun. If it finds nothing to remove, the step is rerun at most twice.
 # LABEL names the run folder. Rerunning the same command resumes. Needs an .env with CBT_BASE_URL
@@ -21,7 +23,7 @@ set -euo pipefail
 split="${1:-}"
 label="${2:-}"
 if [[ ( "$split" != development && "$split" != test ) || -z "$label" ]]; then
-    sed -n '2,19p' "$0" >&2
+    sed -n '2,21p' "$0" >&2
     exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -37,16 +39,35 @@ check_spending() {
     python3 scripts/trust_curve_usage.py --runs runs/pipeline_fix --cap-calls 40000 --cap-dollars 15 --check
 }
 
+send() {  # config name, extra arguments. Sends what is missing in parallel and keeps every summary.
+    local config="$1" work="$root/warm/$1"
+    shift
+    python3 scripts/warm_cache.py --config "configs/pipeline_fix/${config}.toml" --env-file .env --data "$data" "$@" \
+        --cache "$cache" --work-dir "$work" --shards "$shards" --workers "$workers" || return 1
+    cp "$work/warm_summary.json" "$work/warm_summary-$(date '+%H%M%S').json"
+}
+
+lost_requests() {  # config name. Did the last send fail for any reason other than an invalid extraction reply?
+    python3 - "$root/warm/$1/warm_summary.json" <<'PY'
+import json, sys
+failures = json.load(open(sys.argv[1]))['failures']
+sys.exit(not any('Extraction failed for source' not in failure for failure in failures))
+PY
+}
+
 step() {  # config name, extra arguments such as --selection FILE...
-    local config="$1" plain=0 try
+    local config="$1" plain=0 try again
     shift
     local toml="configs/pipeline_fix/${config}.toml"
     # 10 extraction rounds, 2 other reruns and the first run. The inner checks stop it earlier.
     for try in $(seq 1 13); do
         echo "== $(date '+%H:%M:%S') $config: sending requests (try $try)"
-        python3 scripts/warm_cache.py --config "$toml" --env-file .env --data "$data" "$@" --cache "$cache" \
-            --work-dir "$root/warm/$config" --shards "$shards" --workers "$workers" || return 1
-        cp "$root/warm/$config/warm_summary.json" "$root/warm/$config/warm_summary-try$try.json" || return 1
+        send "$config" "$@" || return 1
+        for again in 1 2; do
+            lost_requests "$config" || break
+            echo "== $(date '+%H:%M:%S') $config: sending lost requests again ($again of 2)"
+            send "$config" "$@" || return 1
+        done
         if python3 -m memory_canvas run --config "$toml" --env-file .env --data "$data" "$@" \
             --run-dir "$root/$config" --cache "$cache" --retry-errors | tail -6; then
             check_spending || return 1

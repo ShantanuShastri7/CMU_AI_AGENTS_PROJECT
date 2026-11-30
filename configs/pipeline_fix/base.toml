@@ -10,3 +10,8 @@ extends = "../freshness/baseline.toml"
 conditions = ["C2"]
 # A text reply that is cut off before any text counts as a wrong answer instead of stopping the run.
 keep_unfinished_text = true
+
+[models.reader]
+# How long to wait for a reply, for every role (phase 2: 120 seconds). Some extraction replies need
+# longer (decision_log.md, section 3). This is not part of a request or its cache key.
+timeout = 600

@@ -12,8 +12,11 @@ attempts). The official replays are scaled from development. The choice is the l
 and 10 whose estimated test time is at most 4 hours, and whose calls and cost, added to what phase 4
 has already used, stay under 40,000 calls and $15. Nothing here reads a score.
 
-    python3 scripts/pipeline_size.py --root runs/pipeline_fix/development-r1 \\
-        --output results/pipeline_fix/sizing.json
+    python3 scripts/pipeline_size.py --root runs/pipeline_fix/development-r2 \\
+        --earlier runs/pipeline_fix/development-r1 --output results/pipeline_fix/sizing.json
+
+--root is the official development run. Runs given with --earlier were stopped before it. Their
+attempts and time also count toward the speed and the ratio of attempts to replies.
 """
 import argparse
 import json
@@ -41,14 +44,17 @@ def mean_usage(usages: list[dict]) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--root', type=Path, required=True, help='The development run folder')
+    parser.add_argument('--root', type=Path, required=True, help='The official development run folder')
+    parser.add_argument('--earlier', type=Path, action='append', default=[], help='A stopped development run folder')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
 
     # Each entry in invocations.jsonl is one session of a piece or an official run, including reruns.
-    pieces = [i for config in CONFIGS for p in (args.root / 'warm' / config).glob('shard-*/invocations.jsonl')
-              for i in read_results(p)]
-    official = [i for config in CONFIGS for i in read_results(args.root / config / 'invocations.jsonl')]
+    roots = [args.root, *args.earlier]
+    pieces = [i for root in roots for config in CONFIGS
+              for p in (root / 'warm' / config).glob('shard-*/invocations.jsonl') for i in read_results(p)]
+    official = [i for root in roots for config in CONFIGS for i in read_results(root / config / 'invocations.jsonl')]
+    replays = [i for config in CONFIGS for i in read_results(args.root / config / 'invocations.jsonl')]
     attempts, busy = (sum(i[key] for i in pieces) for key in ('physical_api_attempts', 'seconds'))
     seconds_per_attempt = busy / attempts
     from_development = MARGIN * TEST_WORKERS / seconds_per_attempt
@@ -70,7 +76,7 @@ def main() -> int:
     returned += sum(u['attempts'] for u in extraction.values()) * timelines
     sent = attempts + sum(i['physical_api_attempts'] for i in official)
     overhead = max(1.0, sent / returned)
-    serial_seconds = sum(i['seconds'] for i in official)
+    serial_seconds = sum(i['seconds'] for i in replays)
     usage_file = args.root / 'usage_now.json'
     subprocess.run([sys.executable, str(ROOT / 'scripts/trust_curve_usage.py'), '--runs', str(args.root.parent),
                     '--json', str(usage_file)], check=True, stdout=subprocess.DEVNULL)

@@ -152,3 +152,26 @@ measure run-to-run noise.
   fails for any other reason, such as a lost connection, it is rerun at most twice. Then the script stops.
 - **Spending** is checked after every step. The script stops once 40,000 calls or $15 is reached, counting every
   attempt in development and the test.
+
+## 3. Development run r1 was stopped, and one bug was fixed (29 November, 21:02 EST)
+
+- **What happened.** Development run `development-r1` started at 20:37 EST. In its first step (R0+E0), the
+  extraction of one of the 20 timelines failed. The official run then sent the failed request again, and it
+  failed again. Both times, all 5 attempts at it reached the 120-second time limit. The run was
+  stopped at 21:02, during a third try that could only have failed in the same way.
+- **Cause.** The request was for an "extended" timeline's message ("I extended the same … trip …"). The model's
+  first reply was cut off at 2,048 tokens. The retry, with a limit of 8,192 tokens, took longer than 120 seconds
+  every time, so running it again could not help. The test's "extended" timelines would probably have hit the same
+  problem. The other 19 timelines were extracted. Over the whole step, an attempt took 19 seconds on average,
+  including the failed ones.
+- **Fix.** All phase 4 configs now wait up to 600 seconds for a reply (`timeout = 600` in
+  `configs/pipeline_fix/base.toml`). The limit is not part of a request or its cache key, so no request changes
+  and saved replies still count. Phase 2's configs still use 120 seconds.
+- **Run script.** Lost requests, such as timeouts, are now sent again in parallel, at most twice, before the
+  official run. Before, only the official run resent them, one at a time. The other rules in section 2 are
+  unchanged.
+- **Next run.** Changing the config needs a new run folder, so the official development run is `development-r2`.
+  It reuses r1's saved replies. Both runs' attempts and time count toward spending and the time estimate. One
+  request was still in progress when r1 was stopped, so it is in no usage record.
+- **What had been read:** statuses, error messages, timings, token counts, and the extraction requests of the
+  timeline that failed. No answers or scores.
