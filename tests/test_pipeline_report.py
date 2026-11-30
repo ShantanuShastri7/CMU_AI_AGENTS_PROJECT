@@ -405,7 +405,7 @@ class ReportTests(unittest.TestCase):
             for option, value in options.items():
                 if option != 'conditions':
                     self.assertIn(f'`{option} = {json.dumps(value)}`', line)
-        self.assertIn('| Extraction: not extracted as one record | 7 (100.0%) | 0 (0.0%) |', sections['causes_single'])
+        self.assertIn('| Extraction: no single record had what was needed | 7 (100.0%) | 0 (0.0%) |', sections['causes_single'])
 
 
 if __name__ == '__main__':

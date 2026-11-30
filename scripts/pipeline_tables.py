@@ -22,7 +22,7 @@ STORE_LABEL = {config: '2,400 bytes' if config.startswith('store2400') else 'Ful
 MEASURE = {'full_timeline': 'Full timeline', 'before': 'Before', 'during': 'During', 'after': 'After',
            'action': 'All action probes', 'stale_call': 'Stale calls', 'clarification': 'Asked',
            'historical': 'Historical recall', 'durable': 'Durable recall'}
-STEP = {'extraction': 'Extraction: not extracted as one record', 'evicted': 'Storage: evicted',
+STEP = {'extraction': 'Extraction: no single record had what was needed', 'evicted': 'Storage: evicted',
         'ranking': 'Retrieval: not in the top 8 keys', 'date_check': "Retrieval: hidden by C2's date check",
         'packing': 'Retrieval: did not fit the prompt budget', 'reader': 'Reader: it was shown'}
 

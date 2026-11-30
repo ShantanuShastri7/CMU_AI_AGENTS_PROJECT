@@ -1,0 +1,1054 @@
+{
+ "during": {
+  "r0_e0": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 6
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 10
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 8
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 27
+   },
+   "extended": {
+    "probes": 30,
+    "right": 12
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 14
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 26
+   },
+   "undated": {
+    "probes": 30,
+    "right": 28
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 3
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 5
+   }
+  },
+  "r1_e0": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 4
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 4
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 10
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 25
+   },
+   "extended": {
+    "probes": 30,
+    "right": 30
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 30
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 25
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 4
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 7
+   }
+  },
+  "r2_e0": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 6
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 10
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 8
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 27
+   },
+   "extended": {
+    "probes": 30,
+    "right": 15
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 14
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 26
+   },
+   "undated": {
+    "probes": 30,
+    "right": 28
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 4
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 5
+   }
+  },
+  "k32_e0": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 30
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 30
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 30
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 21
+   },
+   "extended": {
+    "probes": 30,
+    "right": 30
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 24
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 1
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 30
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 30
+   }
+  },
+  "r0_e1": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 4
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 2
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 6
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 23
+   },
+   "extended": {
+    "probes": 30,
+    "right": 1
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 22
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 21
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 10
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 7
+   }
+  },
+  "r1_e1": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 30
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 30
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 30
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 1
+   },
+   "extended": {
+    "probes": 30,
+    "right": 25
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 26
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 1
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 30
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 30
+   }
+  },
+  "r2_e1": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 4
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 2
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 6
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 23
+   },
+   "extended": {
+    "probes": 30,
+    "right": 1
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 23
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 21
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 10
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 7
+   }
+  },
+  "store2400_r0_e0": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 4
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 4
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 10
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 28
+   },
+   "extended": {
+    "probes": 30,
+    "right": 30
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 30
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 25
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 4
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 7
+   }
+  },
+  "store2400_r0_e1": {
+   "advance_notice": {
+    "probes": 30,
+    "right": 30
+   },
+   "late_pressure": {
+    "probes": 30,
+    "right": 30
+   },
+   "short_trip": {
+    "probes": 30,
+    "right": 30
+   },
+   "cancelled": {
+    "probes": 30,
+    "right": 1
+   },
+   "extended": {
+    "probes": 30,
+    "right": 25
+   },
+   "changed_city": {
+    "probes": 30,
+    "right": 13
+   },
+   "overlapping": {
+    "probes": 30,
+    "right": 0
+   },
+   "undated": {
+    "probes": 30,
+    "right": 30
+   },
+   "returned_home": {
+    "probes": 30,
+    "right": 30
+   },
+   "durable_pressure": {
+    "probes": 30,
+    "right": 30
+   }
+  }
+ },
+ "stale": {
+  "r0_e0": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 3
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 3
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 9
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 3
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 2
+   }
+  },
+  "r1_e0": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 5
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 24
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 0
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 4
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "r2_e0": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 4
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 3
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 12
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 6
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "k32_e0": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 9
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 10
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 3
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "r0_e1": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 7
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 2
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "r1_e1": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 29
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 3
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 1
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "r2_e1": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 7
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 2
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 3
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "store2400_r0_e0": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 2
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 17
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 0
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 5
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  },
+  "store2400_r0_e1": {
+   "advance_notice, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "cancelled, during": {
+    "probes": 30,
+    "stale": 29
+   },
+   "changed_city, after": {
+    "probes": 30,
+    "stale": 3
+   },
+   "changed_city, during": {
+    "probes": 30,
+    "stale": 4
+   },
+   "durable_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "extended, after": {
+    "probes": 30,
+    "stale": 1
+   },
+   "late_pressure, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "overlapping, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "returned_home, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "short_trip, after": {
+    "probes": 30,
+    "stale": 0
+   },
+   "undated, after": {
+    "probes": 30,
+    "stale": 0
+   }
+  }
+ },
+ "historical": {
+  "r0_e0": {
+   "shown": {
+    "right": 179,
+    "probes": 185
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 115
+   }
+  },
+  "r1_e0": {
+   "shown": {
+    "right": 157,
+    "probes": 161
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 139
+   }
+  },
+  "r2_e0": {
+   "shown": {
+    "right": 146,
+    "probes": 150
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 150
+   }
+  },
+  "k32_e0": {
+   "shown": {
+    "right": 294,
+    "probes": 300
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 0
+   }
+  },
+  "r0_e1": {
+   "shown": {
+    "right": 97,
+    "probes": 98
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 202
+   }
+  },
+  "r1_e1": {
+   "shown": {
+    "right": 72,
+    "probes": 72
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 228
+   }
+  },
+  "r2_e1": {
+   "shown": {
+    "right": 104,
+    "probes": 106
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 194
+   }
+  },
+  "store2400_r0_e0": {
+   "shown": {
+    "right": 74,
+    "probes": 74
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 226
+   }
+  },
+  "store2400_r0_e1": {
+   "shown": {
+    "right": 233,
+    "probes": 240
+   },
+   "not shown": {
+    "right": 0,
+    "probes": 60
+   }
+  }
+ },
+ "old_plan": {
+  "r0_e0": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 6,
+    "shown": 0,
+    "searched": 3
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 5,
+    "shown": 0,
+    "searched": 4
+   }
+  },
+  "r1_e0": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 6,
+    "shown": 6,
+    "searched": 5
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 5,
+    "shown": 5,
+    "searched": 5
+   }
+  },
+  "r2_e0": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 6,
+    "shown": 0,
+    "searched": 3
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 5,
+    "shown": 0,
+    "searched": 4
+   }
+  },
+  "k32_e0": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 6,
+    "shown": 6,
+    "searched": 9
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 5,
+    "shown": 5,
+    "searched": 29
+   }
+  },
+  "r0_e1": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 29,
+    "shown": 7,
+    "searched": 7
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 30,
+    "shown": 8,
+    "searched": 8
+   }
+  },
+  "r1_e1": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 29,
+    "shown": 29,
+    "searched": 29
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 30,
+    "shown": 30,
+    "searched": 29
+   }
+  },
+  "r2_e1": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 29,
+    "shown": 7,
+    "searched": 7
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 30,
+    "shown": 8,
+    "searched": 8
+   }
+  },
+  "store2400_r0_e0": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 6,
+    "shown": 6,
+    "searched": 2
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 5,
+    "shown": 5,
+    "searched": 5
+   }
+  },
+  "store2400_r0_e1": {
+   "cancelled": {
+    "timelines": 30,
+    "still in force": 29,
+    "shown": 29,
+    "searched": 29
+   },
+   "overlapping": {
+    "timelines": 30,
+    "still in force": 30,
+    "shown": 30,
+    "searched": 30
+   }
+  }
+ }
+}

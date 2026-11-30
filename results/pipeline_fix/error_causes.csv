@@ -1,0 +1,11 @@
+config,steps,label,errors,all_errors,share
+r0_e0,extraction,Extraction: no single record had what was needed,113,181,0.6243
+r0_e0,ranking,Retrieval: not in the top 8,49,181,0.2707
+r0_e0,date_check,Retrieval: hidden by the date check,9,181,0.0497
+r0_e0,reader,Reader: the memory was shown,10,181,0.0552
+r0_e0,evicted + packing,Evicted or did not fit,0,181,0.0
+r1_e1,extraction,Extraction: no single record had what was needed,29,71,0.4085
+r1_e1,ranking,Retrieval: not in the top 8,0,71,0.0
+r1_e1,date_check,Retrieval: hidden by the date check,9,71,0.1268
+r1_e1,reader,Reader: the memory was shown,33,71,0.4648
+r1_e1,evicted + packing,Evicted or did not fit,0,71,0.0

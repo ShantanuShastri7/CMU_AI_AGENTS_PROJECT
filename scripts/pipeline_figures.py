@@ -42,7 +42,7 @@ PANELS = (('full_timeline', 'Full timeline', 'all three action probes right'),
           ('during', 'During the trip', 'that one probe right'))
 # step -> (legend label, colour, label colour inside the segment). Steps not listed are folded into OTHER_STEPS.
 SEGMENTS = (
-    (('extraction',), 'Extraction: trip not in one dated record', '#257de0', '#ffffff'),
+    (('extraction',), 'Extraction: no single record had what was needed', '#257de0', '#ffffff'),
     (('ranking',), 'Retrieval: not in the top 8', '#f47230', '#ffffff'),
     (('date_check',), 'Retrieval: hidden by the date check', '#00b894', '#ffffff'),
     (('reader',), 'Reader: the memory was shown', '#f2a600', '#0b0b0b'),
