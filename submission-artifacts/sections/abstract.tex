@@ -1,0 +1,21 @@
+\begin{abstract}
+Long-term memory can fail because the wrong version is selected, a useful
+plan is evicted, an unannounced change is missed, or a reader trusts stale
+evidence. We study these four decisions through a shared fact-memory
+architecture and complementary evaluations, with matched controls within
+each study. On 100 controlled-update questions sharing one context,
+selective version retrieval scores 45\%, versus 15\% for append-only facts
+and 44\% for overwriting; on 50 conversational histories it scores 32\%,
+below overwriting at 38\%. Under storage pressure, protecting upcoming
+plans adds 3--4 percentage points in full-timeline success, with intervals
+including zero. Predicted lifetimes improve masked-update Memora results,
+but the added benefit of version chains depends on the reader, and hard
+expiry harms stated-update accuracy on transfer. When the needed memory is
+shown in synthetic tool-choice probes, a freshness hint reduces stale calls
+from 34.1\% to 4.5\%, whereas a time label alone raises them to 59.5\%.
+Extraction and retrieval fixes improve trip decisions while damaging
+historical recall and cancellation handling. Together, these studies show
+why memory correctness requires separate tests of retention, applicability,
+evidence exposure and reader behavior; gains at one stage do not establish
+a reliable combined system.
+\end{abstract}

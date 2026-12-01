@@ -1,0 +1,17 @@
+[
+  {
+    "file": "LIFETIME_MEMORY_TEAM_HANDOFF.md",
+    "sha256": "f9fd2b6d5c4bdc2d7027a73f734c17848fb314a0527b73c0bc4f74949f9436c7",
+    "evidence": "author-supplied handoff; raw results not present in this workspace"
+  },
+  {
+    "file": "MEMORY_RETENTION_TEAM_HANDOFF.md",
+    "sha256": "665565e65301c7b743105b8e96eec0af50a8624f9ac45e9221a0bc3baf3d4eda",
+    "evidence": "author-supplied handoff; raw results not present in this workspace"
+  },
+  {
+    "file": "READER_FRESHNESS_TEAM_HANDOFF.md",
+    "sha256": "db472c0f3acdabb709d68859e0066edc06454ad972fd73a2be222a0a38ab317d",
+    "evidence": "author-supplied handoff; raw results not present in this workspace"
+  }
+]

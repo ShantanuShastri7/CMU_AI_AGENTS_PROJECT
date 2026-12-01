@@ -1,0 +1,12 @@
+# First live development run: raw-text BM25 retrieval, no fact-extraction calls.
+# To switch providers, change extends to fireworks.toml or modal_a2.toml.
+# first_versioning.toml inherits this choice automatically.
+extends = "base.toml"
+
+[experiment]
+conditions = ["raw_rag"]
+
+[budget]
+# Per invocation, including HTTP retries. These are not dollar spending caps.
+max_api_attempts = 30
+max_reserved_tokens = 100000

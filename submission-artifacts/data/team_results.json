@@ -1,0 +1,72 @@
+{
+  "evidence_note": "Transcribed from the three checksummed teammate handoffs. Author-reported results, not locally rerun or independently recounted. Do not pool rates across studies.",
+  "lifetime": {
+    "source": "sources/LIFETIME_MEMORY_TEAM_HANDOFF.md",
+    "table": "E13; 1700 held-out Memora pairs, five test personas; pair-level 95% intervals",
+    "rows": [
+      {"label": "C0", "deepseek": 56.4, "glm": 47.5},
+      {"label": "C3", "deepseek": 53.6, "glm": 47.1},
+      {"label": "C0 + kind lifetime", "deepseek": 75.4, "glm": 91.1},
+      {"label": "C3 + kind lifetime", "deepseek": 88.0, "glm": 90.6},
+      {"label": "C0 + word lifetime", "deepseek": 69.1, "glm": 69.6},
+      {"label": "C3 + word lifetime", "deepseek": 69.1, "glm": 68.8},
+      {"label": "Category cutoff (no reader)", "deepseek": 93.6, "glm": 93.6}
+    ],
+    "kind_chain_gain": {"deepseek": 12.6, "deepseek_ci": [11.2,14.0], "glm": -0.5, "glm_ci": [-1.0,-0.0]},
+    "unparsed_glm": 412,
+    "transfer": {
+      "table": "E7; 32 held-out facts, 96 questions; reader 1",
+      "rows": [
+        {"label":"C3", "stale":65.6,"doubt":34.4,"stated":59.4,"pair":50.0},
+        {"label":"Word, hard", "stale":34.4,"doubt":56.2,"stated":31.2,"pair":54.7},
+        {"label":"Word, soft", "stale":62.5,"doubt":34.4,"stated":50.0,"pair":51.6},
+        {"label":"Kind, hard", "stale":9.4,"doubt":84.4,"stated":12.5,"pair":53.1},
+        {"label":"Kind, soft", "stale":59.4,"doubt":37.5,"stated":53.1,"pair":51.6},
+        {"label":"Tuned, hard", "stale":18.8,"doubt":59.4,"stated":25.0,"pair":60.9},
+        {"label":"Tuned, soft", "stale":53.1,"doubt":40.6,"stated":53.1,"pair":53.1}
+      ]
+    }
+  },
+  "retention": {
+    "source": "sources/MEMORY_RETENTION_TEAM_HANDOFF.md",
+    "table": "Section 3; 100 held-out timelines, 500 probes per configuration; GLM on Fireworks",
+    "rows": [
+      {"budget":"Full","policy":"C2","timeline":38,"during":49,"historical":69,"durable":100,"stale":16,"bytes":4417,"reader_in":1294},
+      {"budget":"900","policy":"Recency","timeline":45,"during":49,"historical":11,"durable":43,"stale":4,"bytes":681,"reader_in":493},
+      {"budget":"900","policy":"Active","timeline":45,"during":50,"historical":14,"durable":42,"stale":4,"bytes":683,"reader_in":493},
+      {"budget":"900","policy":"Upcoming + active","timeline":48,"during":54,"historical":22,"durable":42,"stale":4,"bytes":691,"reader_in":490},
+      {"budget":"2400","policy":"Recency","timeline":38,"during":48,"historical":15,"durable":89,"stale":11,"bytes":2241,"reader_in":1062},
+      {"budget":"2400","policy":"Active","timeline":39,"during":50,"historical":17,"durable":89,"stale":11,"bytes":2244,"reader_in":1063},
+      {"budget":"2400","policy":"Upcoming + active","timeline":43,"during":54,"historical":23,"durable":89,"stale":12,"bytes":2236,"reader_in":1048}
+    ],
+    "contrasts": [
+      {"budget":900,"active":45,"upcoming_active":48,"delta":3,"ci":[-3,9]},
+      {"budget":2400,"active":39,"upcoming_active":43,"delta":4,"ci":[0,9]}
+    ],
+    "calls":2364,"input_tokens":1695798,"output_tokens":622600
+  },
+  "reader": {
+    "source": "sources/READER_FRESHNESS_TEAM_HANDOFF.md",
+    "table": "Phase 3; 1280 synthetic stories; 1280 stale-call and 1120 over-asking probes; GLM on Sail",
+    "rows": [
+      {"label":"Baseline","stale_n":437,"stale_d":1280,"ask_n":9,"ask_d":1120},
+      {"label":"Label","stale_n":762,"stale_d":1280,"ask_n":5,"ask_d":1120},
+      {"label":"Hint","stale_n":29,"stale_d":1280,"ask_n":22,"ask_d":1120},
+      {"label":"Label + hint","stale_n":58,"stale_d":1280,"ask_n":16,"ask_d":1120},
+      {"label":"Label + hint, no tool cue","stale_n":225,"stale_d":1280,"ask_n":3,"ask_d":1120}
+    ],
+    "pipeline": {
+      "table":"Phase 4; 300 fresh timelines per configuration; GLM on Sail",
+      "rows":[
+        {"label":"R0 + E0","timeline":119,"during":139,"historical":179,"stale":26},
+        {"label":"R1 + E0","timeline":138,"during":169,"historical":157,"stale":34},
+        {"label":"R0 + E1","timeline":123,"during":126,"historical":97,"stale":10},
+        {"label":"R1 + E1","timeline":226,"during":233,"historical":72,"stale":34},
+        {"label":"K32 + E0","timeline":242,"during":256,"historical":294,"stale":25}
+      ],
+      "gain":35.7,"gain_ci":[26.3,43.7],
+      "cancelled_uncertain_baseline_correct":53,"cancelled_uncertain_fixed_correct":2,"cancelled_uncertain_n":60
+    },
+    "phases_2_to_4_calls":122358,"phases_2_to_4_input_tokens":172357053,"phases_2_to_4_output_tokens":33126519
+  }
+}

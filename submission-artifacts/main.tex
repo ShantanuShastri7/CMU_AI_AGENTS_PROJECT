@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+% Official ACL formatting, non-anonymous with page numbers for course review.
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{url}
+\newcommand{\canvas}{\textsc{Versioned Fact Canvas}}
+\newcommand{\lme}{LongMemEval-S}
+\newcommand{\fc}{FactConsolidation}
+\newcommand{\draftnote}[1]{\par\noindent\textcolor{blue!65!black}{\textbf{Draft integration note.} #1}\par}
+\title{When Should an Agent Trust Its Memory?\\
+Versioning, Retention, Lifetime Prediction, and Reader Freshness}
+\input{authors}
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/data}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/limitations}
+\input{sections/ethics}
+\input{sections/contributions}
+\label{page:mainend}
+\clearpage
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

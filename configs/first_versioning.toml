@@ -1,0 +1,11 @@
+# Same reader, prompts, retrieval budget and data selection as first_baseline.
+# Use with the short FactConsolidation DEVELOPMENT sample first.
+# Bounded extraction repair and truncation splitting are inherited from base.toml.
+extends = "first_baseline.toml"
+
+[experiment]
+conditions = ["C0", "C2"]
+
+[budget]
+max_api_attempts = 100
+max_reserved_tokens = 250000

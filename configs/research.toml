@@ -1,0 +1,32 @@
+# Shared reader/extractor settings for every research condition.
+# Sail uses the OPENAI_* settings in your existing A1 .env.
+# Judging is separately configured in research_judge_fireworks.toml.
+extends = "base.toml"
+
+[experiment]
+integration = "inject"
+planner = "rules"
+replicates = 1
+memory_tokens = 2048
+top_k = 8
+save_context = true
+# Preserve a repeatedly failing leaf as explicitly unresolved verbatim evidence.
+# Applied to the common ingestion stage for every C condition; rates are audited.
+extraction_failure_policy = "source_excerpt"
+# Execution concurrency only; request identity and fact source order are preserved.
+extraction_workers = 8
+
+[models.reader]
+max_tokens = 1024
+cache_namespace = "research-sail-direct-v2"
+
+# DeepSeek can otherwise exhaust a small output cap on reasoning before
+# returning answer text. This is inherited by the common extractor too.
+[models.reader.extra_body]
+reasoning_effort = "none"
+
+[budget]
+# Per invocation, including retries. Repeat the same command to resume.
+# Token reservations are estimates, not provider dollar limits.
+max_api_attempts = 500
+max_reserved_tokens = 2000000

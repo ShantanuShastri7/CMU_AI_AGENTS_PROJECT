@@ -1,0 +1,29 @@
+\section{Related Work}
+\paragraph{Structured and evolving memory.}
+MemGPT manages memory across tiers beyond a model's immediate context
+\citep{packer2023memgpt}. A-MEM maintains structured, linked memory notes
+\citep{xu2025amem}, while Zep models temporal relationships
+\citep{rasmussen2025zep}. FlexA-Mem distinguishes archived information from
+the memory rendered under a budget \citep{xu2026flexamem}. Our archive/view
+split and retention policies build on these general concerns. We do not
+claim that version storage, temporal metadata, or selective rendering is
+individually novel.
+
+\paragraph{Duration and freshness.}
+ScrubJay-MEM studies content-dependent perishability and episodic memory
+\citep{bhandari2026scrubjay}. UDS-Time supplies human event-duration
+annotations \citep{vashishtha2019time}; event duration, however, need not
+equal how long a personal assertion remains true. We test that transfer
+explicitly through word priors, record-type lifetimes and reader-facing
+freshness cues. A clarification tool is evaluated as an offline action
+choice, not as an implemented conversation with a real user.
+
+\paragraph{Evaluation.}
+LongMemEval tests memory over dated conversations, including updates and
+temporal questions \citep{wu2025longmemeval}. MemoryAgentBench includes
+incremental memory competencies \citep{hu2025memoryagentbench}. Memora
+emphasizes evolving personal histories and obsolete information
+\citep{uddin2026memora}. We use selected benchmark data and derived tests,
+not all upstream evaluation pipelines. In particular, our masked Memora
+pairs use balanced accuracy rather than the release's FAMA score.
+Published aggregate scores are not matched baselines for our subsets.

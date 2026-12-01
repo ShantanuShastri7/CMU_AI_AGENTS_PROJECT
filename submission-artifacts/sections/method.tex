@@ -1,0 +1,106 @@
+\section{Method}
+\subsection{Shared records and version selection}
+A fact stores entity, attribute, value, scope, operation, source, verbatim
+quote, ordinal, observation timestamp and optional validity interval.
+The canonical key is
+\begin{equation}
+k(f)=(\operatorname{entity}(f),\operatorname{attribute}(f),\operatorname{scope}(f)).
+\end{equation}
+Conservative normalization joins mechanical variants and a fixed alias map,
+not arbitrary semantic equivalents. Observation cutoffs prevent future
+messages from entering a read. Effective time defaults to observation time
+and then ordinal. \texttt{set} replaces exclusive state, \texttt{add}
+retains coexisting events, and \texttt{retract} removes a specified value.
+The resolver chooses latest state before checking its exclusive end date,
+preventing overwritten values from reviving after expiry.
+
+\input{tables/policies}
+
+C0--C3 share extraction in the versioning study
+(Table~\ref{tab:policies}). BM25 ($k_1=1.2,b=0.75$) selects up to eight
+keys or source passages. A rule planner chooses current, history or
+explicit ISO-date point-in-time reads. Complete blocks are packed within
+2,048 estimated tokens (UTF-8 bytes divided by four, rounded upward).
+C1 ranks a snapshot while C2/C3 rank archived keys; C0/C2 also differ in
+ordering and labels. Comparisons therefore evaluate complete policies,
+not pure causal effects of archive retention.
+
+Extraction sees sources but no questions/answers. It validates JSON, dates
+and verbatim quotations; a quotation establishes provenance, not full
+semantic entailment. Versioning chunks target 6,000 characters, with bounded
+repair/splitting. Exhausted leaves become explicitly unresolved source
+passages. The store is consequently hybrid. The reader receives one
+injected view and answers once; this study is a memory component evaluation,
+not an interactive tool-agent rollout.
+
+\subsection{Retention under a byte cap}
+On overflow, retention ranks whole version chains, retaining those that fit
+the serialized UTF-8 byte allowance. Chain-level eviction avoids reviving
+an old value by dropping only its correction. Recency prioritizes newer
+chains. Active-only first protects events whose extracted start/end window
+covers the current time. Upcoming-plus-active next protects future dated
+events, then falls back to recency. Only explicitly bounded extracted
+events receive protection; a future event is retained without becoming
+applicable early. Caps are 900/2,400 bytes, including quotes. All policies
+retain C2 reads and the same reader allowance. Full-archive C2 is a control.
+
+\subsection{Predicted lifetime}
+For a statement stored at $t_o$, the lifetime predictor supplies $\hat L$
+and an end estimate $\hat t_e=t_o+\hat L$. A UDS-Time head-verb prior uses
+training duration buckets and a log shift of 3.75 fitted on Memora dev.
+A per-kind predictor assigns development median lifetimes to seven Memora
+record types, with the type read from text. To-do/preference lifetimes are
+zero days; document/calendar/goal lifetimes are 1.5/4.5/6.5 days;
+expense/steps never end. A single tuned age cutoff and a rule using native
+Memora category fields are essential controls. Fitting holds out each dev
+persona, then freezes the final predictor before test.
+
+Hard expiry writes \texttt{valid\_to}; soft expiry appends a predicted date
+to the text without changing applicability. C0 plus expiry is lifetime-only;
+C3 plus expiry adds version chains/statuses. True end dates are diagnostic
+references using withheld information, not deployable predictors. Additional
+TF-IDF/logistic models test whether text gains exceed category shortcuts.
+
+\subsection{Reader cues and pipeline interventions}
+The tool-choice reader chooses \texttt{search\_restaurants(city)} or
+\texttt{clarify\_location()}; the harness scores the call without executing
+a restaurant search. A time label describes stated windows or says no end
+date was stated. A separate hint asks the reader to consider whether an
+undated situation still holds and to clarify if it likely does not.
+Label, hint, reliability wording and tool cue receive ablations.
+
+Phase 4 E1 adds an extraction instruction to bind a trip's place and dates
+in one record. R1 pins up to four keys with windows covering the question
+date and resolves equal scores newest-first. R2 substitutes terms from an
+LLM planner. K32 shows up to 32 keys, controlling for wider exposure.
+The original extractor/retriever are E0/R0. R1 uses the question date even
+for historical questions, an important limitation.
+
+\subsection{Models, scoring and uncertainty}
+Versioning uses Sail \path{deepseek/deepseek-v4-flash-0731}, temperature
+zero, reasoning off, 2,048 extractor/1,024 reader output tokens.
+FactConsolidation correctness is normalized reference-substring matching
+on the complete answer; it is not every upstream parsing step.
+LongMemEval uses the upstream rubric with Fireworks
+\path{accounts/fireworks/models/glm-5p3}, low reasoning, 4,096 output tokens.
+
+Retention uses Fireworks \path{accounts/fireworks/models/glm-5p3-flash}.
+Reader tool studies use Sail \path{zai-org/GLM-5.3-Flash}, default reasoning,
+256 output tokens with one 4,096-token retry for cutoffs. Lifetime Memora
+uses DeepSeek with reasoning off/256 output tokens and a second GLM reader
+with default reasoning/1,024 output tokens. The latter therefore tests a
+reader configuration, not only model identity. Most conditions have one
+replicate; selected reader subsets have three. No branch trains an LLM.
+
+Full-timeline success requires all three actions correct. Recall uses
+normalized exact match. Stale-call and false-doubt rates retain their
+study-specific annotated denominators. Memora balanced accuracy averages
+correct ended/holds decisions over matched pairs; unparsed replies count
+wrong. Hidden-fact pair score averages non-stale and non-false-doubt rates.
+
+Paired bootstrap intervals use 2,000 resamples at the context, timeline,
+story or fact unit. Memora reports five-persona cluster intervals and
+pair-level intervals, whose uncertainty differs. Reader tests use exact
+McNemar with prespecified Holm families; phase 3 tests day 21 while its
+reported rate differences span scored days. A nonsignificant harm test is
+not evidence of safety. Execution and billing accounting are separate.

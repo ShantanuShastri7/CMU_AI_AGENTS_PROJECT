@@ -1,0 +1,5 @@
+extends = "base.toml"
+
+[experiment]
+planner = "llm"
+# All conditions share the same question-only query plan. Cache avoids repeat calls.

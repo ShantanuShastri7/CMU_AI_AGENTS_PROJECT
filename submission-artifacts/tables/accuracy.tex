@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Policy & FactConsol. & LongMemEval \\
+ & $n=100$ & $n=50$ \\
+\midrule
+Raw RAG & 25 & 32 \\
+C0 & 15 & 34 \\
+C1 & 44 & \textbf{38} \\
+\textbf{C2} & \textbf{45} & 32 \\
+C3 & 41 & 32 \\
+\bottomrule
+\end{tabular}
+\caption{Held-out accuracy (\%). FactConsolidation uses substring matching;
+LongMemEval uses model judging. Bold identifies each dataset's highest
+observed score. All 750 answer records were scored.}
+\label{tab:accuracy}
+\end{table}

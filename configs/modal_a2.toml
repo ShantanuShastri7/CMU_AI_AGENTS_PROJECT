@@ -1,0 +1,11 @@
+extends = "base.toml"
+
+# Reuse A2's protected Qwen vLLM service; no Modal deployment is initiated here.
+[models.reader]
+base_url_env = "GENERATION_QWEN_BASE_URL"
+api_key_env = "GENERATION_API_KEY"
+model_env = "CANVAS_MODAL_MODEL"
+model = "qwen"
+context_window = 32768
+timeout = 600
+cache_namespace = "modal-a2-qwen-pilot-v1"

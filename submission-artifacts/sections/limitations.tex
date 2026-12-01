@@ -1,0 +1,27 @@
+\section*{Limitations}
+The four studies are complementary, not one controlled benchmark suite.
+Models, hosts, prompts, caps, extractors and judges differ across branches;
+we have no matched all-component system result. The versioning corpus has
+one controlled context and 50 conversational histories. Memora has only
+five test personas, strong category/template cues and reused controls;
+pair-level intervals do not establish independent-persona certainty. Later
+frozen methods revisit its test set, so per-row intervals do not account
+for all model choices. Lifetime transfer tunes on just 12 facts.
+
+The trip/stay tests are synthetic with assumed labels, overlapping scenario
+families and mostly one replicate. Retention scenario IDs are visible,
+whereas newer reader stories use opaque IDs. Reader phase 3 supplies the
+needed stay by design; phase 4 fixes target earlier errors and fail harm
+checks. Cancellation, overlap and historical subgroups expose failures
+hidden by aggregate stale-call rates. Cutoff replies count wrong but not
+stale or unnecessary clarification, potentially favoring failed replies.
+
+Extraction quotes do not prove entailment; normalization is not semantic
+identity resolution. Fallback passages create hybrid stores, ordinal
+order can follow model output, and explicit \texttt{as\_of} mode was not
+invoked in the versioning tests. Substring scores can reward contradictions;
+model judges have no agreement study. Only versioning raw artifacts are
+locally audited here; the other quantitative results are integrated from
+checksummed author handoffs, with raw files held on their branches or
+working folders. No cold-cache latency or verified team-wide dollar invoice
+is available. No interactive user deployment or general safety claim follows.

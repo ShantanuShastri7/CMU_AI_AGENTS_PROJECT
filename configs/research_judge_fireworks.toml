@@ -1,0 +1,20 @@
+# Default research judge. Reads FIREWORKS_API_KEY and FIREWORKS_MODEL from Project/.env.
+# Recommended model: accounts/fireworks/models/glm-5p3 (set FIREWORKS_MODEL).
+# Keep this judge fixed across all conditions; audit development labels.
+extends = "fireworks.toml"
+
+[models.reader]
+timeout = 600
+cache_namespace = "fireworks-judge-v1"
+
+[models.judge]
+copy_from = "reader"
+max_tokens = 4096
+temperature = 0
+
+[models.judge.extra_body]
+reasoning_effort = "low"
+
+[budget]
+max_api_attempts = 500
+max_reserved_tokens = 2000000

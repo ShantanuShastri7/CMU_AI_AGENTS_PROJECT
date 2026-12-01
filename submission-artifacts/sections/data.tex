@@ -1,0 +1,47 @@
+\section{Data}
+\paragraph{Versioning benchmarks.}
+From MemoryAgentBench's FactConsolidation single-/multi-hop 6k sources we
+select ten development and 100 test questions, balanced by category. The
+two source labels share one exact history. Test questions and normalized
+texts exclude development questions, but the context is shared. This is a
+question holdout with one independent context. From cleaned \lme{} we
+select six development and 50 test histories with distinct development/test
+histories and question texts. Test counts are nine knowledge-update, nine
+multi-session, and eight each of user, assistant, preference and temporal
+questions. No selected item is abstention-labeled. Seeds are 42/43 for
+development/test. Complete histories are retained; gold evidence annotations
+do not enter ingestion. Frozen revisions and selections are packaged.
+
+\paragraph{Masked endings and transfer.}
+The lifetime study derives masked-update/control pairs from Memora's ten
+personas and weekly/monthly/quarterly timelines. For a replaced memory,
+sessions from its replacement date onward are hidden, except its original
+add session. A never-replaced control is matched within 50\% of the elapsed
+gap. Five personas supply development (1,687 pairs), five test (1,700),
+split with seed 1768. These are project-derived labels, not native Memora
+questions. UDS-Time training duration labels supply the word prior; its
+scripted stream evaluation is development-only.
+
+The reader study constructs 44 reviewed facts from 72 answerable
+LongMemEval knowledge-update questions: 12 development and 32 test. Each
+has a stated arm, a hidden-update arm, and a still-true arm dated one minute
+before the first removed update. The lifetime study uses the same facts
+and split with its own extractor/judge. Thus their rates are separate
+experiments, not additional independent samples. Hidden labels encode the
+construction's expected behavior; the absence of a message alone does not
+logically prove that a real-world fact ended.
+
+\paragraph{Trips and open-ended stays.}
+The retention study generates 20 development and 100 test timelines from
+ten families: advance notice, late pressure, short trips, cancellations,
+extensions, changed cities, overlaps, undated plans, returning home and
+durable-fact competition. Each timeline has three tool-choice probes
+(before/during/after), one historical and one durable recall probe.
+
+Reader phase 3 generates 100 development and 1,280 test stay stories,
+including follow-ups, with probes up to 90 days later. Only prespecified
+clear cases are scored: for example, a days-long visit is assumed over by
+day 21, while a recent move persists. Medium cases are descriptive.
+Phase 4 uses 20 development and 300 fresh timelines from the trip generator.
+New split pools and frozen protocols reduce direct overlap, but test
+wording and scenario families remain synthetic and closely related.

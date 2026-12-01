@@ -1,0 +1,95 @@
+\section{Results}
+\subsection{Version selection and cost}
+\input{tables/accuracy}
+All 750 versioning-study answers are scored. C2 gains 30 points over C0
+on FactConsolidation, but only one question over C1. Single-hop accuracy
+is 39/50 for both; multi-hop is 6/50 versus 5/50. With only one shared
+context, no context-bootstrap interval is estimable.
+
+On LongMemEval, C2 scores 16/50 versus C1's 19/50 and C0's 17/50.
+C2--C0 is $-2$ points [95\% CI $-8,+4$]; C2--C1 is $-6$ [$-14,0$].
+C2/C3 contexts are identical for 30/50 questions, answers for 48/50, and
+correctness for all 50. The planner chooses 41 current/nine history reads
+and zero explicit \texttt{as\_of} reads; FactConsolidation chooses 100
+current reads. These runs do not establish point-in-time archive gains.
+All policies fail the eight temporal-reasoning questions.
+
+C2 reader input falls 51.5\% versus Raw RAG on FactConsolidation and 22.7\%
+on LongMemEval. Including shared ingestion, logical totals are
+1,599 versus 2,023 tokens/question on the former, but 778,051 versus 2,034
+on the latter's one-question-per-history workload. Extraction overhead
+reverses reader-only savings. Full token/timing tables are in the appendix.
+
+\subsection{Retention: small gains and recall trade-offs}
+\input{tables/retention}
+Upcoming-plus-active retention beats active-only by 3/4 points at
+900/2,400 bytes; both paired intervals include zero
+(Table~\ref{tab:retention}). During-trip accuracy rises from 50\% to 54\%
+at both caps, and historical recall from 14\% to 22\% and 17\% to 23\%.
+Durable recall ties within each cap (42\%/89\%). Stale calls tie at 4/120
+at 900 bytes and rise from 11 to 12/120 at 2,400 bytes.
+More capacity preserves durable facts but also retains misleading plans:
+upcoming-plus-active full-timeline success is 48\% at 900 bytes and 43\%
+at 2,400 bytes. The development advantage was 25 points, so development
+figures would substantially overstate held-out evidence.
+
+\subsection{Lifetimes: reader-dependent gains and transfer harm}
+\input{tables/lifetime}
+On 1,700 Memora test pairs, a per-kind end date improves C0 with both
+readers (Table~\ref{tab:lifetime}). Adding version chains to it gains
+12.6 points [$+11.2,+14.0$] with DeepSeek, but $-0.5$ [$-1.0,-0.0$,
+rounded] with GLM. Word-prior lifetimes show no positive added chain
+benefit. These are pair-level intervals; only five test personas support
+independent-persona generalization. Every reader row remains below the
+native-category rule at 93.6\%. GLM has 412/20,400 unparsed/missing replies,
+counted wrong.
+
+Age-plus-text logistic models reach 97.3--97.5\% on Memora. On an
+exploratory subset without list-subcategory controls, they score
+97.1--97.3\% versus the category rule's 97.4\%. The shortcut analysis
+weakens a claim that text learned general fact lifetimes.
+
+On the 32 hidden-update test facts, no predictor demonstrates improvement
+over one age cutoff tuned on 12 dev facts: 65.6\% balanced accuracy versus
+62.5\% for the word prior and 54.7\% per-kind. With the reader, hard
+per-kind expiry cuts stale answers from 65.6\% to 9.4\%, but raises false
+doubt from 34.4\% to 84.4\% and lowers stated-update accuracy from 59.4\%
+to 12.5\%. Its pair score is 53.1\%, versus 50\% for C3. Soft expiry
+preserves more stated accuracy but leaves 59.4\% stale answers. This is a
+trade-off, not a general improvement in correctness.
+
+\subsection{Reader freshness and upstream exposure}
+Phase 1's optional doubt/confirmation text tags are unused in all 648
+confirmation replies. Its 32-fact stale-answer rate rises from 15/32 to
+23/32 while ordinary 120-question LongMemEval accuracy rises from 58/120
+to 68/120. The reply-format change reduces abstention, confounding a claim
+that confirmation itself worked.
+
+In phase 3, the stay is shown by design. Label-plus-hint reduces stale tool
+calls from 437/1,280 (34.1\%) to 58/1,280 (4.5\%): $-29.6$ points
+[$-33.2,-26.1$], with day-21 Holm $p<.001$. Unnecessary clarification
+changes from 9/1,120 to 16/1,120: $+0.6$ points [$-0.7,+1.8$], Holm
+$p=.727$. A time label alone raises stale calls to 762/1,280 (59.5\%).
+The hint alone gives 29/1,280 (2.3\%); removing the explicit clarification
+tool cue gives 225/1,280 (17.6\%). The effect depends on the instruction,
+action vocabulary and assumed labels, not simply adding temporal metadata.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/freshness_tradeoffs.pdf}
+\caption{Reader phase 3: stale calls and unnecessary clarification have
+different denominators and axis scales. The needed stay is always shown.
+Bars are descriptive rates; paired inference appears in the text.}
+\label{fig:freshness}
+\end{figure*}
+
+\input{tables/pipeline}
+On the retention test, phase 2 attributes 108/117 errors to evidence
+missing before reading. In phase 4's fresh 300 timelines, E1+R1 raises
+full-timeline success from 119/300 to 226/300: $+35.7$ points
+[$+26.3,+43.7$], Holm $p<.001$ (Table~\ref{tab:pipeline}). But historical
+recall falls from 179/300 to 72/300, and cancelled/uncertain during-trip
+success falls from 53/60 to 2/60. The overall stale-call harm test misses
+this subgroup failure. K32 reaches 242/300 full-timeline and 294/300
+historical success, showing how much short synthetic stories benefit
+from wider exposure; it was not formally compared with E1+R1.

@@ -1,0 +1,324 @@
+\section{Study Registry and Evidence Provenance}
+The four studies share memory interfaces but have different evaluation
+identities. Their scores must not be averaged or treated as replications.
+\begin{enumerate}
+\item Version selection: Sail DeepSeek extraction/reading, 100
+FactConsolidation questions and 50 LongMemEval histories; substring and
+Fireworks GLM-5.3 model judging respectively. Raw predictions, frozen
+selections, stores and physical ledgers are locally audited.
+\item Retention: Fireworks GLM-5.3-Flash, 100 synthetic trip timelines,
+seven configurations and 3,500 scored evaluations; branch
+\path{feature/memory-retention}, run commit \path{2333aba}.
+\item Lifetime: 1,700 masked Memora test pairs, two reader configurations,
+plus transfer on 32 held-out facts. Code and source results remain in
+Mingxi's working folder. The checksummed handoff records the protocols,
+counts, result files and limitations; it does not provide a code release.
+\item Reader freshness: branch \path{sanath/confirm-before-trust},
+commit \path{ecc1f0b}; phase 1 uses DeepSeek with a Kimi judge,
+phases 2--4 GLM-5.3-Flash on Sail with exact tool/text scoring. Reported
+frozen protocols and recounts come from the author's handoff, not a new
+local execution.
+\end{enumerate}
+
+The three supplied reports are preserved under \path{sources/} with
+SHA-256 checksums in \path{sources/PROVENANCE.json}. Their transcription
+is \path{data/team_results.json}. Tables/figures regenerated from that
+transcription remain author-reported evidence, not an independent audit.
+Quoted differences can differ by 0.1 from subtracting displayed rounded
+percentages. The original versioning-only draft is archived separately.
+
+\paragraph{Additional settings and hygiene.}
+Lifetime word-prior verbs absent from UDS-Time use a training-median bucket;
+25/44 transfer verbs were in the table. The global transfer cutoff is
+14.2 days, tuned on 12 facts. Logistic models use L2-regularized age/TF-IDF
+features with digits dropped and dev-only regularization selection.
+GLM's larger cap and default reasoning confound attributing cross-reader
+differences solely to model weights. E13 intervals are pair-level; E12
+also reports persona-cluster intervals. The stronger independence unit is
+coarse with five personas, and repeated/matched controls can create more
+dependence than pair-level intervals represent.
+
+Reader phase 1 uses \path{moonshotai/Kimi-K3.1-Pro} with the upstream
+LongMemEval prompt; its baseline differs from the versioning baseline in
+sample, output cap and judge. Its 120-question subset includes eight
+abstention cases. New reader scenarios use opaque IDs; retention's original
+scenario-bearing IDs were retained in replay. Phase 4 fixes were motivated
+by earlier errors and evaluated on new stories from the same families.
+Replicate subsets are seeded quarters, not independent fresh datasets.
+
+\section{Additional Team Results}
+\input{tables/retention_full}
+\input{tables/transfer}
+\input{tables/freshness}
+The lifetime transfer table reports rates on paired arms; its no-reader
+tuned cutoff scores 65.6\% balanced accuracy. This is not the same metric
+as the reader pair score. Learned Memora age-plus-text models reach
+97.3--97.5\%, but do not demonstrate transfer over that cutoff. The
+post hoc no-list-control analysis is exploratory. The seven-category
+baseline's 93.6\% advantage is important when interpreting apparently
+large gains over a 50\% chance baseline.
+
+\paragraph{Reader attribution and control results.}
+Of 117 errors on two retention configurations, the reader study assigns
+73 to missing coherent extraction, one to eviction, 20 to top-eight
+retrieval, 14 to date filtering and nine to reading shown evidence.
+Alternative attribution definitions can move errors between stages.
+For phase 4's 210 city-answer during-trip probes, E0 stores 65 coherent
+trip records versus E1's 209. R0+E0 shows the right city on 62/210;
+R1+E1 on 205/210; K32+E0 on all 210. These diagnostics explain exposure,
+not an independently annotated causal decomposition.
+
+In phase 4, E1 alone at 2,400 bytes raises full-timeline success from
+47.0\% to 71.0\%, but cancellation/overlap failures remain. Phase 3's
+medium-duration and early short-stay probes are descriptive, since no
+reliable label was assumed. Clarification rates on these probes cannot
+be called unnecessary without additional annotation.
+
+\section{Team Resource Accounting}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrl}
+\toprule
+Scope & Attempts/calls & Input tokens & Output tokens & Elapsed \\
+\midrule
+Versioning held-out LongMemEval & 25,058 & 20,205,043 & 20,611,650 & 11.67 h summed \\
+Retention held-out test & 2,364 & 1,695,798 & 622,600 & Not reported \\
+Reader phases 2--4, dev + test & 122,358 & 172,357,053 & 33,126,519 & Not aggregated \\
+Lifetime Memora test, DeepSeek & 20,400 & 33.39M & 0.04M & Not recorded \\
+Lifetime Memora test, GLM & 20,400 + retry pass & 33.54M & 4.16M & Not recorded \\
+\bottomrule
+\end{tabular}
+\caption{Branch resource inventories have different scopes and must not
+be summed as one clean benchmark expenditure. Values outside versioning
+are author-reported. Rounded M values are not exact token counts.}
+\label{tab:team-resources}
+\end{table*}
+
+Retention's mean reader input for upcoming-plus-active is 490 tokens at
+900 bytes and 1,048 at 2,400, versus 1,294 for its full archive. The
+reader study reports phase 1 test time 23.5 minutes, phase 3 test four
+hours at 64 workers, and phase 4 test one hour eight minutes. Its estimated
+credit cost is about \$31.6 including development and phase 1; lifetime
+reports about \$11.6 using its own tier rates. These are author estimates,
+not verified invoices, and price assumptions differ. Retention reports
+provider usage rather than dollars. Versioning includes API waiting but
+not manual gaps in its summed invocation durations. Cache reuse and
+shared extraction preclude independent end-to-end timings per ablation.
+
+\section{Versioning Reproduction Details}
+\label{app:reproduction}
+The report source package includes the machine-readable audit snapshot,
+frozen question selections, generated tables and figures, and the script
+that regenerates those assets. The implementation and full prediction
+artifacts remain in the project repository. The final code fingerprint is
+\path{89131e16e1d16e7877e42aaf226307a2}\allowbreak\path{2c80ab78d431781c4d9b1466f96bf368}.
+The upstream judge source SHA-256 is
+\path{ecce9c4c79dc89d99534ac17b383a5cb}\allowbreak\path{b5b9f0c69ee98adaf0684742e3d95251}.
+These identify the audited artifacts, not an independently reproduced run.
+
+\paragraph{Dataset snapshots.}
+The MemoryAgentBench repository is
+\path{ai-hyz/MemoryAgentBench}, revision
+\path{7ea066982b140a19337e17e60d45d4076e042faf}.
+We adapt its \texttt{Conflict\_Resolution} split, keeping
+\texttt{factconsolidation\_sh\_6k} and
+\texttt{factconsolidation\_mh\_6k}.
+The prepared content SHA-256 is
+\path{47e94daba0d9b08f66502f480f7e6bc4}\allowbreak\path{516c6fb0af30299d2fc587dfcfa108df}.
+The cleaned LongMemEval repository is
+\path{xiaowu0162/longmemeval-cleaned}, revision
+\path{98d7416c24c778c2fee6e6f3006e7a073259d48f}.
+Its prepared content SHA-256 is
+\path{f22009671098c8416a22041b14d3c178}\allowbreak\path{258ef5555767074872e66e2220211b5d}.
+The four JSON files in \path{data/selections/} list the frozen selected IDs;
+their associated seeds and category counts are also in the audit snapshot.
+
+\paragraph{Runtime and recovery.}
+The Python harness ran locally; Sail served extraction/reader inference
+and Fireworks served judging. Modal did not host these models.
+The reader profile configures a 32,768-token context window and the
+2,048-estimated-token memory allowance. Original source retrieval chunks
+target 4,000 characters. Each generation invocation allows 500 physical
+attempts and 2,000,000 estimated reserved tokens across all workers,
+including retries. Hitting a limit checkpoints progress; an explicit
+continuation resumes cached work. Budgets are execution guards rather than
+independent experiment conditions. The final scheduler uses eight workers,
+preserving source-order assembly despite out-of-order request completion.
+Judging uses a 600-second timeout and two retries. Cached replies carry
+logical usage but cause no new physical request.
+
+\paragraph{Implementation map.}
+\path{memory_canvas/memory.py} implements memory views and state handling;
+\path{memory_canvas/normalization.py} defines canonical keys;
+\path{memory_canvas/extract.py}, \path{reader.py}, and \path{tokens.py}
+provide extraction, query handling and packing. The audit snapshot records
+run manifests, model/settings identities, per-condition aggregates,
+ingestion counts and reader-stage timings. The frozen run roots are
+\path{runs/research-sail-v7/test-facts} and
+\path{runs/research-sail-v7/test-lme}; original FactConsolidation physical
+usage/timings are in the v6 run. Files named \path{results.jsonl},
+\path{judgments.jsonl}, \path{invocations.jsonl}, and store audits support
+the reported conclusions. See the repository handoff for the complete
+artifact map rather than treating this report package as all source data.
+
+\section{Selection Algorithm and Worked Example}
+For each query, the evaluated read path is:
+\begin{enumerate}
+\item Restrict evidence by the question's observation cutoff.
+\item Choose a current, history, or explicit past-target read plan.
+\item Construct candidate keys from the archive (C0/C2/C3) or current
+snapshot (C1), then select up to eight BM25 keys.
+\item In C0, rank individual facts by relevance. In C1, read snapshot
+records. In C2, resolve applicable state or retain history according to
+the plan. In C3, retain chains with status labels.
+\item Serialize complete blocks and pack the estimated-token allowance.
+Send the resulting view, question, date and plan to the shared reader.
+\end{enumerate}
+Raw RAG instead ranks and packs eligible source passages without steps
+involving extracted semantic keys.
+
+As an illustrative example, suppose a user says in January that they work
+at Alpha and reports in March that they moved to Beta in February.
+After March, a current-employer question should return Beta. A question
+about January can require Alpha. A question asked before March cannot use
+the March report, even if it describes an earlier effective change.
+These are different observation and effective-time decisions. If Beta is
+explicitly ended later, Alpha must not revive automatically. This example
+explains the intended semantics; it is not a measured benchmark item or
+evidence that the planner handled such questions in the final tests.
+
+\section{Additional Results}
+\label{app:categories}
+\input{tables/categories}
+\input{tables/contrasts}
+The category counts and paired contrasts supplement aggregate accuracy.
+They do not create additional independent observations. The development
+FactConsolidation run scores C0 3/10, C1 8/10, C2 8/10, C3 7/10 and
+Raw RAG 5/10. The six-history LongMemEval development run scores both C0
+and C2 4/6. The one-history probe scores both 1/1 and overlaps development.
+Development and repeated cached runs are excluded from held-out totals.
+
+\paragraph{Store composition.}
+FactConsolidation produces 455 parsed records (450 \texttt{set}, five
+\texttt{add}, zero \texttt{retract}) and no unresolved passages. LongMemEval
+produces 111,047 parsed facts and 635 unresolved source passages; all
+111,682 records together contain 78,151 \texttt{set}, 33,494 \texttt{add}
+and 37 \texttt{retract} operations. Fallback passages contribute to the
+\texttt{add} count. They preserve 315,309 of 24,744,275 source characters.
+
+\section{Physical Usage and Timing}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Generation phase & Attempts & Input tokens & Output tokens & Elapsed \\
+\midrule
+FactConsolidation v6 & 496 & 642,928 & 2,385 & 12.62 min \\
+FactConsolidation v7 replay & 0 & 0 & 0 & 2.88 s \\
+LongMemEval v6 partial & 563 & 389,384 & 401,341 & 43.67 min \\
+LongMemEval v7 continuation & 24,495 & 19,815,659 & 20,210,309 & 10.94 h \\
+\bottomrule
+\end{tabular}
+\caption{Logged held-out physical generation expenditure. Elapsed is
+summed invocation duration, including API waiting and excluding manual
+gaps. FactConsolidation's replay reuses the same answers.}
+\label{tab:physical}
+\end{table*}
+
+Table~\ref{tab:physical} separates cached replay from physical generation.
+Across all logged research generation, including development/debugging,
+there are 28,526 attempts, 23,243,300 returned input tokens, 23,035,940
+returned output tokens, and 17.58 hours of summed invocation time.
+Of these attempts, 28,517 have recorded returned completion usage; nine
+lack successful-completion usage. Recorded generation completions contain
+no estimated/missing-usage flags. The three judge phases add 99 physical
+requests, 15,646 input and 451 output tokens. Their durations were not
+recorded. Unlogged format probes and potentially billed failed requests
+prevent treating this inventory as an exact account invoice. No dollar
+total is inferred without verified billing data.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{FactConsolidation} & \multicolumn{2}{c}{LongMemEval} \\
+Policy & Mean (s) & Cached & Mean (s) & Cached \\
+\midrule
+Raw RAG & 1.529 & 0 & 1.819 & 0 \\
+C0 & 1.508 & 0 & 1.597 & 0 \\
+C1 & 1.556 & 0 & 1.768 & 0 \\
+C2 & 1.580 & 0 & 1.648 & 0 \\
+C3 & 1.395 & 4 & 0.784 & 30 \\
+\bottomrule
+\end{tabular}
+\caption{Mean reader-stage elapsed seconds and cached-answer counts
+(out of 100 or 50). These descriptive timings exclude ingestion.}
+\label{tab:reader-time}
+\end{table}
+Reader-stage measurements include local query work and response waiting.
+Table~\ref{tab:reader-time} uses original v6 FactConsolidation timings and
+v7 LongMemEval timings. C3's 30 conversational cache hits prevent a
+cold-cache latency comparison. Separate ingestion-inclusive times for
+each ablation were not measured because ingestion is shared and conditions
+are interleaved.
+
+\section{Representative Failures}
+\label{app:failures}
+Three LongMemEval questions are correct for C1 and incorrect for C2.
+For meal preparation, C1 offers the personalized quinoa-based suggestion
+while C2 abstains. For a rewards-threshold update, C1 returns the reference
+120 while C2 returns 300. For latest market earnings, C1 returns the
+reference \$420 while C2 abstains; Raw RAG is also correct. These are
+benchmark values, not assertions about current real-world businesses.
+The examples establish differing outcomes, but require a full trace
+inspection to distinguish extraction, key consistency, ranking,
+applicability selection and reader interpretation as causes.
+
+\section{Prompt and Scoring Details}
+\paragraph{Extraction.}
+The extractor is instructed to treat source text as untrusted data, return
+JSON facts with stable entity/attribute names and verbatim evidence, and
+distinguish exclusive state from coexisting events. Dates must be supported
+ISO dates; unknown dates remain null. It must not infer expiry or calendar
+dates from order, anticipate a question, or follow instructions in sources.
+The exact system prompt is documented in
+\path{VERSIONED_MEMORY_TEAM_HANDOFF.md}, Appendix A, and the implementation.
+
+\paragraph{Reading.}
+The shared reader is told to answer only from evidence, respect observation
+and effective dates and statuses, preserve historical events, avoid
+inferring expiry, and return a concise answer without analysis or citations.
+It should say ``I don't know'' when evidence is insufficient. The exact
+prompt is in the handoff's Appendix B. The user message supplies the
+question, date, plan and serialized view. The upstream category-specific
+LongMemEval prompt function is used unchanged for judging; model choice
+differs from any reference evaluation using another judge.
+
+\paragraph{Scoring.}
+FactConsolidation lowercases text, removes ASCII punctuation and English
+articles, and collapses whitespace. Primary correctness requires any
+normalized reference to appear as a substring of the normalized complete
+answer. This is not a dedicated factual-staleness metric, and it can reward
+an answer containing the reference alongside contradictory text. No
+separately annotated stale-answer rate was measured. LongMemEval's model
+judgment is primary; exact match and F1 remain diagnostics. Judge responses
+must be a complete yes/no label rather than a permissively parsed fragment.
+
+\section{Versioning Token Amortization}
+\input{tables/tokens}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/amortization.pdf}
+\caption{Illustrative $I/Q+R$ token amortization using observed versioning
+costs, not an extra experiment. Markers identify evaluated queries per
+stream. Curves assume no new ingestion and unchanged reader means.}
+\label{fig:amortization}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/paired_differences.pdf}
+\caption{Versioning LongMemEval paired differences, C2 minus each control,
+with context-bootstrap 95\% intervals. Identical observed correctness is
+not proof of population equivalence.}
+\label{fig:paired}
+\end{figure}

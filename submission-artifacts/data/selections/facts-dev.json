@@ -1,0 +1,25 @@
+{
+  "dataset_sha256": "47e94daba0d9b08f66502f480f7e6bc4516c6fb0af30299d2fc587dfcfa108df",
+  "seed": 42,
+  "history_ids": [
+    "mab-242820827b2e4abcf61a",
+    "mab-ab0020286d65fccd38bd"
+  ],
+  "question_ids": [
+    "mab-242820827b2e4abcf61a:factconsolidation_mh_6k_no3",
+    "mab-242820827b2e4abcf61a:factconsolidation_mh_6k_no14",
+    "mab-242820827b2e4abcf61a:factconsolidation_mh_6k_no35",
+    "mab-242820827b2e4abcf61a:factconsolidation_mh_6k_no81",
+    "mab-242820827b2e4abcf61a:factconsolidation_mh_6k_no94",
+    "mab-ab0020286d65fccd38bd:factconsolidation_sh_6k_no27",
+    "mab-ab0020286d65fccd38bd:factconsolidation_sh_6k_no40",
+    "mab-ab0020286d65fccd38bd:factconsolidation_sh_6k_no72",
+    "mab-ab0020286d65fccd38bd:factconsolidation_sh_6k_no91",
+    "mab-ab0020286d65fccd38bd:factconsolidation_sh_6k_no99"
+  ],
+  "category_counts": {
+    "factconsolidation_mh_6k": 5,
+    "factconsolidation_sh_6k": 5
+  },
+  "split_policy": "disjoint_questions_shared_full_histories; inference-only memory construction, no answer-label ingestion"
+}

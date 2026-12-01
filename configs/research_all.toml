@@ -1,0 +1,4 @@
+extends = "research.toml"
+
+[experiment]
+conditions = ["raw_rag", "C0", "C1", "C2", "C3"]

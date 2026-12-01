@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/acl-org/acl-style-files",
+  "retrieved_on": "2026-11-29",
+  "retrieval": "Official raw text retrieved through web tool; numbered lines reassembled with LF endings; no style definitions changed.",
+  "files": [
+    {
+      "file": "acl.sty",
+      "url": "https://raw.githubusercontent.com/acl-org/acl-style-files/master/acl.sty",
+      "sha256": "990fcb94df909355f76597895b9d8217d674f0fd231a4ba08fd2099abe6f21c6"
+    },
+    {
+      "file": "acl_natbib.bst",
+      "url": "https://raw.githubusercontent.com/acl-org/acl-style-files/master/acl_natbib.bst",
+      "sha256": "d374f2d3653cc7e26a3283b413c3581d8c6ccd22dc1cd99b568da1da0ff289f9"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{0.14\linewidth}p{0.72\linewidth}}
+\toprule
+Policy & View supplied to the reader \\
+\midrule
+C0 & Relevance-only facts; no supersession labels or filtering. \\
+C1 & Current snapshot; discarded versions excluded from ranking and reads. \\
+C2 & Archived keys; applicable state, or historical records for history reads. \\
+C3 & Same archived candidates as C2; version chains with statuses. \\
+Raw RAG & BM25 source passages with no LLM fact extraction. \\
+\bottomrule
+\end{tabular}
+\caption{Evaluated memory policies; extraction is shared by C0--C3.}
+\label{tab:policies}
+\end{table}

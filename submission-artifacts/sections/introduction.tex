@@ -1,0 +1,26 @@
+\section{Introduction}
+A memory that correctly retains an old address can still cause an agent to
+search the wrong city. Deleting it may avoid that action while making a
+historical question unanswerable. A future trip can disappear under storage
+pressure before it becomes relevant. Even when the right information is
+stored, retrieval may omit it or a reader may trust an old statement beyond
+what its evidence supports. These failures involve different decisions.
+
+We investigate four questions: which observed version applies; which facts
+should survive a storage cap; whether a lifetime predicted at write time
+helps detect silent endings; and how the reader should use uncertain
+freshness. Our common representation separates source-grounded facts,
+observation dates, supported validity windows and the view shown to a
+reader. The studies share interfaces and selected combinations, while
+using different models, datasets and scoring protocols. We compare methods
+within each study and do not pool their scores into a common leaderboard.
+
+Our contribution is a focused empirical decomposition with reproducible
+versioning artifacts and documented branch protocols. The results include
+scoped improvements and failures. Version selection helps one controlled
+update context but does not beat an overwrite snapshot reliably across
+benchmarks. Retaining upcoming plans yields small uncertain gains.
+Lifetimes and reader hints can reduce stale behavior, but hard predicted
+expiry, authoritative labels and retrieval fixes can introduce other harms.
+We analyze these interactions rather than claiming that combining favorable
+rows from separate experiments produces a better agent.

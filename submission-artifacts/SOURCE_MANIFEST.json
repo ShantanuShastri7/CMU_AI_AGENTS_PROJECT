@@ -1,0 +1,241 @@
+{
+  "description": "Integrated team ACL source; teammate values retain author-handoff provenance.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "bdd68be97467e7a09a25a420d52606652e18e2fe79278104202ce3f48380d7eb"
+    },
+    {
+      "path": "COMBINED_ABLATION_PLAN.md",
+      "sha256": "5d3d50be3244b69ce6cc65bf36d66bdff6ed65e580823166406e1620565a26ce"
+    },
+    {
+      "path": "INTEGRATION_CHECKLIST.md",
+      "sha256": "70543809fcd2f8846247d36f550a3221a41c0379402f9adceba02caf1aa6ad02"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4519e9944ae528110c5936e23533363965bd421b4a8c95685f8321cd15db2eb8"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "e19460ac61622d36de0486ec8526fa5d27f9884def6831baed90de66d0d5ebd4"
+    },
+    {
+      "path": "acl.sty",
+      "sha256": "990fcb94df909355f76597895b9d8217d674f0fd231a4ba08fd2099abe6f21c6"
+    },
+    {
+      "path": "acl_natbib.bst",
+      "sha256": "d374f2d3653cc7e26a3283b413c3581d8c6ccd22dc1cd99b568da1da0ff289f9"
+    },
+    {
+      "path": "acl_style_provenance.json",
+      "sha256": "6f20c52854f8e502de9eea834a15cf123c7a6a94ae81793463e6e051e29844db"
+    },
+    {
+      "path": "authors.tex",
+      "sha256": "51133ef301772a5051bc128d5f5ce0fe24a6164c543f6d8053f7c37ba1c3eb24"
+    },
+    {
+      "path": "build.sh",
+      "sha256": "5ebbe9593c83fa9a900cf1962e9867bf249537a974fc53e41ecc6bc826ebafa1"
+    },
+    {
+      "path": "data/selections/facts-dev.json",
+      "sha256": "e184b4ab109062ef0bd9b4d16b22258ede1fb5b450fdecd45e0feb0b60b8c3c7"
+    },
+    {
+      "path": "data/selections/facts-test.json",
+      "sha256": "a32170848b466925a11b045343d5dd120e9f508df86a17e295be136c90f76a3d"
+    },
+    {
+      "path": "data/selections/lme-dev.json",
+      "sha256": "5737631993a7e42aa7189a53c96258dda7c2739096353224b57878a29c509999"
+    },
+    {
+      "path": "data/selections/lme-test.json",
+      "sha256": "8687288163248603febcb081aff428851a651dc4c65cdbf6621855ca70663896"
+    },
+    {
+      "path": "data/team_results.json",
+      "sha256": "4494a87eb2027ab94ed0901d63223559da76d89b84c66a63d6acd573b77725c2"
+    },
+    {
+      "path": "data/verified_stats.json",
+      "sha256": "135ac2c24e26012fc9d1ffbf722c06af3521ff85120d9199ec239cb9f5258317"
+    },
+    {
+      "path": "figures/amortization.pdf",
+      "sha256": "5eb86068ddc92a57f9495ca3e65937195ac24b0bd757bee15f72a70d1436403e"
+    },
+    {
+      "path": "figures/amortization.png",
+      "sha256": "ff821d7da2fd13f08f256f060a505f05e0ea50253241eb940bb6ae19b818c4c9"
+    },
+    {
+      "path": "figures/freshness_tradeoffs.pdf",
+      "sha256": "f59662593a99ad6e191183c3afb1fb0f00914a4ecd56e4a689c3c16c049a539a"
+    },
+    {
+      "path": "figures/freshness_tradeoffs.png",
+      "sha256": "39afe888b52e228a54f6b258072f57253f4fe11841f2790459575e7d53abbc60"
+    },
+    {
+      "path": "figures/paired_differences.pdf",
+      "sha256": "02fe21a57ca81e69a534014bd8acec92246293f86a47c609048c68e7d1aa300d"
+    },
+    {
+      "path": "figures/paired_differences.png",
+      "sha256": "57a1343383bc1f4f0433fdd699405dd264c0125f72e1e7803aed8f3673864a1e"
+    },
+    {
+      "path": "main.tex",
+      "sha256": "1cf31a35ff22de0d6bee79dd811ef9ab8518c2f03930d870986a7040312c84ce"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "ad27581f076cadb495080f03dd8127383648be7671f928ae9199177d06c2d83b"
+    },
+    {
+      "path": "report-draft.md",
+      "sha256": "9b429b01d963be5dd68bfdd20e82c836ad457fc3e78cc30b87f1aedc829ea455"
+    },
+    {
+      "path": "scripts/build_assets.py",
+      "sha256": "de3f12864450ae51781e5a8256bb8bfd3fb40a894f0c21833466f739f9e020c1"
+    },
+    {
+      "path": "scripts/build_reading_copy.py",
+      "sha256": "58d9db8498247048ebeb6198a3b89b8bc761fa6d2b264dce359c26a350d5c190"
+    },
+    {
+      "path": "scripts/build_team_assets.py",
+      "sha256": "e7e239f8c4ce8be9d2f739298ec5ab69c3914da57c592fd2539b2abe4b4fe9aa"
+    },
+    {
+      "path": "scripts/check_source.py",
+      "sha256": "62c59bf5baf2b84af0816725cd6e0139da052534654e262b18271412bd2703d4"
+    },
+    {
+      "path": "scripts/package_source.py",
+      "sha256": "7a97c4ff4e0bdee4cf70042113ee89c1fbebfd1cd725174d6df0a01b2153d368"
+    },
+    {
+      "path": "scripts/reading-copy.template.md",
+      "sha256": "e59415dec061cdf86fc8548812886cd6480f1a2810ac252ad315033e28cbb654"
+    },
+    {
+      "path": "sections/abstract.tex",
+      "sha256": "a58c9c5ce91e98fa458aa6c32b00ecc56f2f4c848ec80b1024f33b3bf024b995"
+    },
+    {
+      "path": "sections/appendix.tex",
+      "sha256": "60b3c54b784bedc08cfe64d793de84185ed3ee8945bc1c0105d68fdf2035a0f7"
+    },
+    {
+      "path": "sections/conclusion.tex",
+      "sha256": "34c09cc10870a19f5d37ce92adb35bcb0683aa02929e1feb3f9ea30eb8f46400"
+    },
+    {
+      "path": "sections/contributions.tex",
+      "sha256": "79524ef9ca5a89d81c88451b7e98728bfd8718a6b25c7f3cbd0858a13f624978"
+    },
+    {
+      "path": "sections/data.tex",
+      "sha256": "ef38f46ee04963bd40ab70d8068a03911a97c1716409a240bec3fbfc8fffb6ab"
+    },
+    {
+      "path": "sections/discussion.tex",
+      "sha256": "4ebaa17df70288e64d77cf373e8ababaa155c9bcaabc4a6d9bd6befbec55b031"
+    },
+    {
+      "path": "sections/ethics.tex",
+      "sha256": "c38b0f154ef1041d536a03a38ff1c7b1093de2d1565f27d821806018db1d5f01"
+    },
+    {
+      "path": "sections/introduction.tex",
+      "sha256": "375c53570ea8ae507406ca9f71edccf068f297001938400858cc53feb7684ab6"
+    },
+    {
+      "path": "sections/limitations.tex",
+      "sha256": "fd8e866a56a3f2a86430411cb83f024b0a4c20fb746520737bdf45fc18b7fc74"
+    },
+    {
+      "path": "sections/method.tex",
+      "sha256": "f1f2f584cdf0cb565947a1a5ab95b7d2f10e82b6e9ddcef616d901ddebc4627c"
+    },
+    {
+      "path": "sections/related_work.tex",
+      "sha256": "7ad966d1a10186aaaf2d17e13e792f1a68f3ed67dcec3ba99959781702a88a0a"
+    },
+    {
+      "path": "sections/results.tex",
+      "sha256": "b2f62b90899894143eab106a8a112b8749fe529bd2fcb9e13284e470303fc11f"
+    },
+    {
+      "path": "sources/LIFETIME_MEMORY_TEAM_HANDOFF.md",
+      "sha256": "f9fd2b6d5c4bdc2d7027a73f734c17848fb314a0527b73c0bc4f74949f9436c7"
+    },
+    {
+      "path": "sources/MEMORY_RETENTION_TEAM_HANDOFF.md",
+      "sha256": "665565e65301c7b743105b8e96eec0af50a8624f9ac45e9221a0bc3baf3d4eda"
+    },
+    {
+      "path": "sources/PROVENANCE.json",
+      "sha256": "ccf56a63285203a5d9d3c5aa273acd7e6c643d84987af3f18250924a5b687b83"
+    },
+    {
+      "path": "sources/READER_FRESHNESS_TEAM_HANDOFF.md",
+      "sha256": "db472c0f3acdabb709d68859e0066edc06454ad972fd73a2be222a0a38ab317d"
+    },
+    {
+      "path": "tables/accuracy.tex",
+      "sha256": "337b80994c43ee67ac74d45143c82e798ee57b04c34a2cc7b8febb76b85d2261"
+    },
+    {
+      "path": "tables/categories.tex",
+      "sha256": "5d45d135c81f7e50bc7e0d2aa2a09f171507c83f22fc2e724767e0ea8b92a850"
+    },
+    {
+      "path": "tables/contrasts.tex",
+      "sha256": "ba6eb9a2528ef6126494f1ea70ee77635f3651888e87281ebc84f8070d8f6644"
+    },
+    {
+      "path": "tables/data.tex",
+      "sha256": "c1928cfda4edf8840cd2de5e907037f783aca9f28df1b41d40188fe8ca58f977"
+    },
+    {
+      "path": "tables/freshness.tex",
+      "sha256": "acb334c0dc7b95baad253caff7955efa8b905d7295a300e9742b19d61ba4af85"
+    },
+    {
+      "path": "tables/lifetime.tex",
+      "sha256": "2939d948212a75ff084bf21e9dc79756d42b61cd124159be2325d178e2467cfb"
+    },
+    {
+      "path": "tables/pipeline.tex",
+      "sha256": "679eb8a53476d435c4be05d087861eff466485c6ea025103da218d5de2ae064c"
+    },
+    {
+      "path": "tables/policies.tex",
+      "sha256": "25959c8a597a44f0c751e12cab8c25a6218c6b3a89631b96272b70c71a0223b4"
+    },
+    {
+      "path": "tables/retention.tex",
+      "sha256": "affb7ccf1bb9d15039c419b45509ac7a9498526d340c87be1f5ed52625ef7279"
+    },
+    {
+      "path": "tables/retention_full.tex",
+      "sha256": "f33d364f506a4617fec572c2b852f67cb0c0917c0b8a83380ad3e8d7485a4727"
+    },
+    {
+      "path": "tables/tokens.tex",
+      "sha256": "31fecf7ff7e567dfd02fdf8533098ab6aef757816da7898eb4be377fb1540b00"
+    },
+    {
+      "path": "tables/transfer.tex",
+      "sha256": "8e3fc27e51c5836d7bc72829d613879bc1560f7ea7eee71c3e86c866d6772dce"
+    }
+  ]
+}

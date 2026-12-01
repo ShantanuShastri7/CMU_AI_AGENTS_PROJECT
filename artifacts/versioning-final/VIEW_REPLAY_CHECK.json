@@ -1,0 +1,14 @@
+{
+  "model_calls": 0,
+  "code_sha256": "89131e16e1d16e7877e42aaf226307a22c80ab78d431781c4d9b1466f96bf368",
+  "datasets": {
+    "test-facts": {
+      "matched_views": 500,
+      "histories": 2
+    },
+    "test-lme": {
+      "matched_views": 250,
+      "histories": 50
+    }
+  }
+}

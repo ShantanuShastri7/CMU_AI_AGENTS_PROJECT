@@ -1,0 +1,4 @@
+extends = "research.toml"
+
+[experiment]
+conditions = ["C0", "C2"]

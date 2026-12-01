@@ -1,0 +1,10 @@
+extends = "base.toml"
+
+[models.reader]
+base_url = "https://api.fireworks.ai/inference/v1"
+base_url_env = "FIREWORKS_BASE_URL"
+api_key_env = "FIREWORKS_API_KEY"
+model_env = "FIREWORKS_MODEL"
+# Set FIREWORKS_MODEL to an available instruction model from your account.
+# Confirm the chosen model's context length before increasing this value.
+cache_namespace = "fireworks-pilot-v1"

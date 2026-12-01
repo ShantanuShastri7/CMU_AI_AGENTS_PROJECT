@@ -1,0 +1,17 @@
+# Use an available A1/course chat model to judge a different reader, e.g. Modal Qwen.
+# Load A1's .env explicitly. This changes the judge model from the official paper;
+# report the actual model and use the unchanged official rubric.
+extends = "base.toml"
+
+[models.reader]
+timeout = 600
+cache_namespace = "course-judge-v1"
+
+[models.judge]
+copy_from = "reader"
+max_tokens = 256
+temperature = 0
+
+[budget]
+max_api_attempts = 500
+max_reserved_tokens = 1000000

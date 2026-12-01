@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{FactConsolidation} & \multicolumn{2}{c}{LongMemEval-S} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy & Reader input & Total logical tokens & Reader input & Total logical tokens \\
+\midrule
+Raw RAG & 2,016.8 & 2,022.8 & 2,026.0 & 2,034.2 \\
+C0 & 1,189.7 & 1,812.0 & 1,529.8 & 778,017.3 \\
+C1 & 993.7 & 1,615.9 & 1,621.1 & 778,108.6 \\
+C2 & 977.3 & 1,599.4 & 1,565.3 & 778,050.9 \\
+C3 & 1,292.7 & 1,914.6 & 1,604.2 & 778,089.7 \\
+\bottomrule
+\end{tabular}
+\caption{Mean tokens per question. Total logical tokens include ingestion,
+planning and reader input plus output; judge costs are separate. Ingestion
+is shared physically across fact policies and charged logically to each.}
+\label{tab:tokens}
+\end{table*}

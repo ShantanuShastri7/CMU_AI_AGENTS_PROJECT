@@ -1,0 +1,12 @@
+{
+  "repo": "ai-hyz/MemoryAgentBench",
+  "revision": "7ea066982b140a19337e17e60d45d4076e042faf",
+  "split": "Conflict_Resolution",
+  "adapter": "mab",
+  "source_regex": "^factconsolidation_(sh|mh)_6k$",
+  "context_regex": null,
+  "chunk_chars": 4000,
+  "content_sha256": "47e94daba0d9b08f66502f480f7e6bc4516c6fb0af30299d2fc587dfcfa108df",
+  "histories": 2,
+  "questions": 200
+}

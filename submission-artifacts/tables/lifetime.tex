@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrr}
+\toprule
+Condition & DeepSeek & GLM \\
+\midrule
+C0 & 56.4 & 47.5 \\
+C3 & 53.6 & 47.1 \\
+C0 + kind lifetime & 75.4 & 91.1 \\
+C3 + kind lifetime & 88.0 & 90.6 \\
+C0 + word lifetime & 69.1 & 69.6 \\
+C3 + word lifetime & 69.1 & 68.8 \\
+Category cutoff (no reader) & 93.6 & 93.6 \\
+\bottomrule
+\end{tabular}
+\caption{Memora masked-pair test balanced accuracy (\%), $n=1{,}700$ pairs. Lifetimes are frozen from development. Reader settings differ; these are not the versioning benchmark subsets.}
+\label{tab:lifetime}
+\end{table}

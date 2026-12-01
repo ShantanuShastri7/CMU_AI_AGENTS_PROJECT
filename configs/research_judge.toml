@@ -1,0 +1,19 @@
+# Independent judge configuration: use an available general instruction model.
+# It may be served on course/SAIL, Fireworks, Modal, or another compatible API.
+extends = "base.toml"
+
+[models.reader]
+base_url_env = "CANVAS_JUDGE_BASE_URL"
+api_key_env = "CANVAS_JUDGE_API_KEY"
+model_env = "CANVAS_JUDGE_MODEL"
+timeout = 600
+cache_namespace = "research-judge-v1"
+
+[models.judge]
+copy_from = "reader"
+max_tokens = 16
+temperature = 0
+
+[budget]
+max_api_attempts = 500
+max_reserved_tokens = 1000000

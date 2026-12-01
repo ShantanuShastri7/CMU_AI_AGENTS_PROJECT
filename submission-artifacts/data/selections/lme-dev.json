@@ -1,0 +1,29 @@
+{
+  "dataset_sha256": "f22009671098c8416a22041b14d3c178258ef5555767074872e66e2220211b5d",
+  "seed": 42,
+  "history_ids": [
+    "lme-3b1a36ef8c84bbf33727",
+    "lme-af48a56dbed86269a57b",
+    "lme-8c1e9caa7a1e218d9a31",
+    "lme-13e0a660740c9e2998dd",
+    "lme-7a7ced8541a3f5442703",
+    "lme-6afecb877d569766f0f8"
+  ],
+  "question_ids": [
+    "726462e0",
+    "gpt4_5501fe77",
+    "35a27287",
+    "gpt4_f49edff3",
+    "08e075c7",
+    "1568498a"
+  ],
+  "category_counts": {
+    "single-session-user": 1,
+    "multi-session": 1,
+    "single-session-preference": 1,
+    "temporal-reasoning": 1,
+    "knowledge-update": 1,
+    "single-session-assistant": 1
+  },
+  "split_policy": "disjoint_histories"
+}
