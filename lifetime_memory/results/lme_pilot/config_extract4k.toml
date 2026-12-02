@@ -1,0 +1,4 @@
+extends = "config_extract.toml"
+
+[models.extractor]
+max_tokens = 4096

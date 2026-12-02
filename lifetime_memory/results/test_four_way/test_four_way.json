@@ -1,0 +1,62 @@
+{
+ "C0 (append-only, no end date)": {
+  "ba": 56.4,
+  "ci": [
+   55.6,
+   57.2
+  ],
+  "masked_no": 26.4,
+  "control_yes": 86.3,
+  "bad": 0
+ },
+ "Versioning only (C3)": {
+  "ba": 53.6,
+  "ci": [
+   52.8,
+   54.4
+  ],
+  "masked_no": 17.1,
+  "control_yes": 90.2,
+  "bad": 0
+ },
+ "Lifetime only, per-kind (C0 + end date)": {
+  "ba": 75.4,
+  "ci": [
+   74.5,
+   76.3
+  ],
+  "masked_no": 67.7,
+  "control_yes": 83.1,
+  "bad": 15
+ },
+ "Both, per-kind (C3 + end date)": {
+  "ba": 88.0,
+  "ci": [
+   87.1,
+   88.6
+  ],
+  "masked_no": 98.9,
+  "control_yes": 77.1,
+  "bad": 23
+ },
+ "Lifetime only, word prior (C0 + end date)": {
+  "ba": 69.1,
+  "ci": [
+   68.2,
+   70.0
+  ],
+  "masked_no": 86.5,
+  "control_yes": 51.7,
+  "bad": 10
+ },
+ "Both, word prior (C3 + end date)": {
+  "ba": 69.1,
+  "ci": [
+   68.4,
+   69.8
+  ],
+  "masked_no": 79.8,
+  "control_yes": 58.5,
+  "bad": 15
+ }
+}

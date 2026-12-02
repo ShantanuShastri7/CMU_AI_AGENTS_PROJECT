@@ -1,0 +1,10 @@
+279/282 C3 quarterly/marketing_manager/0132 error
+280/282 C0 monthly/startup_founder/0439 error
+281/282 C0 monthly/business_executive/0096 error
+282/282 C3 quarterly/startup_founder/0119 error
+{
+  "planned_records": 282,
+  "recorded_records": 282,
+  "successful_records": 278,
+  "all_planned_successful": false
+}

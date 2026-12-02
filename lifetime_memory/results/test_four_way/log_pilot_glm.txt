@@ -1,0 +1,18 @@
+1/12 C0 weekly/academic_researcher/0002 ok
+2/12 C3 weekly/academic_researcher/0002 ok
+3/12 C0 weekly/academic_researcher/0024 ok
+4/12 C3 weekly/academic_researcher/0024 ok
+5/12 C0 weekly/academic_researcher/0030 ok
+6/12 C3 weekly/academic_researcher/0030 ok
+7/12 C0 weekly/academic_researcher/0035 ok
+8/12 C3 weekly/academic_researcher/0035 ok
+9/12 C0 weekly/academic_researcher/0037 ok
+10/12 C3 weekly/academic_researcher/0037 ok
+11/12 C0 weekly/academic_researcher/0041 ok
+12/12 C3 weekly/academic_researcher/0041 ok
+{
+  "planned_records": 12,
+  "recorded_records": 12,
+  "successful_records": 12,
+  "all_planned_successful": true
+}

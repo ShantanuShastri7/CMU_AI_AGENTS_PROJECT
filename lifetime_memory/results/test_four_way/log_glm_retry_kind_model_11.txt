@@ -1,0 +1,10 @@
+355/358 C0 monthly/sales_manager/0100 error
+356/358 C3 quarterly/financial_analyst/1337 error
+357/358 C3 monthly/startup_founder/0309 error
+358/358 C0 monthly/startup_founder/0402 error
+{
+  "planned_records": 358,
+  "recorded_records": 358,
+  "successful_records": 354,
+  "all_planned_successful": false
+}

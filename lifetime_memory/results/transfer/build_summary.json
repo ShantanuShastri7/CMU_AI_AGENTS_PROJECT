@@ -1,0 +1,62 @@
+{
+ "threshold_days": 14.15,
+ "kinds_in_set": {
+  "goal": 1410,
+  "document": 1907,
+  "step_tracker": 63,
+  "todo_list": 1743,
+  "calendar_event": 1396,
+  "food_expenses": 315,
+  "preference": 9885
+ },
+ "summary": {
+  "cbt_wp_hard": {
+   "facts": 29003,
+   "ended_before_question": 11320
+  },
+  "cbt_wp_soft": {
+   "facts": 29003,
+   "ended_before_question": 0
+  },
+  "cbt_kind_hard": {
+   "facts": 29003,
+   "ended_before_question": 25000
+  },
+  "cbt_kind_soft": {
+   "facts": 29003,
+   "ended_before_question": 0
+  },
+  "cbt_tuned_hard": {
+   "facts": 29003,
+   "ended_before_question": 18411
+  },
+  "cbt_tuned_soft": {
+   "facts": 29003,
+   "ended_before_question": 0
+  },
+  "pilot_wp_hard": {
+   "facts": 8814,
+   "ended_before_question": 3028
+  },
+  "pilot_wp_soft": {
+   "facts": 8814,
+   "ended_before_question": 0
+  },
+  "pilot_kind_hard": {
+   "facts": 8814,
+   "ended_before_question": 7549
+  },
+  "pilot_kind_soft": {
+   "facts": 8814,
+   "ended_before_question": 0
+  },
+  "pilot_tuned_hard": {
+   "facts": 8814,
+   "ended_before_question": 3582
+  },
+  "pilot_tuned_soft": {
+   "facts": 8814,
+   "ended_before_question": 0
+  }
+ }
+}

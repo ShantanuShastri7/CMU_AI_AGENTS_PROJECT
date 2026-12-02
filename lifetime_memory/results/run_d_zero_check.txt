@@ -1,0 +1,1 @@
+FactConsolidation stores 2, facts 910, facts with observed_at 0, facts changed by the adapter 0

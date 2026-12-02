@@ -1,0 +1,9 @@
+extends = "../../../configs/base.toml"
+
+[experiment]
+extraction = "structured"
+save_context = false
+
+[budget]
+max_api_attempts = 30000
+max_reserved_tokens = 60000000

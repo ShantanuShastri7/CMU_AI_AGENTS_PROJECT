@@ -1,0 +1,51 @@
+16719 statements, 8106 new kind calls
+{
+ "cbt_wp_hard": {
+  "facts": 29003,
+  "ended_before_question": 11320
+ },
+ "cbt_wp_soft": {
+  "facts": 29003,
+  "ended_before_question": 0
+ },
+ "cbt_kind_hard": {
+  "facts": 29003,
+  "ended_before_question": 25000
+ },
+ "cbt_kind_soft": {
+  "facts": 29003,
+  "ended_before_question": 0
+ },
+ "cbt_tuned_hard": {
+  "facts": 29003,
+  "ended_before_question": 18411
+ },
+ "cbt_tuned_soft": {
+  "facts": 29003,
+  "ended_before_question": 0
+ },
+ "pilot_wp_hard": {
+  "facts": 8814,
+  "ended_before_question": 3028
+ },
+ "pilot_wp_soft": {
+  "facts": 8814,
+  "ended_before_question": 0
+ },
+ "pilot_kind_hard": {
+  "facts": 8814,
+  "ended_before_question": 7549
+ },
+ "pilot_kind_soft": {
+  "facts": 8814,
+  "ended_before_question": 0
+ },
+ "pilot_tuned_hard": {
+  "facts": 8814,
+  "ended_before_question": 3582
+ },
+ "pilot_tuned_soft": {
+  "facts": 8814,
+  "ended_before_question": 0
+ }
+}

@@ -1,0 +1,10 @@
+extends = "../canvas_dev/base_common.toml"
+
+[experiment]
+conditions = ["C0", "C3"]
+
+[models.reader]
+cache_namespace = "test-four-way-none-v1"
+
+[models.reader.extra_body]
+reasoning_effort = "none"

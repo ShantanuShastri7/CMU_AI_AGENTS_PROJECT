@@ -1,0 +1,16 @@
+315/324 C0 quarterly/sales_manager/0750 error
+316/324 C3 quarterly/startup_founder/0962 error
+317/324 C0 monthly/marketing_manager/0333 error
+318/324 C3 monthly/marketing_manager/0333 error
+319/324 C0 monthly/startup_founder/0417 error
+320/324 C3 monthly/startup_founder/0417 error
+321/324 C3 quarterly/financial_analyst/0289 error
+322/324 C0 quarterly/sales_manager/0856 error
+323/324 C3 quarterly/sales_manager/0876 error
+324/324 C3 monthly/sales_manager/0233 error
+{
+  "planned_records": 324,
+  "recorded_records": 324,
+  "successful_records": 314,
+  "all_planned_successful": false
+}

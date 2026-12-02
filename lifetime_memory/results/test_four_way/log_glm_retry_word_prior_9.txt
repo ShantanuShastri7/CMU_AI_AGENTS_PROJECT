@@ -1,0 +1,22 @@
+337/352 C0 monthly/financial_analyst/0084 error
+338/352 C3 monthly/financial_analyst/0084 error
+339/352 C0 monthly/marketing_manager/0102 error
+340/352 C3 monthly/marketing_manager/0102 error
+341/352 C0 quarterly/startup_founder/1456 error
+342/352 C3 quarterly/startup_founder/1456 error
+343/352 C0 quarterly/business_executive/0619 error
+344/352 C0 quarterly/financial_analyst/0949 error
+345/352 C3 quarterly/sales_manager/0354 error
+346/352 C3 quarterly/sales_manager/0526 error
+347/352 C0 monthly/financial_analyst/0003 error
+348/352 C3 monthly/financial_analyst/0003 error
+349/352 C3 monthly/financial_analyst/0263 error
+350/352 C0 quarterly/business_executive/1264 error
+351/352 C3 quarterly/business_executive/1264 error
+352/352 C3 quarterly/sales_manager/0144 error
+{
+  "planned_records": 352,
+  "recorded_records": 352,
+  "successful_records": 336,
+  "all_planned_successful": false
+}

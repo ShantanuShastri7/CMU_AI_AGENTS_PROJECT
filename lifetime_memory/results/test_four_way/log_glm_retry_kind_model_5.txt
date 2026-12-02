@@ -1,0 +1,7 @@
+334/334 C3 quarterly/marketing_manager/1670 error
+{
+  "planned_records": 334,
+  "recorded_records": 334,
+  "successful_records": 333,
+  "all_planned_successful": false
+}

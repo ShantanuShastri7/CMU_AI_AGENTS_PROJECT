@@ -1,0 +1,10 @@
+349/352 C3 monthly/financial_analyst/0181 error
+350/352 C3 quarterly/financial_analyst/0253 error
+351/352 C0 quarterly/financial_analyst/0826 error
+352/352 C0 quarterly/financial_analyst/0141 error
+{
+  "planned_records": 352,
+  "recorded_records": 352,
+  "successful_records": 348,
+  "all_planned_successful": false
+}

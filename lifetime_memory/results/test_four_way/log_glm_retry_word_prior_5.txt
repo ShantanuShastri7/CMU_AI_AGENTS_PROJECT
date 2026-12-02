@@ -1,0 +1,18 @@
+323/334 C0 monthly/business_executive/0007 error
+324/334 C0 monthly/business_executive/0378 error
+325/334 C3 monthly/business_executive/0378 error
+326/334 C3 quarterly/sales_manager/0813 error
+327/334 C0 quarterly/financial_analyst/0102 error
+328/334 C3 monthly/business_executive/0053 error
+329/334 C3 monthly/marketing_manager/0181 error
+330/334 C0 monthly/marketing_manager/0440 error
+331/334 C0 monthly/sales_manager/0396 error
+332/334 C0 monthly/sales_manager/0143 error
+333/334 C3 monthly/sales_manager/0143 error
+334/334 C3 quarterly/marketing_manager/1670 error
+{
+  "planned_records": 334,
+  "recorded_records": 334,
+  "successful_records": 322,
+  "all_planned_successful": false
+}

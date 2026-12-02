@@ -1,0 +1,3 @@
+dev statements with an explicit duration: 23 of 3051 (0.8%)
+explicit-time policy: 68.2 vs one lifetime 68.1; difference +0.1 [-0.0, +0.2]
+examples: ["For the last few years there have been tensions with Iran 's nuclear program wit", "For the last few years there have been tensions with Iran 's nuclear program wit", "For the last few years there have been tensions with Iran 's nuclear program wit", "For the last few years there have been tensions with Iran 's nuclear program wit", 'It has two parts , both of which are timed for 90 seconds each and the different']

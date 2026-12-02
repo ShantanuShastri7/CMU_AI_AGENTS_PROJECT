@@ -1,0 +1,26 @@
+349/368 C0 monthly/marketing_manager/0129 error
+350/368 C3 monthly/marketing_manager/0129 error
+351/368 C0 monthly/marketing_manager/0230 error
+352/368 C3 monthly/marketing_manager/0263 error
+353/368 C3 quarterly/business_executive/0214 error
+354/368 C0 monthly/business_executive/0465 error
+355/368 C3 quarterly/startup_founder/0387 error
+356/368 C0 monthly/sales_manager/0537 error
+357/368 C3 monthly/sales_manager/0537 error
+358/368 C3 quarterly/startup_founder/0983 error
+359/368 C0 monthly/business_executive/0201 error
+360/368 C0 monthly/business_executive/0291 error
+361/368 C3 monthly/business_executive/0291 error
+362/368 C3 quarterly/business_executive/0986 error
+363/368 C0 weekly/marketing_manager/0016 error
+364/368 C3 weekly/marketing_manager/0016 error
+365/368 C0 monthly/financial_analyst/0156 error
+366/368 C3 monthly/financial_analyst/0156 error
+367/368 C0 monthly/startup_founder/0258 error
+368/368 C3 quarterly/sales_manager/0481 error
+{
+  "planned_records": 368,
+  "recorded_records": 368,
+  "successful_records": 348,
+  "all_planned_successful": false
+}

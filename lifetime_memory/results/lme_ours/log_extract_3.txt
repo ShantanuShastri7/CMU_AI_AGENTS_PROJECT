@@ -1,0 +1,5 @@
+lme-e8d624697a3fb8571c2e {'calls': 50, 'salvaged': 0, 'skipped': 0, 'facts': 230, 'truncated': 0} $0.0093
+lme-f88df24b721ca119560b {'calls': 42, 'salvaged': 0, 'skipped': 0, 'facts': 243, 'truncated': 0} $0.0093
+lme-a4e6d7aac547f402ebb3 {'calls': 43, 'salvaged': 0, 'skipped': 0, 'facts': 221, 'truncated': 0} $0.0092
+lme-df86f751c1b7cb3c8bda {'calls': 44, 'salvaged': 0, 'skipped': 0, 'facts': 242, 'truncated': 0} $0.0093
+lme-b469336121aee36efd00 {'calls': 43, 'salvaged': 0, 'skipped': 0, 'facts': 200, 'truncated': 0} $0.0093

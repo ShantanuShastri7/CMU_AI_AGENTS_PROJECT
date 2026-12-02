@@ -1,0 +1,10 @@
+349/352 C0 quarterly/sales_manager/0280 error
+350/352 C3 quarterly/sales_manager/0280 error
+351/352 C3 monthly/marketing_manager/0102 error
+352/352 C3 quarterly/business_executive/1264 error
+{
+  "planned_records": 352,
+  "recorded_records": 352,
+  "successful_records": 348,
+  "all_planned_successful": false
+}

@@ -1,0 +1,13 @@
+326/332 C0 monthly/startup_founder/0038 error
+327/332 C0 quarterly/business_executive/1691 error
+328/332 C0 quarterly/business_executive/0593 error
+329/332 C3 quarterly/business_executive/0593 error
+330/332 C3 quarterly/business_executive/0939 error
+331/332 C0 quarterly/marketing_manager/0324 ok
+332/332 C0 quarterly/sales_manager/1596 error
+{
+  "planned_records": 332,
+  "recorded_records": 332,
+  "successful_records": 326,
+  "all_planned_successful": false
+}

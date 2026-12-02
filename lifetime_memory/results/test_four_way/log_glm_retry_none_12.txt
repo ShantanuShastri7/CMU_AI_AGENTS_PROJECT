@@ -1,0 +1,7 @@
+324/324 C3 monthly/sales_manager/0233 error
+{
+  "planned_records": 324,
+  "recorded_records": 324,
+  "successful_records": 323,
+  "all_planned_successful": false
+}

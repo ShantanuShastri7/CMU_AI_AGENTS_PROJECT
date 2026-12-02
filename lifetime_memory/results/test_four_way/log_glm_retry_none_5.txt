@@ -1,0 +1,8 @@
+333/334 C3 monthly/marketing_manager/0181 error
+334/334 C0 monthly/sales_manager/0143 error
+{
+  "planned_records": 334,
+  "recorded_records": 334,
+  "successful_records": 332,
+  "all_planned_successful": false
+}

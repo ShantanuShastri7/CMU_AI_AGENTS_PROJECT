@@ -1,0 +1,25 @@
+{
+ "unique_statements": 8613,
+ "spend_usd": 0.0363,
+ "taus_days": {
+  "todo_list": 0.0,
+  "food_expenses": null,
+  "document": 1.5,
+  "preference": 0.0,
+  "goal": 6.5,
+  "step_tracker": null,
+  "calendar_event": 4.5
+ },
+ "kind_counts": {
+  "todo_list": 933,
+  "document": 984,
+  "preference": 5197,
+  "calendar_event": 761,
+  "goal": 736,
+  "food_expenses": 170,
+  "step_tracker": 33
+ },
+ "facts": 8814,
+ "ended_before_question": 7549,
+ "share_ended_before_question": 0.856
+}

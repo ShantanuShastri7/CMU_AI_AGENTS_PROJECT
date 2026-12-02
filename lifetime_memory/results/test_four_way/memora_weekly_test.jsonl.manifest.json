@@ -1,0 +1,11 @@
+{
+ "file": "memora_weekly_test.jsonl",
+ "histories": 93,
+ "masked_questions": 107,
+ "questions": 214,
+ "sessions": 5468,
+ "sessions_format": "structured",
+ "set": "memora/weekly",
+ "sha256": "931e4e63ac778fe978be212da341cbae20b5aa3e4597c5f5ce6efd458a890bc0",
+ "split": "test"
+}

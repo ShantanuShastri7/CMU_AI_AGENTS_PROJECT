@@ -1,0 +1,16 @@
+extends = "../../../configs/base.toml"
+
+[experiment]
+conditions = ["C0"]
+extraction = "llm"
+save_context = false
+
+[models.reader]
+cache_namespace = "lme-pilot-v1"
+
+[models.reader.extra_body]
+reasoning_effort = "none"
+
+[budget]
+max_api_attempts = 600
+max_reserved_tokens = 3000000

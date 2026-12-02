@@ -1,0 +1,8 @@
+315/316 C3 monthly/marketing_manager/0538 error
+316/316 C3 quarterly/marketing_manager/0001 error
+{
+  "planned_records": 316,
+  "recorded_records": 316,
+  "successful_records": 314,
+  "all_planned_successful": false
+}

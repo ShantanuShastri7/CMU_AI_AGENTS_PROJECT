@@ -1,0 +1,174 @@
+{
+ "rows": {
+  "C0": {
+   "ba": 47.5,
+   "pair": [
+    46.9,
+    48.0
+   ],
+   "cluster": [
+    46.9,
+    48.2
+   ],
+   "bad": 46
+  },
+  "C3": {
+   "ba": 47.1,
+   "pair": [
+    46.5,
+    47.6
+   ],
+   "cluster": [
+    46.7,
+    47.5
+   ],
+   "bad": 35
+  },
+  "LO-kind": {
+   "ba": 91.1,
+   "pair": [
+    90.2,
+    92.0
+   ],
+   "cluster": [
+    90.4,
+    91.9
+   ],
+   "bad": 41
+  },
+  "Both-kind": {
+   "ba": 90.6,
+   "pair": [
+    89.7,
+    91.6
+   ],
+   "cluster": [
+    89.9,
+    91.3
+   ],
+   "bad": 38
+  },
+  "LO-word": {
+   "ba": 69.6,
+   "pair": [
+    68.1,
+    71.1
+   ],
+   "cluster": [
+    68.0,
+    70.9
+   ],
+   "bad": 125
+  },
+  "Both-word": {
+   "ba": 68.8,
+   "pair": [
+    67.3,
+    70.4
+   ],
+   "cluster": [
+    67.9,
+    69.6
+   ],
+   "bad": 127
+  },
+  "Category rule": {
+   "ba": 93.6,
+   "pair": [
+    92.9,
+    94.4
+   ],
+   "cluster": [
+    93.3,
+    94.1
+   ],
+   "bad": null
+  }
+ },
+ "diffs": {
+  "C3 - C0": {
+   "diff": -0.4,
+   "pair": [
+    -0.9,
+    0.1
+   ]
+  },
+  "LO-kind - C0": {
+   "diff": 43.7,
+   "pair": [
+    42.8,
+    44.6
+   ]
+  },
+  "LO-word - C0": {
+   "diff": 22.1,
+   "pair": [
+    20.6,
+    23.8
+   ]
+  },
+  "Both-kind - C3": {
+   "diff": 43.6,
+   "pair": [
+    42.7,
+    44.5
+   ]
+  },
+  "Both-word - C3": {
+   "diff": 21.8,
+   "pair": [
+    20.2,
+    23.4
+   ]
+  },
+  "Both-kind - LO-kind": {
+   "diff": -0.5,
+   "pair": [
+    -1.0,
+    -0.0
+   ]
+  },
+  "Both-word - LO-word": {
+   "diff": -0.8,
+   "pair": [
+    -1.4,
+    -0.2
+   ]
+  },
+  "LO-kind - LO-word": {
+   "diff": 21.6,
+   "pair": [
+    19.9,
+    23.1
+   ]
+  },
+  "Both-kind - Both-word": {
+   "diff": 21.8,
+   "pair": [
+    20.2,
+    23.4
+   ]
+  },
+  "Category rule - LO-kind": {
+   "diff": 2.5,
+   "pair": [
+    2.0,
+    3.0
+   ]
+  },
+  "Category rule - Both-kind": {
+   "diff": 3.0,
+   "pair": [
+    2.5,
+    3.6
+   ]
+  },
+  "Category rule - Both-word": {
+   "diff": 24.8,
+   "pair": [
+    23.1,
+    26.5
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "file": "memora_monthly_test.jsonl",
+ "histories": 294,
+ "masked_questions": 424,
+ "questions": 848,
+ "sessions": 73260,
+ "sessions_format": "structured",
+ "set": "memora/monthly",
+ "sha256": "bc671bb02239567236f5e945b6be8baedbe6297194e0b9cfbced12a59a743764",
+ "split": "test"
+}

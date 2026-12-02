@@ -1,0 +1,76 @@
+{
+ "n_questions": 40,
+ "accuracy": {
+  "C0": 40.0,
+  "C3": 40.0,
+  "C3+word-prior end": 30.0,
+  "C3+per-kind end": 15.0
+ },
+ "by_category": {
+  "C0": {
+   "knowledge-update": 50.0,
+   "multi-session": 50.0,
+   "single-session-assistant": 25.0,
+   "single-session-preference": 0.0,
+   "single-session-user": 75.0,
+   "temporal-reasoning": 0.0
+  },
+  "C3": {
+   "knowledge-update": 50.0,
+   "multi-session": 50.0,
+   "single-session-assistant": 25.0,
+   "single-session-preference": 0.0,
+   "single-session-user": 75.0,
+   "temporal-reasoning": 0.0
+  },
+  "C3+word-prior end": {
+   "knowledge-update": 40.0,
+   "multi-session": 50.0,
+   "single-session-assistant": 25.0,
+   "single-session-preference": 0.0,
+   "single-session-user": 25.0,
+   "temporal-reasoning": 0.0
+  },
+  "C3+per-kind end": {
+   "knowledge-update": 25.0,
+   "multi-session": 0.0,
+   "single-session-assistant": 0.0,
+   "single-session-preference": 0.0,
+   "single-session-user": 25.0,
+   "temporal-reasoning": 0.0
+  }
+ },
+ "diffs": {
+  "C3+word-prior end-C3": {
+   "point": -10.0,
+   "lo": -22.5,
+   "hi": 0.0
+  },
+  "C3+per-kind end-C3": {
+   "point": -25.0,
+   "lo": -40.0,
+   "hi": -10.0
+  },
+  "C3+per-kind end-C3+word-prior end": {
+   "point": -15.0,
+   "lo": -27.5,
+   "hi": -5.0
+  },
+  "C3+word-prior end-C0": {
+   "point": -10.0,
+   "lo": -22.5,
+   "hi": 0.0
+  },
+  "C3+per-kind end-C0": {
+   "point": -25.0,
+   "lo": -40.0,
+   "hi": -12.5
+  },
+  "C3-C0": {
+   "point": 0.0,
+   "lo": -7.5,
+   "hi": 7.5
+  }
+ },
+ "label": "our extractor and judge prompts, not the team's pipeline, exploratory; DeepSeek V4 Flash reader and judge"
+}

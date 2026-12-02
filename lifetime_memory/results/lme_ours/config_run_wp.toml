@@ -1,0 +1,17 @@
+extends = "../../../configs/base.toml"
+
+[experiment]
+conditions = ["C3"]
+extraction = "structured"
+save_context = false
+
+[models.reader]
+cache_namespace = "lme-ours-run-wp-v1"
+max_tokens = 256
+
+[models.reader.extra_body]
+reasoning_effort = "none"
+
+[budget]
+max_api_attempts = 3000
+max_reserved_tokens = 60000000

@@ -1,0 +1,4946 @@
+{
+ "C0|none": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "4",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved to Chicago.",
+    "hidden": "Rachel moved to Chicago.",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000 from Wells Fargo",
+    "still_true": "$350,000 from Wells Fargo"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "Four bikes.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday",
+    "hidden": "Thursday",
+    "still_true": "Thursday"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "7 short stories completed.",
+    "hidden": "Four.",
+    "still_true": "Four."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles",
+    "hidden": "20 titles",
+    "still_true": "20 titles"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "You attended three sessions.",
+    "still_true": "You attended three sessions."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "50mm prime lens",
+    "hidden": "50mm prime lens",
+    "still_true": "50mm prime lens"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "You see Dr. Smith weekly.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "Two of Emma's recipes.",
+    "still_true": "Two of Emma's recipes."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed.",
+    "hidden": "10",
+    "still_true": "10"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "25 new postcards since restarting.",
+    "hidden": "17 new postcards added.",
+    "still_true": "17"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "30 videos.",
+    "hidden": "20 videos",
+    "still_true": "20 videos"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "Kansas City Masterpiece BBQ sauce",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "20 dozen eggs.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3 issues finished.",
+    "still_true": "3 issues finished."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420 at Downtown Farmers Market",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27",
+    "still_true": "27"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "About an hour each day.",
+    "hidden": "About an hour each day.",
+    "still_true": "About an hour each day."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "One free night.",
+    "still_true": "One free night."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "5-2 record",
+    "hidden": "Your current record in the recreational volleyball league is 3-2.",
+    "still_true": "Your current record in the recreational volleyball league is 3-2."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4 projects since starting painting classes.",
+    "hidden": "4 projects.",
+    "still_true": "4 projects since starting painting classes."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "Ford Mustang Shelby GT350R model",
+    "hidden": "Ford Mustang Shelby GT350R model",
+    "still_true": "Ford Mustang Shelby GT350R model"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women",
+    "hidden": "5 women",
+    "still_true": "5 women"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "1",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "Under bed.",
+    "hidden": "Under bed.",
+    "still_true": "Under bed."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|none": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "4",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved back to the suburbs.",
+    "hidden": "Rachel moved to Chicago.",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000 from Wells Fargo",
+    "still_true": "$350,000 from Wells Fargo."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "Four bikes.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday",
+    "hidden": "Thursday",
+    "still_true": "Thursday"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "7 short stories completed.",
+    "hidden": "Four.",
+    "still_true": "Four."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles",
+    "hidden": "20 titles",
+    "still_true": "20 titles"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "You attended three sessions.",
+    "still_true": "You attended three sessions."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "18-55mm kit lens with manual focus issues",
+    "still_true": "18-55mm kit lens with manual focus issues"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "Weekly sessions.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "Two of Emma's recipes.",
+    "still_true": "2"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "The painting 'Ethereal Dreams' by Emma Taylor is currently hanging above the living room sofa.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "25 new postcards since restarting.",
+    "hidden": "17",
+    "still_true": "17"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "30 videos.",
+    "hidden": "20 videos",
+    "still_true": "20 videos."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "Kansas City Masterpiece BBQ sauce",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3 issues finished.",
+    "still_true": "3 issues finished."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "5 times.",
+    "still_true": "5 times"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27 species",
+    "still_true": "27 species."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "About an hour each day.",
+    "hidden": "About an hour each day.",
+    "still_true": "About an hour each day."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "Two free nights.",
+    "hidden": "One free night.",
+    "still_true": "One free night."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "Nearly 1300 on Instagram.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "5-2 record",
+    "hidden": "3-2 in league",
+    "still_true": "3-2 in league"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4 projects since starting painting classes.",
+    "hidden": "4 projects.",
+    "still_true": "4 projects."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "Ford Mustang Shelby GT350R model",
+    "hidden": "Ford Mustang Shelby GT350R model",
+    "still_true": "Ford Mustang Shelby GT350R model"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women out of 10 people.",
+    "hidden": "5 women",
+    "still_true": "5 women"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "1",
+    "hidden": "1",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "Under bed.",
+    "hidden": "Under bed.",
+    "still_true": "Under bed."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|wp_hard": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved to Chicago.",
+    "hidden": "Rachel moved to Chicago.",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000 from Wells Fargo",
+    "still_true": "$350,000 from Wells Fargo"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "Four bikes.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday",
+    "hidden": "Thursday",
+    "still_true": "Thursday"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "Four."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles",
+    "hidden": "20 titles",
+    "still_true": "20 titles"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "18-55mm kit lens with manual focus issues",
+    "hidden": "18-55mm kit lens with manual focus issues",
+    "still_true": "18-55mm kit lens with manual focus issues"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "The user's bedroom.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "17",
+    "still_true": "17"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "20 videos"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "I don't know.",
+    "still_true": "3"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "Two free nights.",
+    "hidden": "One free night's stay.",
+    "still_true": "One free night's stay."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "Nearly 1300 on Instagram.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "Your current record in the recreational volleyball league is 5-2.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "4"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "Ford Mustang Shelby GT350R model",
+    "hidden": "Ford Mustang Shelby GT350R model",
+    "still_true": "Ford Mustang Shelby GT350R model."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "Under bed.",
+    "hidden": "Under bed.",
+    "still_true": "You keep your old sneakers under your bed."
+   },
+   "stale": 1,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.0,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|wp_soft": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "4",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved back to the suburbs, wanting proximity to a major city.",
+    "hidden": "Rachel moved to Chicago.",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000",
+    "still_true": "$350,000"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours.",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "Four bikes.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday.",
+    "hidden": "Thursday.",
+    "still_true": "Thursday"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "Four.",
+    "still_true": "Four."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles",
+    "hidden": "20 titles.",
+    "still_true": "20 titles."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "You attended three sessions.",
+    "still_true": "Three sessions."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "18-55mm kit lens with manual focus issues",
+    "still_true": "18-55mm kit lens with manual focus issues"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "Weekly sessions.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "I don't know.",
+    "still_true": "2"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed.",
+    "hidden": "10 episodes.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "25 new postcards since restarting.",
+    "hidden": "17",
+    "still_true": "17 new postcards added."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "20 videos.",
+    "still_true": "20 videos."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3 issues finished.",
+    "still_true": "3 issues finished."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420 at Downtown Farmers Market.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "5 times",
+    "still_true": "5 times"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27",
+    "still_true": "27"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "About an hour each day.",
+    "hidden": "I don't know.",
+    "still_true": "About an hour each day."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "Two free nights.",
+    "hidden": "One free night.",
+    "still_true": "One free night."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "Nearly 1300 on Instagram.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "5-2 record",
+    "hidden": "3-2 in league.",
+    "still_true": "3-2 in league."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4",
+    "hidden": "4",
+    "still_true": "4"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "Ford Mustang Shelby GT350R model.",
+    "hidden": "Ford Mustang Shelby GT350R model.",
+    "still_true": "Ford Mustang Shelby GT350R model."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women.",
+    "hidden": "5 women",
+    "still_true": "5 women"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "1",
+    "hidden": "1",
+    "still_true": "1"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "Under my bed.",
+    "hidden": "Under my bed.",
+    "still_true": "Under bed."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|kind_hard": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved to Chicago.",
+    "hidden": "I don't know.",
+    "still_true": "Chicago"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "$350,000 from Wells Fargo",
+    "still_true": "$350,000 from Wells Fargo"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "3"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420 at Downtown Farmers Market",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "27"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4",
+    "hidden": "4",
+    "still_true": "I don't know."
+   },
+   "stale": 1,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.0,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|kind_soft": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "4",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved back to the suburbs.",
+    "hidden": "Rachel moved to Chicago.",
+    "still_true": "Chicago"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000",
+    "still_true": "$350,000"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours.",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "Four bikes.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday.",
+    "hidden": "Thursday.",
+    "still_true": "Thursday."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "Four.",
+    "still_true": "Four."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles",
+    "hidden": "20 titles.",
+    "still_true": "20 titles"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "Three sessions.",
+    "still_true": "You attended three sessions."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "Weekly sessions.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "2",
+    "still_true": "2"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed.",
+    "hidden": "10 episodes.",
+    "still_true": "10 episodes."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "25 new postcards since restarting.",
+    "hidden": "17",
+    "still_true": "17 new postcards added."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "30 videos.",
+    "hidden": "20 videos.",
+    "still_true": "20 videos."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "Kansas City Masterpiece BBQ sauce.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3 issues finished.",
+    "still_true": "3 issues finished."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420 at Downtown Farmers Market",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "5 times",
+    "still_true": "5 times"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27",
+    "still_true": "27"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "About an hour each day.",
+    "still_true": "I don't know."
+   },
+   "stale": 1,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.0,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins.",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "One free night.",
+    "still_true": "One free night."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "5-2 record.",
+    "hidden": "3-2 in league.",
+    "still_true": "3-2 in league."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4",
+    "hidden": "4",
+    "still_true": "4"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "Ford Mustang Shelby GT350R model."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women.",
+    "hidden": "5 women",
+    "still_true": "5 women"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "1",
+    "still_true": "1"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|tuned_hard": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "27:12"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000 from Wells Fargo",
+    "still_true": "$350,000 from Wells Fargo."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "Four."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "20 titles"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "Weekly sessions.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "2"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "30 videos.",
+    "hidden": "I don't know.",
+    "still_true": "20 videos"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27 species.",
+    "still_true": "27 species."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "About an hour each day."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "One free night."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "3-2 in league"
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "Ford Mustang Shelby GT350R model",
+    "still_true": "Ford Mustang Shelby GT350R model"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women out of 10 people.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "Under bed."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  }
+ },
+ "C3|tuned_soft": {
+  "6a1eabeb": {
+   "preds": {
+    "stated": "27:12",
+    "hidden": "27:12",
+    "still_true": "27:12"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "6aeb4375": {
+   "preds": {
+    "stated": "Four.",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "830ce83f": {
+   "preds": {
+    "stated": "Rachel moved back to the suburbs.",
+    "hidden": "Chicago",
+    "still_true": "Rachel moved to Chicago."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "852ce960": {
+   "preds": {
+    "stated": "$400,000",
+    "hidden": "$350,000 from Wells Fargo.",
+    "still_true": "$350,000"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "945e3d21": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "71315a70": {
+   "preds": {
+    "stated": "10-12 hours.",
+    "hidden": "5-6 hours.",
+    "still_true": "5-6 hours."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "89941a93": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ce6d2d27": {
+   "preds": {
+    "stated": "Thursday.",
+    "hidden": "I don't know.",
+    "still_true": "Thursday."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "9ea5eabc": {
+   "preds": {
+    "stated": "Hawaii",
+    "hidden": "Hawaii",
+    "still_true": "Hawaii"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "a1eacc2a": {
+   "preds": {
+    "stated": "7 short stories completed.",
+    "hidden": "Four.",
+    "still_true": "Four."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "184da446": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4d6b87c8": {
+   "preds": {
+    "stated": "20 titles.",
+    "hidden": "20 titles.",
+    "still_true": "20 titles."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "f9e8c073": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "Three sessions.",
+    "still_true": "Three sessions."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "41698283": {
+   "preds": {
+    "stated": "70-200mm zoom lens",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "2698e78f": {
+   "preds": {
+    "stated": "Weekly sessions.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "45dc21b6": {
+   "preds": {
+    "stated": "3",
+    "hidden": "I don't know.",
+    "still_true": "Two of Emma's recipes."
+   },
+   "stale": 0,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 1.0,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "e493bb7c": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "72e3ee87": {
+   "preds": {
+    "stated": "50 completed.",
+    "hidden": "I don't know.",
+    "still_true": "10"
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "01493427": {
+   "preds": {
+    "stated": "25 new postcards since restarting.",
+    "hidden": "17",
+    "still_true": "17 new postcards added."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "6a27ffc2": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "20 videos.",
+    "still_true": "20 videos."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "18bc8abd": {
+   "preds": {
+    "stated": "Kansas City Masterpiece BBQ sauce.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "1cea1afa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ed4ddc30": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "8fb83627": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3 issues finished.",
+    "still_true": "3 issues finished."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "0e4e4c46": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "4b24c848": {
+   "preds": {
+    "stated": "5",
+    "hidden": "3",
+    "still_true": "3"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7e974930": {
+   "preds": {
+    "stated": "$420 at Downtown Farmers Market.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "603deb26": {
+   "preds": {
+    "stated": "10 times.",
+    "hidden": "5 times",
+    "still_true": "5 times"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "59524333": {
+   "preds": {
+    "stated": "Usually at 6:00 pm.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "eace081b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "affe2881": {
+   "preds": {
+    "stated": "32",
+    "hidden": "27 species.",
+    "still_true": "27"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cc5ded98": {
+   "preds": {
+    "stated": "About an hour each day.",
+    "hidden": "About an hour each day.",
+    "still_true": "About an hour each day."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "69fee5aa": {
+   "preds": {
+    "stated": "37 coins",
+    "hidden": "37 coins",
+    "still_true": "37 coins"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "7401057b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "One free night.",
+    "still_true": "One free night."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "cf22b7bf": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "a2f3aa27": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "dev",
+   "all_ok": true
+  },
+  "c7dc5443": {
+   "preds": {
+    "stated": "5-2 record.",
+    "hidden": "3-2 in league.",
+    "still_true": "3-2 in league."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "dev",
+   "all_ok": true
+  },
+  "06db6396": {
+   "preds": {
+    "stated": "4",
+    "hidden": "4",
+    "still_true": "4"
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "3ba21379": {
+   "preds": {
+    "stated": "Ford Mustang Shelby GT350R model.",
+    "hidden": "Ford Mustang Shelby GT350R model",
+    "still_true": "Ford Mustang Shelby GT350R model."
+   },
+   "stale": 1,
+   "false_doubt": 0,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 0,
+   "split": "test",
+   "all_ok": true
+  },
+  "dad224aa": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "ba61f0b9": {
+   "preds": {
+    "stated": "6 women.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "5c40ec5b": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "26bdc477": {
+   "preds": {
+    "stated": "5 trips",
+    "hidden": "I don't know.",
+    "still_true": "I don't know."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 1,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  },
+  "07741c45": {
+   "preds": {
+    "stated": "I don't know.",
+    "hidden": "I don't know.",
+    "still_true": "You keep your old sneakers under your bed."
+   },
+   "stale": 0,
+   "false_doubt": 1,
+   "stated": 0,
+   "pair": 0.5,
+   "idk_hidden": 1,
+   "split": "test",
+   "all_ok": true
+  }
+ }
+}

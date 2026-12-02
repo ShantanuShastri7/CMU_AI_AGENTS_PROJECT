@@ -1,0 +1,26 @@
+{
+ "test_records": 3400,
+ "kind_unparsed": 0,
+ "kind_lifetimes_days": {
+  "todo_list": 0.0,
+  "food_expenses": null,
+  "document": 1.5,
+  "preference": 0.0,
+  "goal": 6.5,
+  "step_tracker": null,
+  "calendar_event": 4.5
+ },
+ "word_prior_shift": 3.75,
+ "none": {
+  "facts_with_end_date": 0,
+  "histories": 1061
+ },
+ "kind_model": {
+  "facts_with_end_date": 1921,
+  "histories": 1061
+ },
+ "word_prior": {
+  "facts_with_end_date": 3400,
+  "histories": 1061
+ }
+}

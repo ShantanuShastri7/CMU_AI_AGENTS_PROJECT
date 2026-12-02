@@ -1,0 +1,28 @@
+{
+  "upstream_sha256": "ecce9c4c79dc89d99534ac17b383a5cbb5b9f0c69ee98adaf0684742e3d95251",
+  "models": {
+    "kind": "openai",
+    "model": "accounts/fireworks/models/glm-5p3",
+    "endpoint": "https://api.fireworks.ai/inference/v1",
+    "cache_namespace": "fireworks-judge-v1"
+  },
+  "settings": {
+    "kind": "openai",
+    "base_url_env": "FIREWORKS_BASE_URL",
+    "api_key_env": "FIREWORKS_API_KEY",
+    "model_env": "FIREWORKS_MODEL",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "context_window": 32768,
+    "timeout": 600,
+    "retries": 2,
+    "cache_namespace": "fireworks-judge-v1",
+    "base_url": "https://api.fireworks.ai/inference/v1",
+    "extra_body": {
+      "reasoning_effort": "low"
+    }
+  },
+  "prediction_sha256": "d4964cfa21d52cfd5e3a49d2bcfd02cc1a457a90a8970885181c37a4badba766",
+  "dataset_sha256": "f22009671098c8416a22041b14d3c178258ef5555767074872e66e2220211b5d",
+  "label": "upstream LongMemEval rubric; configured judge model (report model differences)"
+}

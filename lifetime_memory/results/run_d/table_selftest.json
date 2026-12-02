@@ -1,0 +1,170 @@
+{
+ "his frozen": {
+  "C1": 0.38,
+  "C2": 0.32,
+  "C3": 0.32
+ },
+ "self": {
+  "C1": 0.38,
+  "C2": 0.32,
+  "C3": 0.32
+ },
+ "harm": [
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "all",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "current-mode",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "all",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "current-mode",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "all",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "current-mode",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "self",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+286/302 C0 quarterly/financial_analyst/0985 error
+287/302 C3 quarterly/financial_analyst/0985 error
+288/302 C3 weekly/marketing_manager/0008 error
+289/302 C0 monthly/financial_analyst/0101 error
+290/302 C0 quarterly/marketing_manager/0444 error
+291/302 C3 quarterly/sales_manager/0389 error
+292/302 C0 quarterly/financial_analyst/1377 error
+293/302 C3 quarterly/financial_analyst/1377 error
+294/302 C0 monthly/startup_founder/0283 ok
+295/302 C0 monthly/startup_founder/0311 error
+296/302 C3 monthly/startup_founder/0311 error
+297/302 C0 quarterly/financial_analyst/1635 error
+298/302 C3 quarterly/financial_analyst/1635 error
+299/302 C0 quarterly/sales_manager/0187 error
+300/302 C3 quarterly/sales_manager/0187 error
+301/302 C0 weekly/startup_founder/0025 error
+302/302 C3 weekly/startup_founder/0025 error
+{
+  "planned_records": 302,
+  "recorded_records": 302,
+  "successful_records": 286,
+  "all_planned_successful": false
+}

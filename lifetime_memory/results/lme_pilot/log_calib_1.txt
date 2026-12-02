@@ -1,0 +1,7 @@
+1/1 C0 031748ae_abs error
+{
+  "planned_records": 1,
+  "recorded_records": 1,
+  "successful_records": 0,
+  "all_planned_successful": false
+}

@@ -1,0 +1,5 @@
+{"step": "extract", "history": "lme-8c375b361da013f37412", "input_tokens": 122194, "output_tokens": 7158, "usd": 0.00956, "calls": 53, "salvaged": 0, "skipped": 0, "facts": 229, "truncated": 0}
+{"step": "extract", "history": "lme-a869182f1d47b8ba2417", "input_tokens": 120499, "output_tokens": 7555, "usd": 0.00949, "calls": 52, "salvaged": 0, "skipped": 0, "facts": 239, "truncated": 0}
+{"step": "extract", "history": "lme-dc0d604f967dd0ff3070", "input_tokens": 117640, "output_tokens": 6769, "usd": 0.00918, "calls": 47, "salvaged": 0, "skipped": 0, "facts": 209, "truncated": 0}
+{"step": "extract", "history": "lme-c9f43eed411ae20dd0f8", "input_tokens": 119660, "output_tokens": 6415, "usd": 0.00927, "calls": 46, "salvaged": 0, "skipped": 0, "facts": 204, "truncated": 0}
+{"step": "extract", "history": "lme-e1b50096c7a5e3853eee", "input_tokens": 119848, "output_tokens": 7202, "usd": 0.0094, "calls": 50, "salvaged": 0, "skipped": 0, "facts": 231, "truncated": 0}

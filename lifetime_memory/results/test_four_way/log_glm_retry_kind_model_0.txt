@@ -1,0 +1,11 @@
+400/404 C0 weekly/business_executive/0066 error
+401/404 C3 quarterly/financial_analyst/0448 error
+402/404 C0 weekly/sales_manager/0055 error
+403/404 C3 quarterly/business_executive/0007 error
+404/404 C0 monthly/business_executive/0003 error
+{
+  "planned_records": 404,
+  "recorded_records": 404,
+  "successful_records": 399,
+  "all_planned_successful": false
+}

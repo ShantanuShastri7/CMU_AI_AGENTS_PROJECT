@@ -1,0 +1,16 @@
+301/310 C0 monthly/startup_founder/0452 error
+302/310 C0 quarterly/financial_analyst/1382 error
+303/310 C3 quarterly/financial_analyst/1382 error
+304/310 C3 weekly/sales_manager/0047 error
+305/310 C0 quarterly/business_executive/0011 error
+306/310 C3 quarterly/business_executive/0011 error
+307/310 C0 quarterly/marketing_manager/0512 error
+308/310 C3 weekly/startup_founder/0080 error
+309/310 C0 quarterly/business_executive/0059 error
+310/310 C0 quarterly/business_executive/0748 error
+{
+  "planned_records": 310,
+  "recorded_records": 310,
+  "successful_records": 300,
+  "all_planned_successful": false
+}

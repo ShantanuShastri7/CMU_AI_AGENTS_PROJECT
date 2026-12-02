@@ -1,0 +1,11 @@
+374/378 C0 quarterly/financial_analyst/0337 error
+375/378 C0 quarterly/financial_analyst/0354 error
+376/378 C0 monthly/business_executive/0394 error
+377/378 C3 quarterly/financial_analyst/1297 error
+378/378 C0 quarterly/business_executive/1096 error
+{
+  "planned_records": 378,
+  "recorded_records": 378,
+  "successful_records": 373,
+  "all_planned_successful": false
+}

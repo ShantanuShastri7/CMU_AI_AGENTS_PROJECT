@@ -1,0 +1,11 @@
+{
+ "facts_test": {
+  "transfer V1": 51.5625,
+  "transfer V2": 50.0,
+  "transfer V3": 54.6875,
+  "transfer V4": 53.125,
+  "tuned V1": 60.9375,
+  "tuned V2": 57.8125,
+  "one tuned age threshold (14.15 days, step 1)": 65.625
+ }
+}

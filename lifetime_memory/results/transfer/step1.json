@@ -1,0 +1,116 @@
+{
+ "threshold_days": 14.15,
+ "dev": {
+  "tuned age threshold (dev)": {
+   "ba": 79.2,
+   "lo": 66.7,
+   "hi": 91.7,
+   "vs_ref": "-"
+  },
+  "word prior (Memora shift)": {
+   "ba": 54.2,
+   "lo": 50.0,
+   "hi": 62.5,
+   "vs_ref": "-25.0 [-37.5, -12.5]"
+  },
+  "zero-shot duration (shift 0)": {
+   "ba": 54.2,
+   "lo": 50.0,
+   "hi": 62.5,
+   "vs_ref": "-25.0 [-37.5, -12.5]"
+  },
+  "per-kind (Memora lifetimes)": {
+   "ba": 54.2,
+   "lo": 50.0,
+   "hi": 62.5,
+   "vs_ref": "-25.0 [-37.5, -12.5]"
+  },
+  "word prior (shift tuned on 12 dev)": {
+   "ba": 62.5,
+   "lo": 50.0,
+   "hi": 75.0,
+   "vs_ref": "-16.7 [-29.2, -4.2]"
+  },
+  "zero-shot duration (shift tuned on 12 dev)": {
+   "ba": 58.3,
+   "lo": 50.0,
+   "hi": 70.8,
+   "vs_ref": "-20.8 [-37.5, -8.3]"
+  },
+  "never ends": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-29.2 [-41.7, -16.7]"
+  },
+  "always ends": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-29.2 [-41.7, -16.7]"
+  }
+ },
+ "test": {
+  "tuned age threshold (dev)": {
+   "ba": 65.6,
+   "lo": 57.8,
+   "hi": 73.4,
+   "vs_ref": "-"
+  },
+  "word prior (Memora shift)": {
+   "ba": 62.5,
+   "lo": 54.7,
+   "hi": 70.3,
+   "vs_ref": "-3.1 [-10.9, +6.2]"
+  },
+  "zero-shot duration (shift 0)": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-15.6 [-23.4, -7.8]"
+  },
+  "per-kind (Memora lifetimes)": {
+   "ba": 54.7,
+   "lo": 50.0,
+   "hi": 60.9,
+   "vs_ref": "-10.9 [-18.8, -3.1]"
+  },
+  "word prior (shift tuned on 12 dev)": {
+   "ba": 57.8,
+   "lo": 51.6,
+   "hi": 64.1,
+   "vs_ref": "-7.8 [-15.6, +0.0]"
+  },
+  "zero-shot duration (shift tuned on 12 dev)": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-15.6 [-23.4, -7.8]"
+  },
+  "never ends": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-15.6 [-23.4, -7.8]"
+  },
+  "always ends": {
+   "ba": 50.0,
+   "lo": 50.0,
+   "hi": 50.0,
+   "vs_ref": "-15.6 [-23.4, -7.8]"
+  }
+ },
+ "kinds": {
+  "preference": 23,
+  "document": 7,
+  "calendar_event": 7,
+  "todo_list": 1,
+  "goal": 5,
+  "food_expenses": 1
+ },
+ "shifts": {
+  "memora": 3.75,
+  "word_dev": 1.0,
+  "zero_dev": 1.7000000000000002
+ }
+}

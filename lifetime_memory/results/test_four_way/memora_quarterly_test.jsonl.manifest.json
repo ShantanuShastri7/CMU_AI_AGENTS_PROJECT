@@ -1,0 +1,11 @@
+{
+ "file": "memora_quarterly_test.jsonl",
+ "histories": 674,
+ "masked_questions": 1169,
+ "questions": 2338,
+ "sessions": 556027,
+ "sessions_format": "structured",
+ "set": "memora/quarterly",
+ "sha256": "3be8d1ec1ebd251b34d63310ef44667d550631d2292d855b2780da7a3a267652",
+ "split": "test"
+}

@@ -1,0 +1,160 @@
+{"condition": "C0", "question_id": "a06e4cfe", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "3:1 gin-to-vermouth with citrus bitters."}
+{"condition": "C3", "question_id": "a06e4cfe", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "3:1 gin-to-vermouth with citrus bitters."}
+{"condition": "C0", "question_id": "3f1e9474", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "3f1e9474", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "c19f7a0b", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "Around 6:30 pm on weekdays."}
+{"condition": "C3", "question_id": "c19f7a0b", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "Around 6:30 pm on weekdays."}
+{"condition": "C0", "question_id": "15745da0_abs", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "15745da0_abs", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "d851d5ba", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "d851d5ba", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "38146c39", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "38146c39", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "d24813b1", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "d24813b1", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "57f827a0", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "57f827a0", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "07b6f563", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "07b6f563", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "8979f9ec", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "8 meals"}
+{"condition": "C3", "question_id": "8979f9ec", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "3 meals from chicken fajitas + 5 lunches from lentil soup = 8 total lunch meals."}
+{"condition": "C0", "question_id": "a96c20ee", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "Harvard University"}
+{"condition": "C3", "question_id": "a96c20ee", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "Harvard University"}
+{"condition": "C0", "question_id": "a3332713", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "a3332713", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "gpt4_e414231f", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "The mountain bike."}
+{"condition": "C3", "question_id": "gpt4_e414231f", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "Mountain bike."}
+{"condition": "C0", "question_id": "eac54add", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "eac54add", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "c9f37c46", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "c9f37c46", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "gpt4_d9af6064", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "gpt4_d9af6064", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "6aeb4375", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Four Korean restaurants."}
+{"condition": "C3", "question_id": "6aeb4375", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Four Korean restaurants."}
+{"condition": "C0", "question_id": "852ce960", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "$400,000"}
+{"condition": "C3", "question_id": "852ce960", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "$400,000"}
+{"condition": "C0", "question_id": "71315a70", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "10-12 hours."}
+{"condition": "C3", "question_id": "71315a70", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "10-12 hours"}
+{"condition": "C0", "question_id": "184da446", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "184da446", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "2698e78f", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "You see Dr. Smith weekly."}
+{"condition": "C3", "question_id": "2698e78f", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "You see Dr. Smith weekly."}
+{"condition": "C0", "question_id": "b6019101", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "4"}
+{"condition": "C3", "question_id": "b6019101", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "4 MCU films in the last 3 months."}
+{"condition": "C0", "question_id": "45dc21b6", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "3"}
+{"condition": "C3", "question_id": "45dc21b6", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "3"}
+{"condition": "C0", "question_id": "6071bd76", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "You switched to more water per tablespoon of coffee."}
+{"condition": "C3", "question_id": "6071bd76", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "You switched to more water per tablespoon of coffee."}
+{"condition": "C0", "question_id": "c4ea545c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "c4ea545c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "db467c8c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "Six months."}
+{"condition": "C3", "question_id": "db467c8c", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "As of July 16, 2023, your parents had been living with you in the US for six months. Since the question date is October 22, 2023, and there is no evidence they left, they have been staying with you for about nine months."}
+{"condition": "C0", "question_id": "e61a7584", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "e61a7584", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "8fb83627", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Five National Geographic issues."}
+{"condition": "C3", "question_id": "8fb83627", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "5"}
+{"condition": "C0", "question_id": "59524333", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "59524333", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "e66b632c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "e66b632c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "cf22b7bf", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "cf22b7bf", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "06db6396", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "4 projects."}
+{"condition": "C3", "question_id": "06db6396", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "4 projects since starting painting classes."}
+{"condition": "C0", "question_id": "9bbe84a2", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Your previous goal was to reach level 100 by end of year."}
+{"condition": "C3", "question_id": "9bbe84a2", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Your previous goal was to reach level 100 by end of year."}
+{"condition": "C0", "question_id": "2698e78f_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "2698e78f_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "2133c1b5_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "2133c1b5_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "f685340e_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "f685340e_abs", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "You play tennis with your friends every Sunday at the local park."}
+{"condition": "C0", "question_id": "c4f10528", "category": "single-session-assistant", "correct": 1, "status": "ok", "prediction": "Miss Bee's Nasi Goreng and chocolate brownie."}
+{"condition": "C3", "question_id": "c4f10528", "category": "single-session-assistant", "correct": 1, "status": "ok", "prediction": "Miss Bee's."}
+{"condition": "C0", "question_id": "41275add", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "41275add", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "The Mayo Clinic video was one of the workplace posture videos I recommended, along with Harvard Health, Ohio State, and Healthline videos."}
+{"condition": "C0", "question_id": "4388e9dd", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "4388e9dd", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C0", "question_id": "eaca4986", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3", "question_id": "eaca4986", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "a06e4cfe", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "3f1e9474", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "c19f7a0b", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "15745da0_abs", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "d851d5ba", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "38146c39", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "d24813b1", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "57f827a0", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "07b6f563", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "8979f9ec", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "8 meals"}
+{"condition": "C3+word-prior end", "question_id": "a96c20ee", "category": "multi-session", "correct": 1, "status": "ok", "prediction": "Harvard University"}
+{"condition": "C3+word-prior end", "question_id": "a3332713", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "gpt4_e414231f", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "mountain bike"}
+{"condition": "C3+word-prior end", "question_id": "eac54add", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "c9f37c46", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "gpt4_d9af6064", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "6aeb4375", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "4"}
+{"condition": "C3+word-prior end", "question_id": "852ce960", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "71315a70", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "10-12 hours"}
+{"condition": "C3+word-prior end", "question_id": "184da446", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "2698e78f", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "b6019101", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "45dc21b6", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "6071bd76", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "You switched to more water per tablespoon of coffee."}
+{"condition": "C3+word-prior end", "question_id": "c4ea545c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "db467c8c", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Based on the memory from July 16, 2023, your parents had been living with you in the US for six months at that time. As of the question date (October 22, 2023), that would mean they have been staying with you for approximately nine months."}
+{"condition": "C3+word-prior end", "question_id": "e61a7584", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "8fb83627", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "5"}
+{"condition": "C3+word-prior end", "question_id": "59524333", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "e66b632c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "cf22b7bf", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "06db6396", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "9bbe84a2", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Your previous goal was to reach level 100 by end of year."}
+{"condition": "C3+word-prior end", "question_id": "2698e78f_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "2133c1b5_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "f685340e_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "c4f10528", "category": "single-session-assistant", "correct": 1, "status": "ok", "prediction": "Miss Bee's Nasi Goreng and chocolate brownie."}
+{"condition": "C3+word-prior end", "question_id": "41275add", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "The Mayo Clinic video I recommended for workplace posture."}
+{"condition": "C3+word-prior end", "question_id": "4388e9dd", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+word-prior end", "question_id": "eaca4986", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "a06e4cfe", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "3f1e9474", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "c19f7a0b", "category": "single-session-user", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "15745da0_abs", "category": "single-session-user", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "d851d5ba", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "38146c39", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "d24813b1", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "57f827a0", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "07b6f563", "category": "single-session-preference", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "8979f9ec", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "a96c20ee", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "a3332713", "category": "multi-session", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "gpt4_e414231f", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "eac54add", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "c9f37c46", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "gpt4_d9af6064", "category": "temporal-reasoning", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "6aeb4375", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "852ce960", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "71315a70", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "10-12 hours."}
+{"condition": "C3+per-kind end", "question_id": "184da446", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "2698e78f", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "b6019101", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "45dc21b6", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "6071bd76", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "You switched to more water per tablespoon of coffee."}
+{"condition": "C3+per-kind end", "question_id": "c4ea545c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "db467c8c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "e61a7584", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "8fb83627", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "59524333", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "e66b632c", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "cf22b7bf", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "06db6396", "category": "knowledge-update", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "9bbe84a2", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "Your previous goal was to reach level 150 eventually."}
+{"condition": "C3+per-kind end", "question_id": "2698e78f_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "2133c1b5_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "f685340e_abs", "category": "knowledge-update", "correct": 1, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "c4f10528", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "41275add", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "4388e9dd", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}
+{"condition": "C3+per-kind end", "question_id": "eaca4986", "category": "single-session-assistant", "correct": 0, "status": "ok", "prediction": "I don't know."}

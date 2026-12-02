@@ -1,0 +1,17 @@
+308/318 C0 quarterly/marketing_manager/1279 error
+309/318 C3 quarterly/marketing_manager/1279 error
+310/318 C0 quarterly/business_executive/1026 error
+311/318 C3 quarterly/financial_analyst/0375 error
+312/318 C0 quarterly/business_executive/0058 error
+313/318 C3 quarterly/business_executive/0058 error
+314/318 C3 quarterly/sales_manager/1093 ok
+315/318 C3 quarterly/marketing_manager/0149 error
+316/318 C0 quarterly/marketing_manager/0203 error
+317/318 C3 quarterly/marketing_manager/0203 error
+318/318 C0 quarterly/sales_manager/0921 error
+{
+  "planned_records": 318,
+  "recorded_records": 318,
+  "successful_records": 308,
+  "all_planned_successful": false
+}

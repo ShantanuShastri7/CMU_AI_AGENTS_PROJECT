@@ -1,0 +1,14 @@
+309/316 C3 quarterly/marketing_manager/0001 error
+310/316 C0 weekly/financial_analyst/0033 error
+311/316 C3 weekly/financial_analyst/0033 error
+312/316 C0 quarterly/business_executive/1534 error
+313/316 C3 quarterly/business_executive/1534 error
+314/316 C0 quarterly/startup_founder/1550 error
+315/316 C0 quarterly/startup_founder/1052 error
+316/316 C3 quarterly/startup_founder/1118 error
+{
+  "planned_records": 316,
+  "recorded_records": 316,
+  "successful_records": 308,
+  "all_planned_successful": false
+}

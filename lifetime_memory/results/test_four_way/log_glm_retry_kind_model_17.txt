@@ -1,0 +1,10 @@
+347/350 C0 monthly/business_executive/0221 error
+348/350 C0 quarterly/business_executive/0850 error
+349/350 C0 weekly/marketing_manager/0029 error
+350/350 C0 monthly/marketing_manager/0134 error
+{
+  "planned_records": 350,
+  "recorded_records": 350,
+  "successful_records": 346,
+  "all_planned_successful": false
+}

@@ -1,0 +1,8 @@
+extends = "../canvas_dev/base_common.toml"
+
+[experiment]
+conditions = ["C0", "C3"]
+
+[models.reader]
+cache_namespace = "test-four-way-glm-none-v1"
+max_tokens = 1024

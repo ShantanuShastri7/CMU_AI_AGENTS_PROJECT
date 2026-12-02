@@ -1,0 +1,16 @@
+extends = "../../../configs/base.toml"
+
+[models.reader]
+cache_namespace = "lme-ours-v1"
+max_tokens = 256
+
+[models.reader.extra_body]
+reasoning_effort = "none"
+
+[models.extractor]
+copy_from = "reader"
+max_tokens = 1500
+
+[budget]
+max_api_attempts = 6000
+max_reserved_tokens = 60000000

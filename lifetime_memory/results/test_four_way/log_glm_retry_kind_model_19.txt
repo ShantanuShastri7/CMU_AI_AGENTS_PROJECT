@@ -1,0 +1,10 @@
+375/378 C0 quarterly/sales_manager/0246 error
+376/378 C0 quarterly/startup_founder/0144 error
+377/378 C0 quarterly/startup_founder/0457 error
+378/378 C3 quarterly/startup_founder/0457 error
+{
+  "planned_records": 378,
+  "recorded_records": 378,
+  "successful_records": 374,
+  "all_planned_successful": false
+}

@@ -1,0 +1,107 @@
+{
+ "dev": {
+  "C0|none": {
+   "stale": 33.3,
+   "false_doubt": 66.7,
+   "stated": 41.7,
+   "pair": 50.0
+  },
+  "C3|none": {
+   "stale": 33.3,
+   "false_doubt": 66.7,
+   "stated": 41.7,
+   "pair": 50.0
+  },
+  "C3|wp_hard": {
+   "stale": 16.7,
+   "false_doubt": 83.3,
+   "stated": 41.7,
+   "pair": 50.0
+  },
+  "C3|wp_soft": {
+   "stale": 25.0,
+   "false_doubt": 66.7,
+   "stated": 41.7,
+   "pair": 54.2
+  },
+  "C3|kind_hard": {
+   "stale": 0.0,
+   "false_doubt": 100.0,
+   "stated": 0.0,
+   "pair": 50.0
+  },
+  "C3|kind_soft": {
+   "stale": 33.3,
+   "false_doubt": 75.0,
+   "stated": 33.3,
+   "pair": 45.8
+  },
+  "C3|tuned_hard": {
+   "stale": 0.0,
+   "false_doubt": 75.0,
+   "stated": 8.3,
+   "pair": 62.5
+  },
+  "C3|tuned_soft": {
+   "stale": 33.3,
+   "false_doubt": 66.7,
+   "stated": 33.3,
+   "pair": 50.0
+  }
+ },
+ "test": {
+  "C0|none": {
+   "stale": 65.6,
+   "false_doubt": 34.4,
+   "stated": 53.1,
+   "pair": 50.0
+  },
+  "C3|none": {
+   "stale": 65.6,
+   "false_doubt": 34.4,
+   "stated": 59.4,
+   "pair": 50.0
+  },
+  "C3|wp_hard": {
+   "stale": 34.4,
+   "false_doubt": 56.2,
+   "stated": 31.2,
+   "pair": 54.7
+  },
+  "C3|wp_soft": {
+   "stale": 62.5,
+   "false_doubt": 34.4,
+   "stated": 50.0,
+   "pair": 51.6
+  },
+  "C3|kind_hard": {
+   "stale": 9.4,
+   "false_doubt": 84.4,
+   "stated": 12.5,
+   "pair": 53.1
+  },
+  "C3|kind_soft": {
+   "stale": 59.4,
+   "false_doubt": 37.5,
+   "stated": 53.1,
+   "pair": 51.6
+  },
+  "C3|tuned_hard": {
+   "stale": 18.8,
+   "false_doubt": 59.4,
+   "stated": 25.0,
+   "pair": 60.9
+  },
+  "C3|tuned_soft": {
+   "stale": 53.1,
+   "false_doubt": 40.6,
+   "stated": 53.1,
+   "pair": 53.1
+  }
+ },
+ "pick": {
+  "wp": "soft",
+  "kind": "hard",
+  "tuned": "hard"
+ }
+}

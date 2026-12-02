@@ -1,0 +1,11 @@
+328/332 C0 quarterly/financial_analyst/0115 error
+329/332 C3 quarterly/financial_analyst/0115 error
+330/332 C3 monthly/business_executive/0273 error
+331/332 C0 monthly/financial_analyst/0548 error
+332/332 C0 quarterly/marketing_manager/0375 error
+{
+  "planned_records": 332,
+  "recorded_records": 332,
+  "successful_records": 327,
+  "all_planned_successful": false
+}

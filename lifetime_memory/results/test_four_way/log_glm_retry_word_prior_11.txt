@@ -1,0 +1,19 @@
+346/358 C0 monthly/marketing_manager/0032 error
+347/358 C3 monthly/marketing_manager/0032 error
+348/358 C3 quarterly/marketing_manager/0845 error
+349/358 C0 monthly/startup_founder/0342 error
+350/358 C3 quarterly/marketing_manager/0212 error
+351/358 C0 quarterly/sales_manager/0476 error
+352/358 C3 quarterly/financial_analyst/1337 error
+353/358 C0 quarterly/financial_analyst/1705 error
+354/358 C3 quarterly/financial_analyst/1705 error
+355/358 C0 monthly/startup_founder/0402 error
+356/358 C3 monthly/startup_founder/0402 error
+357/358 C3 quarterly/marketing_manager/0382 error
+358/358 C0 monthly/marketing_manager/0285 error
+{
+  "planned_records": 358,
+  "recorded_records": 358,
+  "successful_records": 345,
+  "all_planned_successful": false
+}

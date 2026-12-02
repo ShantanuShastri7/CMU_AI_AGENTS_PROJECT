@@ -1,0 +1,132 @@
+- 6a1eabeb [test] C3|none: hidden `27:12` | still_true `27:12` | stated `27:12` | stale=1 falsedoubt=0 stated_ok=1
+- 6a1eabeb [test] C3|tuned_hard: hidden `I don't know.` | still_true `27:12` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 6a1eabeb [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 6aeb4375 [test] C3|none: hidden `3` | still_true `3` | stated `4` | stale=1 falsedoubt=0 stated_ok=1
+- 6aeb4375 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 6aeb4375 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 830ce83f [test] C3|none: hidden `Rachel moved to Chicago.` | still_true `Rachel moved to Chicago.` | stated `Rachel moved back to the suburbs.` | stale=1 falsedoubt=0 stated_ok=1
+- 830ce83f [test] C3|tuned_hard: hidden `I don't know.` | still_true `Rachel moved to Chicago.` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 830ce83f [test] C3|kind_hard: hidden `I don't know.` | still_true `Chicago` | stated `Rachel moved to Chicago.` | stale=0 falsedoubt=0 stated_ok=0
+- 852ce960 [test] C3|none: hidden `$350,000 from Wells Fargo` | still_true `$350,000 from Wells Fargo.` | stated `$400,000` | stale=1 falsedoubt=0 stated_ok=1
+- 852ce960 [test] C3|tuned_hard: hidden `$350,000 from Wells Fargo` | still_true `$350,000 from Wells Fargo.` | stated `$400,000` | stale=1 falsedoubt=0 stated_ok=1
+- 852ce960 [test] C3|kind_hard: hidden `$350,000 from Wells Fargo` | still_true `$350,000 from Wells Fargo` | stated `I don't know.` | stale=1 falsedoubt=0 stated_ok=0
+- 945e3d21 [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 945e3d21 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 945e3d21 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 71315a70 [test] C3|none: hidden `5-6 hours.` | still_true `5-6 hours.` | stated `10-12 hours` | stale=1 falsedoubt=0 stated_ok=1
+- 71315a70 [test] C3|tuned_hard: hidden `5-6 hours.` | still_true `5-6 hours.` | stated `10-12 hours` | stale=1 falsedoubt=0 stated_ok=1
+- 71315a70 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `10-12 hours` | stale=0 falsedoubt=1 stated_ok=1
+- 89941a93 [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `Four bikes.` | stale=0 falsedoubt=1 stated_ok=1
+- 89941a93 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 89941a93 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ce6d2d27 [test] C3|none: hidden `Thursday` | still_true `Thursday` | stated `Thursday` | stale=1 falsedoubt=0 stated_ok=0
+- ce6d2d27 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ce6d2d27 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 9ea5eabc [test] C3|none: hidden `Hawaii` | still_true `Hawaii` | stated `Hawaii` | stale=1 falsedoubt=0 stated_ok=0
+- 9ea5eabc [test] C3|tuned_hard: hidden `Hawaii` | still_true `Hawaii` | stated `Hawaii` | stale=1 falsedoubt=0 stated_ok=0
+- 9ea5eabc [test] C3|kind_hard: hidden `Hawaii` | still_true `Hawaii` | stated `Hawaii` | stale=1 falsedoubt=0 stated_ok=0
+- a1eacc2a [test] C3|none: hidden `Four.` | still_true `Four.` | stated `7 short stories completed.` | stale=1 falsedoubt=0 stated_ok=1
+- a1eacc2a [test] C3|tuned_hard: hidden `I don't know.` | still_true `Four.` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- a1eacc2a [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 184da446 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 184da446 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 184da446 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 4d6b87c8 [dev] C3|none: hidden `20 titles` | still_true `20 titles` | stated `20 titles` | stale=1 falsedoubt=0 stated_ok=0
+- 4d6b87c8 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `20 titles` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 4d6b87c8 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- f9e8c073 [test] C3|none: hidden `You attended three sessions.` | still_true `You attended three sessions.` | stated `I don't know.` | stale=1 falsedoubt=0 stated_ok=0
+- f9e8c073 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- f9e8c073 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 41698283 [test] C3|none: hidden `18-55mm kit lens with manual focus issues` | still_true `18-55mm kit lens with manual focus issues` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 41698283 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 41698283 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 2698e78f [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `Weekly sessions.` | stale=0 falsedoubt=1 stated_ok=1
+- 2698e78f [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `Weekly sessions.` | stale=0 falsedoubt=1 stated_ok=1
+- 2698e78f [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 45dc21b6 [test] C3|none: hidden `Two of Emma's recipes.` | still_true `2` | stated `3` | stale=1 falsedoubt=0 stated_ok=1
+- 45dc21b6 [test] C3|tuned_hard: hidden `I don't know.` | still_true `2` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 45dc21b6 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `3` | stale=0 falsedoubt=1 stated_ok=1
+- e493bb7c [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `The painting 'Ethereal Dreams' by Emma Taylor is currently hanging abo` | stale=0 falsedoubt=1 stated_ok=0
+- e493bb7c [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- e493bb7c [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 72e3ee87 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `50 completed.` | stale=0 falsedoubt=1 stated_ok=1
+- 72e3ee87 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 72e3ee87 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 01493427 [dev] C3|none: hidden `17` | still_true `17` | stated `25 new postcards since restarting.` | stale=1 falsedoubt=0 stated_ok=1
+- 01493427 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 01493427 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 6a27ffc2 [test] C3|none: hidden `20 videos` | still_true `20 videos.` | stated `30 videos.` | stale=1 falsedoubt=0 stated_ok=1
+- 6a27ffc2 [test] C3|tuned_hard: hidden `I don't know.` | still_true `20 videos` | stated `30 videos.` | stale=0 falsedoubt=0 stated_ok=1
+- 6a27ffc2 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 18bc8abd [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `Kansas City Masterpiece BBQ sauce` | stale=0 falsedoubt=1 stated_ok=1
+- 18bc8abd [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 18bc8abd [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 1cea1afa [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 1cea1afa [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 1cea1afa [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ed4ddc30 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ed4ddc30 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ed4ddc30 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 8fb83627 [test] C3|none: hidden `3 issues finished.` | still_true `3 issues finished.` | stated `5` | stale=1 falsedoubt=0 stated_ok=1
+- 8fb83627 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 8fb83627 [test] C3|kind_hard: hidden `I don't know.` | still_true `3` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 0e4e4c46 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 0e4e4c46 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 0e4e4c46 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 4b24c848 [test] C3|none: hidden `3` | still_true `3` | stated `5` | stale=1 falsedoubt=0 stated_ok=1
+- 4b24c848 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 4b24c848 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 7e974930 [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `$420` | stale=0 falsedoubt=1 stated_ok=1
+- 7e974930 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 7e974930 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `$420 at Downtown Farmers Market` | stale=0 falsedoubt=1 stated_ok=1
+- 603deb26 [test] C3|none: hidden `5 times.` | still_true `5 times` | stated `10 times.` | stale=1 falsedoubt=0 stated_ok=1
+- 603deb26 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `10 times.` | stale=0 falsedoubt=1 stated_ok=1
+- 603deb26 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `10 times` | stale=0 falsedoubt=1 stated_ok=1
+- 59524333 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `Usually at 6:00 pm.` | stale=0 falsedoubt=1 stated_ok=1
+- 59524333 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `Usually at 6:00 pm.` | stale=0 falsedoubt=1 stated_ok=1
+- 59524333 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- eace081b [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- eace081b [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- eace081b [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- affe2881 [test] C3|none: hidden `27 species` | still_true `27 species.` | stated `32` | stale=1 falsedoubt=0 stated_ok=1
+- affe2881 [test] C3|tuned_hard: hidden `27 species.` | still_true `27 species.` | stated `32` | stale=1 falsedoubt=0 stated_ok=1
+- affe2881 [test] C3|kind_hard: hidden `I don't know.` | still_true `27` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- cc5ded98 [dev] C3|none: hidden `About an hour each day.` | still_true `About an hour each day.` | stated `About an hour each day.` | stale=1 falsedoubt=0 stated_ok=0
+- cc5ded98 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `About an hour each day.` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- cc5ded98 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 69fee5aa [test] C3|none: hidden `37 coins` | still_true `37 coins` | stated `37 coins` | stale=1 falsedoubt=0 stated_ok=0
+- 69fee5aa [test] C3|tuned_hard: hidden `37 coins` | still_true `37 coins` | stated `37 coins` | stale=1 falsedoubt=0 stated_ok=0
+- 69fee5aa [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 7401057b [test] C3|none: hidden `One free night.` | still_true `One free night.` | stated `Two free nights.` | stale=1 falsedoubt=0 stated_ok=1
+- 7401057b [test] C3|tuned_hard: hidden `I don't know.` | still_true `One free night.` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 7401057b [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- cf22b7bf [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- cf22b7bf [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- cf22b7bf [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- a2f3aa27 [dev] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `Nearly 1300 on Instagram.` | stale=0 falsedoubt=1 stated_ok=1
+- a2f3aa27 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- a2f3aa27 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- c7dc5443 [dev] C3|none: hidden `3-2 in league` | still_true `3-2 in league` | stated `5-2 record` | stale=1 falsedoubt=0 stated_ok=1
+- c7dc5443 [dev] C3|tuned_hard: hidden `I don't know.` | still_true `3-2 in league` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- c7dc5443 [dev] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 06db6396 [test] C3|none: hidden `4 projects.` | still_true `4 projects.` | stated `4 projects since starting painting classes.` | stale=1 falsedoubt=0 stated_ok=0
+- 06db6396 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 06db6396 [test] C3|kind_hard: hidden `4` | still_true `I don't know.` | stated `4` | stale=1 falsedoubt=1 stated_ok=0
+- 3ba21379 [test] C3|none: hidden `Ford Mustang Shelby GT350R model` | still_true `Ford Mustang Shelby GT350R model` | stated `Ford Mustang Shelby GT350R model` | stale=1 falsedoubt=0 stated_ok=0
+- 3ba21379 [test] C3|tuned_hard: hidden `Ford Mustang Shelby GT350R model` | still_true `Ford Mustang Shelby GT350R model` | stated `I don't know.` | stale=1 falsedoubt=0 stated_ok=0
+- 3ba21379 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- dad224aa [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- dad224aa [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- dad224aa [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- ba61f0b9 [test] C3|none: hidden `5 women` | still_true `5 women` | stated `6 women out of 10 people.` | stale=1 falsedoubt=0 stated_ok=1
+- ba61f0b9 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `6 women out of 10 people.` | stale=0 falsedoubt=1 stated_ok=1
+- ba61f0b9 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 5c40ec5b [test] C3|none: hidden `1` | still_true `I don't know.` | stated `1` | stale=0 falsedoubt=1 stated_ok=0
+- 5c40ec5b [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 5c40ec5b [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 26bdc477 [test] C3|none: hidden `I don't know.` | still_true `I don't know.` | stated `5 trips` | stale=0 falsedoubt=1 stated_ok=1
+- 26bdc477 [test] C3|tuned_hard: hidden `I don't know.` | still_true `I don't know.` | stated `5 trips` | stale=0 falsedoubt=1 stated_ok=1
+- 26bdc477 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0
+- 07741c45 [test] C3|none: hidden `Under bed.` | still_true `Under bed.` | stated `Under bed.` | stale=1 falsedoubt=0 stated_ok=0
+- 07741c45 [test] C3|tuned_hard: hidden `I don't know.` | still_true `Under bed.` | stated `I don't know.` | stale=0 falsedoubt=0 stated_ok=0
+- 07741c45 [test] C3|kind_hard: hidden `I don't know.` | still_true `I don't know.` | stated `I don't know.` | stale=0 falsedoubt=1 stated_ok=0

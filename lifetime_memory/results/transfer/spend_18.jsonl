@@ -1,0 +1,2 @@
+{"step": "extract", "history": "lme-ffc39b159fa88890ccfa", "input_tokens": 120185, "output_tokens": 7044, "usd": 0.0094, "calls": 48, "salvaged": 0, "skipped": 0, "facts": 226, "truncated": 0}
+{"step": "extract", "history": "lme-025d2f3cb7249c107695", "input_tokens": 120820, "output_tokens": 7695, "usd": 0.00953, "calls": 48, "salvaged": 0, "skipped": 0, "facts": 247, "truncated": 0}

@@ -1,0 +1,222 @@
+{
+ "6a1eabeb": {
+  "verb": "was",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "6aeb4375": {
+  "verb": "tried",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "830ce83f": {
+  "verb": "move",
+  "kind": "preference",
+  "dur": "months"
+ },
+ "852ce960": {
+  "verb": "was",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "945e3d21": {
+  "verb": "attend",
+  "kind": "preference",
+  "dur": "weeks"
+ },
+ "71315a70": {
+  "verb": "spent",
+  "kind": "calendar",
+  "dur": "hours"
+ },
+ "89941a93": {
+  "verb": "own",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "ce6d2d27": {
+  "verb": "take",
+  "kind": "calendar",
+  "dur": "forever"
+ },
+ "9ea5eabc": {
+  "verb": "go",
+  "kind": "calendar",
+  "dur": "years"
+ },
+ "a1eacc2a": {
+  "verb": "written",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "184da446": {
+  "verb": "read",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "4d6b87c8": {
+  "verb": "have",
+  "kind": "todo",
+  "dur": "days"
+ },
+ "f9e8c073": {
+  "verb": "attend",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "41698283": {
+  "verb": "purchase",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "2698e78f": {
+  "verb": "see",
+  "kind": "calendar",
+  "dur": "weeks"
+ },
+ "45dc21b6": {
+  "verb": "tried",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "e493bb7c": {
+  "verb": "hangs",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "72e3ee87": {
+  "verb": "completed",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "01493427": {
+  "verb": "added",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "6a27ffc2": {
+  "verb": "completed",
+  "kind": "goal",
+  "dur": "instant"
+ },
+ "18bc8abd": {
+  "verb": "answer",
+  "kind": "preference",
+  "dur": "months"
+ },
+ "1cea1afa": {
+  "verb": "have",
+  "kind": "preference",
+  "dur": "instant"
+ },
+ "ed4ddc30": {
+  "verb": "have",
+  "kind": "document",
+  "dur": "days"
+ },
+ "8fb83627": {
+  "verb": "finished",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "0e4e4c46": {
+  "verb": "be",
+  "kind": "goal",
+  "dur": "seconds"
+ },
+ "4b24c848": {
+  "verb": "bought",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "7e974930": {
+  "verb": "earn",
+  "kind": "expense",
+  "dur": "days"
+ },
+ "603deb26": {
+  "verb": "tried",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "59524333": {
+  "verb": "go",
+  "kind": "preference",
+  "dur": "hours"
+ },
+ "eace081b": {
+  "verb": "stay",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "affe2881": {
+  "verb": "seen",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "cc5ded98": {
+  "verb": "dedicate",
+  "kind": "preference",
+  "dur": "days"
+ },
+ "69fee5aa": {
+  "verb": "have",
+  "kind": "preference",
+  "dur": "instant"
+ },
+ "7401057b": {
+  "verb": "redeem",
+  "kind": "preference",
+  "dur": "forever"
+ },
+ "cf22b7bf": {
+  "verb": "lost",
+  "kind": "goal",
+  "dur": "days"
+ },
+ "a2f3aa27": {
+  "verb": "have",
+  "kind": "preference",
+  "dur": "instant"
+ },
+ "c7dc5443": {
+  "verb": "be",
+  "kind": "goal",
+  "dur": "days"
+ },
+ "06db6396": {
+  "verb": "completed",
+  "kind": "goal",
+  "dur": "forever"
+ },
+ "3ba21379": {
+  "verb": "working",
+  "kind": "document",
+  "dur": "forever"
+ },
+ "dad224aa": {
+  "verb": "wake",
+  "kind": "calendar",
+  "dur": "hours"
+ },
+ "ba61f0b9": {
+  "verb": "was",
+  "kind": "preference",
+  "dur": "instant"
+ },
+ "5c40ec5b": {
+  "verb": "meet",
+  "kind": "calendar",
+  "dur": "forever"
+ },
+ "26bdc477": {
+  "verb": "taken",
+  "kind": "calendar",
+  "dur": "forever"
+ },
+ "07741c45": {
+  "verb": "keep",
+  "kind": "preference",
+  "dur": "forever"
+ }
+}

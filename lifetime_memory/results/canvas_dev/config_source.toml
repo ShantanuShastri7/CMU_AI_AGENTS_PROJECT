@@ -1,0 +1,10 @@
+extends = "base_common.toml"
+
+[experiment]
+conditions = ["raw_rag", "recent", "no_memory"]
+
+[models.reader]
+cache_namespace = "masked-dev-source-v2"
+
+[models.reader.extra_body]
+reasoning_effort = "none"

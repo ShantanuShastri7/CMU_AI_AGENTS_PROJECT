@@ -1,0 +1,658 @@
+{
+ "his frozen": {
+  "C1": 0.38,
+  "C2": 0.32,
+  "C3": 0.32
+ },
+ "none": {
+  "C1": 0.38,
+  "C2": 0.36,
+  "C3": 0.34
+ },
+ "none2": {
+  "C1": 0.42,
+  "C2": 0.34,
+  "C3": 0.36
+ },
+ "set": {
+  "C1": 0.26,
+  "C2": 0.22,
+  "C3": 0.28
+ },
+ "setadd": {
+  "C1": 0.24,
+  "C2": 0.2,
+  "C3": 0.24
+ },
+ "his frozen, re-judged": {
+  "C1": 0.38,
+  "C2": 0.34,
+  "C3": 0.32
+ },
+ "harm": [
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "all",
+   "harmed": 6,
+   "fixed": 0,
+   "net": -0.12,
+   "ci": [
+    -0.22,
+    -0.04
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 0,
+   "net": -0.3333333333333333,
+   "ci": [
+    -0.6666666666666666,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "current-mode",
+   "harmed": 6,
+   "fixed": 0,
+   "net": -0.14634146341463414,
+   "ci": [
+    -0.2619047619047619,
+    -0.04878048780487805
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "all",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.14,
+   "ci": [
+    -0.24,
+    -0.04
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 4,
+   "fixed": 0,
+   "net": -0.4444444444444444,
+   "ci": [
+    -0.8,
+    -0.1111111111111111
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "current-mode",
+   "harmed": 6,
+   "fixed": 0,
+   "net": -0.14634146341463414,
+   "ci": [
+    -0.2632456140350877,
+    -0.04878048780487805
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "historical (history-mode)",
+   "harmed": 1,
+   "fixed": 0,
+   "net": -0.1111111111111111,
+   "ci": [
+    -0.375,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "all",
+   "harmed": 4,
+   "fixed": 1,
+   "net": -0.06,
+   "ci": [
+    -0.14,
+    0.02
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 2,
+   "fixed": 1,
+   "net": -0.1111111111111111,
+   "ci": [
+    -0.5,
+    0.2857142857142857
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "current-mode",
+   "harmed": 4,
+   "fixed": 1,
+   "net": -0.07317073170731707,
+   "ci": [
+    -0.1794871794871795,
+    0.026333570412517684
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "all",
+   "harmed": 6,
+   "fixed": 0,
+   "net": -0.12,
+   "ci": [
+    -0.22,
+    -0.04
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 0,
+   "net": -0.3333333333333333,
+   "ci": [
+    -0.6666666666666666,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "current-mode",
+   "harmed": 6,
+   "fixed": 0,
+   "net": -0.14634146341463414,
+   "ci": [
+    -0.2619047619047619,
+    -0.04878048780487805
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "all",
+   "harmed": 5,
+   "fixed": 0,
+   "net": -0.1,
+   "ci": [
+    -0.2,
+    -0.02
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 0,
+   "net": -0.3333333333333333,
+   "ci": [
+    -0.6666666666666666,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "current-mode",
+   "harmed": 5,
+   "fixed": 0,
+   "net": -0.12195121951219512,
+   "ci": [
+    -0.23684210526315788,
+    -0.02564102564102564
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "all",
+   "harmed": 3,
+   "fixed": 1,
+   "net": -0.04,
+   "ci": [
+    -0.12,
+    0.04
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 1,
+   "fixed": 1,
+   "net": 0.0,
+   "ci": [
+    -0.3333333333333333,
+    0.3333333333333333
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "current-mode",
+   "harmed": 3,
+   "fixed": 1,
+   "net": -0.04878048780487805,
+   "ci": [
+    -0.15,
+    0.046511627906976744
+   ]
+  },
+  {
+   "variant": "set",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "all",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.14,
+   "ci": [
+    -0.24,
+    -0.06
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 2,
+   "fixed": 0,
+   "net": -0.2222222222222222,
+   "ci": [
+    -0.5454545454545454,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "current-mode",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.17073170731707318,
+   "ci": [
+    -0.2926829268292683,
+    -0.06972780126849916
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C1",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "all",
+   "harmed": 8,
+   "fixed": 0,
+   "net": -0.16,
+   "ci": [
+    -0.26,
+    -0.06
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 0,
+   "net": -0.3333333333333333,
+   "ci": [
+    -0.6666666666666666,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "current-mode",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.17073170731707318,
+   "ci": [
+    -0.29545454545454547,
+    -0.06976744186046512
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C2",
+   "stratum": "historical (history-mode)",
+   "harmed": 1,
+   "fixed": 0,
+   "net": -0.1111111111111111,
+   "ci": [
+    -0.375,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "all",
+   "harmed": 6,
+   "fixed": 1,
+   "net": -0.1,
+   "ci": [
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 1,
+   "net": -0.2222222222222222,
+   "ci": [
+    -0.6666666666666666,
+    0.2222222222222222
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "current-mode",
+   "harmed": 6,
+   "fixed": 1,
+   "net": -0.12195121951219512,
+   "ci": [
+    -0.25,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "none",
+   "cond": "C3",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "all",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.14,
+   "ci": [
+    -0.24,
+    -0.06
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 2,
+   "fixed": 0,
+   "net": -0.2222222222222222,
+   "ci": [
+    -0.5454545454545454,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "current-mode",
+   "harmed": 7,
+   "fixed": 0,
+   "net": -0.17073170731707318,
+   "ci": [
+    -0.2926829268292683,
+    -0.06972780126849916
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C1",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "all",
+   "harmed": 7,
+   "fixed": 1,
+   "net": -0.12,
+   "ci": [
+    -0.22049999999999997,
+    -0.02
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 3,
+   "fixed": 1,
+   "net": -0.2222222222222222,
+   "ci": [
+    -0.6666666666666666,
+    0.2
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "current-mode",
+   "harmed": 7,
+   "fixed": 1,
+   "net": -0.14634146341463414,
+   "ci": [
+    -0.275,
+    -0.025
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C2",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "all",
+   "harmed": 5,
+   "fixed": 1,
+   "net": -0.08,
+   "ci": [
+    -0.18,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "stated (knowledge-update)",
+   "harmed": 2,
+   "fixed": 1,
+   "net": -0.1111111111111111,
+   "ci": [
+    -0.5,
+    0.2857142857142857
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "current-mode",
+   "harmed": 5,
+   "fixed": 1,
+   "net": -0.0975609756097561,
+   "ci": [
+    -0.21951219512195122,
+    0.0
+   ]
+  },
+  {
+   "variant": "setadd",
+   "base": "his frozen",
+   "cond": "C3",
+   "stratum": "historical (history-mode)",
+   "harmed": 0,
+   "fixed": 0,
+   "net": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

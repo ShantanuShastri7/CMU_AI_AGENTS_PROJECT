@@ -1,0 +1,84 @@
+{
+ "rows": {
+  "C0": {
+   "ba": 56.2,
+   "ci": [
+    55.0,
+    57.0
+   ],
+   "masked_no": 26.8,
+   "control_yes": 85.8,
+   "bad": 0,
+   "d_c0": "-",
+   "d_c3": "-"
+  },
+  "C3": {
+   "ba": 53.5,
+   "ci": [
+    52.9,
+    54.2
+   ],
+   "masked_no": 17.1,
+   "control_yes": 89.9,
+   "bad": 0,
+   "d_c0": "-2.7 [-3.8, -1.7]",
+   "d_c3": "-"
+  },
+  "both: C3 + end (kind_model)": {
+   "ba": 87.6,
+   "ci": [
+    86.1,
+    88.6
+   ],
+   "masked_no": 98.9,
+   "control_yes": 76.2,
+   "bad": 9,
+   "d_c0": "+31.3 [+30.6, +31.9]",
+   "d_c3": "+34.1 [+32.8, +35.2]"
+  },
+  "lifetime only: C0 + end (kind_model)": {
+   "ba": 74.2,
+   "ci": [
+    71.5,
+    76.6
+   ],
+   "masked_no": 65.1,
+   "control_yes": 83.2,
+   "bad": 6,
+   "d_c0": "+17.9 [+15.9, +19.8]",
+   "d_c3": "+20.7 [+17.7, +23.2]"
+  },
+  "both: C3 + end (word_prior)": {
+   "ba": 68.1,
+   "ci": [
+    66.0,
+    70.1
+   ],
+   "masked_no": 79.8,
+   "control_yes": 56.5,
+   "bad": 9,
+   "d_c0": "+11.9 [+9.8, +13.7]",
+   "d_c3": "+14.6 [+12.2, +16.9]"
+  },
+  "lifetime only: C0 + end (word_prior)": {
+   "ba": 69.6,
+   "ci": [
+    68.1,
+    70.9
+   ],
+   "masked_no": 86.5,
+   "control_yes": 52.6,
+   "bad": 9,
+   "d_c0": "+13.3 [+12.5, +14.3]",
+   "d_c3": "+16.1 [+14.4, +17.6]"
+  }
+ },
+ "classifiers": {
+  "one tuned age threshold | all dev": 52.0,
+  "one tuned age threshold | the 800-pair sample": 52.8,
+  "per-category age threshold (Memora's category) | all dev": 93.7,
+  "per-category age threshold (Memora's category) | the 800-pair sample": 93.0,
+  "per-class age threshold (activity/preference/goal) | all dev": 64.9,
+  "per-class age threshold (activity/preference/goal) | the 800-pair sample": 65.3
+ }
+}

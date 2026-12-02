@@ -1,0 +1,10 @@
+347/350 C3 quarterly/business_executive/0850 error
+348/350 C3 weekly/marketing_manager/0029 error
+349/350 C0 quarterly/financial_analyst/0001 error
+350/350 C0 quarterly/financial_analyst/0226 error
+{
+  "planned_records": 350,
+  "recorded_records": 350,
+  "successful_records": 346,
+  "all_planned_successful": false
+}

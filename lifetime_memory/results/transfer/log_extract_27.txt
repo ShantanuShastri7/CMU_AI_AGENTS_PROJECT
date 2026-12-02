@@ -1,0 +1,5 @@
+usage: lme_ours_extract.py [-h] [--shard SHARD] [--nshards NSHARDS]
+                           [--limit LIMIT] [--env-file ENV_FILE]
+                           [--stop-at STOP_AT] [--workdir WORKDIR]
+                           [--hist HIST]
+lme_ours_extract.py: error: unrecognized arguments: --shard-offset 8

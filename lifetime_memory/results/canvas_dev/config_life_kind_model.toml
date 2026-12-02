@@ -1,0 +1,10 @@
+extends = "base_common.toml"
+
+[experiment]
+conditions = ["C3"]
+
+[models.reader]
+cache_namespace = "masked-dev-life-kind_model-v1"
+
+[models.reader.extra_body]
+reasoning_effort = "none"
